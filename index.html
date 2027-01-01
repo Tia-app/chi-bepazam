@@ -355,10 +355,15 @@
     }
     .group-caption::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--tangerine); box-shadow: 0 0 0 4px rgba(245, 138, 47, 0.15); }
     .group-caption span { color: #a38e7d; font-weight: 600; font-size: 12px; margin-inline-start: auto; }
-    .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 9px; }
+    .chips { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 9px; }
     .chip {
       position: relative;
+      z-index: 1;
       display: flex; align-items: center; gap: 8px;
+      pointer-events: auto;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
       min-height: 46px;
       padding: 8px 11px;
       border-radius: 14px;
@@ -2292,7 +2297,21 @@
         const group = GROUPS.find((g) => g.id === state.tab) || GROUPS[0];
         el.ingredients.innerHTML = groupBlockHTML(group, group.items);
       }
+      bindIngredientButtons();
       updateTools();
+    }
+
+    function bindIngredientButtons() {
+      // Buttons are regenerated when categories/search results change, so bind
+      // each fresh control directly. This avoids relying on delegated bubbling
+      // in embedded Android WebViews and touch browsers.
+      el.ingredients.querySelectorAll(".chip[data-id]").forEach((chip) => {
+        chip.addEventListener("click", (event) => {
+          event.preventDefault();
+          const id = chip.dataset.id;
+          if (id && !chip.disabled) toggleIngredient(id);
+        });
+      });
     }
 
     function updateTools() {
@@ -2634,11 +2653,6 @@
       const next = tabs[index];
       next.focus();
       next.click();
-    });
-
-    el.ingredients.addEventListener("click", (event) => {
-      const chip = event.target.closest(".chip[data-id]");
-      if (chip) toggleIngredient(chip.dataset.id);
     });
 
     el.trayChips.addEventListener("click", (event) => {
