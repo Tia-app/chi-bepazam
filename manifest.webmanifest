@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "چی بپزم؟ | آشپزخانه هوشمند",
+  "short_name": "چی بپزم؟",
+  "description": "دستیار آشپزی فارسی برای پیدا کردن غذا با مواد موجود در خانه، ذخیره دستورها و برنامه‌ریزی هفتگی.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#fbf3e7",
+  "theme_color": "#c33d17",
+  "categories": [
+    "food",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

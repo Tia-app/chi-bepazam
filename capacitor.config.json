@@ -1,0 +1,9 @@
+{
+  "appId": "com.tia.chibepazam",
+  "appName": "چی بپزم؟",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#fbf3e7"
+  }
+}

@@ -3,10 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#fbf3e7" />
+  <meta name="theme-color" content="#c33d17" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="چی بپزم؟ — با مواد موجود در خانه، از میان بیش از صد دستور غذای خانگی ایرانی، غذای مناسب پیدا کن." />
   <title>چی بپزم؟ | آشپزخانه هوشمند خانه</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23e2532b'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='58'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #fbf3e7;
@@ -813,6 +821,222 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
     }
+
+    /* ---------- TIA 3D kitchen experience ---------- */
+    :root {
+      --font: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+      --depth-shadow: 0 28px 55px rgba(94, 45, 17, .18), 0 8px 18px rgba(94, 45, 17, .10);
+    }
+    body {
+      font-family: var(--font);
+      perspective: 1500px;
+    }
+    .topbar { position: relative; z-index: 30; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .topbar-action {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 42px; padding: 8px 14px; border-radius: 15px;
+      border: 1px solid rgba(255,255,255,.9); color: #773b1e;
+      background: linear-gradient(145deg, #fffdf9, #ffe9d2);
+      box-shadow: 0 7px 0 #e8c7a5, 0 13px 23px rgba(119,65,28,.13), inset 0 1px 0 #fff;
+      font: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
+      transform: translateY(0); transition: transform .16s, box-shadow .16s, filter .16s;
+    }
+    .topbar-action:hover { transform: translateY(-3px); box-shadow: 0 10px 0 #e8c7a5, 0 18px 28px rgba(119,65,28,.16), inset 0 1px 0 #fff; }
+    .topbar-action:active { transform: translateY(4px); box-shadow: 0 2px 0 #e8c7a5, 0 5px 12px rgba(119,65,28,.12); }
+    .topbar-action .count {
+      min-width: 21px; height: 21px; padding-inline: 5px; display: grid; place-items: center;
+      border-radius: 8px; color: white; background: linear-gradient(145deg,#ed7840,#c63d18);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 3px 8px rgba(190,67,27,.23);
+      font-size: 10px;
+    }
+    .topbar-action[hidden] { display: none; }
+    .hero { perspective: 1050px; transform-style: preserve-3d; }
+    .hero > :not(.hero-art) { position: relative; z-index: 2; }
+    .hero-art { z-index: 0; }
+    .hero h1 {
+      transform: perspective(900px) rotateX(9deg) translateZ(22px);
+      transform-style: preserve-3d;
+      text-shadow: 0 2px 0 rgba(130,67,34,.16), 0 5px 0 rgba(130,67,34,.10), 0 13px 22px rgba(110,55,20,.16);
+      filter: drop-shadow(0 13px 16px rgba(147,76,30,.11));
+    }
+    .hero h1 .grad { filter: drop-shadow(0 5px 0 rgba(177,72,26,.18)); }
+    .eyebrow, .hero-stats, .heading-icon, .welcome-orb, .guide-card {
+      transform-style: preserve-3d;
+    }
+    .eyebrow { box-shadow: 0 5px 0 rgba(226,189,151,.48), 0 13px 24px rgba(120,70,30,.09), inset 0 1px 0 #fff; }
+    .hero-stats { transform: perspective(900px) rotateX(7deg) translateZ(16px); }
+    .stat strong { text-shadow: 0 3px 0 rgba(120,75,35,.11), 0 8px 14px rgba(120,75,35,.12); }
+    .kitchen-stage {
+      position: absolute; z-index: 0; left: 50%; bottom: -38px;
+      width: min(690px, 94vw); height: 310px; transform: translateX(-50%);
+      pointer-events: auto; opacity: .82; filter: drop-shadow(0 30px 35px rgba(142,65,27,.16));
+      mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 78%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 78%, transparent 100%);
+    }
+    .kitchen-stage canvas { display: block; width: 100%; height: 100%; outline: none; }
+    .kitchen-stage::after {
+      content: ""; position: absolute; left: 16%; right: 16%; bottom: 15px; height: 32px;
+      border-radius: 50%; background: rgba(169,82,32,.15); filter: blur(18px); pointer-events: none;
+    }
+    .scene-fallback { background: radial-gradient(ellipse at 50% 73%, rgba(229,119,47,.22), transparent 58%); }
+    .picker {
+      transform: perspective(1400px) rotateX(.7deg);
+      transform-style: preserve-3d;
+      box-shadow: 0 26px 0 rgba(218,184,145,.32), 0 38px 70px rgba(94,55,25,.13), inset 0 1px 0 #fff;
+    }
+    .heading-icon {
+      transform: translateZ(15px) rotateY(-9deg);
+      box-shadow: 0 7px 0 #efcfac, 0 14px 23px rgba(160,96,42,.13), inset 0 1px 0 #fff;
+    }
+    .tab, .chip, .tool-btn, .tray-chip, .btn-suggest {
+      transform-style: preserve-3d;
+    }
+    .chip {
+      box-shadow: 0 4px 0 rgba(226,205,180,.78), 0 8px 13px rgba(110,70,35,.05);
+    }
+    .chip:hover { transform: translateY(-3px) rotateX(4deg); box-shadow: 0 7px 0 rgba(226,205,180,.72), 0 15px 20px rgba(110,70,35,.10); }
+    .chip[aria-pressed="true"] { box-shadow: 0 5px 0 #a93618, 0 12px 22px rgba(211,70,28,.25), inset 0 1px 0 rgba(255,255,255,.24); }
+    .tray { box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 0 rgba(220,183,143,.22), 0 15px 25px rgba(130,79,35,.07); }
+    .guide-card {
+      box-shadow: 0 7px 0 rgba(224,204,180,.4), 0 17px 27px rgba(120,70,30,.08), inset 0 1px 0 #fff;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .guide-card:hover { transform: translateY(-5px) rotateX(3deg); box-shadow: 0 12px 0 rgba(224,204,180,.34), 0 24px 35px rgba(120,70,30,.12), inset 0 1px 0 #fff; }
+    .dish-card {
+      transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transform-style: preserve-3d;
+      box-shadow: 0 9px 0 rgba(219,191,161,.62), 0 24px 38px rgba(94,55,25,.11), inset 0 1px 0 #fff;
+      transition: transform .18s ease, box-shadow .2s ease;
+      will-change: transform;
+    }
+    .dish-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,255,255,.55), transparent 36%, transparent 72%, rgba(228,132,63,.08));
+      transform: translateZ(1px);
+    }
+    .dish-card:hover {
+      box-shadow: 0 13px 0 rgba(219,191,161,.52), 0 34px 48px rgba(94,55,25,.15), inset 0 1px 0 #fff;
+    }
+    .dish-top, .dish-section, .dish-foot, .status-banner { transform: translateZ(13px); }
+    .dish-emoji {
+      box-shadow: 0 6px 0 rgba(192,120,75,.18), 0 13px 23px rgba(120,70,30,.14), inset 0 1px 0 rgba(255,255,255,.8);
+      transform: translateZ(20px) rotateY(-9deg);
+    }
+    .result-hero {
+      transform: perspective(1200px) rotateX(2deg);
+      box-shadow: 0 10px 0 rgba(199,105,56,.21), 0 28px 44px rgba(120,55,25,.13), inset 0 1px 0 rgba(255,255,255,.22);
+    }
+    .btn-suggest {
+      box-shadow: 0 6px 0 #a93516, 0 13px 22px rgba(180,58,22,.24), inset 0 1px 0 rgba(255,255,255,.26);
+      transition: transform .15s, box-shadow .15s, filter .15s;
+    }
+    .btn-suggest:hover { transform: translateY(-3px) rotateX(4deg); box-shadow: 0 9px 0 #a93516, 0 19px 27px rgba(180,58,22,.25), inset 0 1px 0 rgba(255,255,255,.26); }
+    .btn-suggest:active { transform: translateY(4px); box-shadow: 0 2px 0 #a93516, 0 5px 10px rgba(180,58,22,.18); }
+
+    /* ---------- Recipe tools ---------- */
+    .dish-foot { flex-wrap: wrap; gap: 10px; }
+    .recipe-actions { display: flex; flex-wrap: wrap; gap: 7px; width: 100%; margin-top: 8px; }
+    .recipe-action {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-height: 34px; padding: 6px 10px; border-radius: 11px;
+      border: 1px solid #f0deca; color: #76503a; background: linear-gradient(145deg,#fff,#fff4e8);
+      box-shadow: 0 3px 0 #ead5bd, 0 6px 10px rgba(120,70,30,.06);
+      font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+      transition: transform .14s, box-shadow .14s, background .14s;
+    }
+    .recipe-action:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #ead5bd, 0 10px 15px rgba(120,70,30,.09); }
+    .recipe-action:active { transform: translateY(2px); box-shadow: 0 1px 0 #ead5bd; }
+    .recipe-action[aria-pressed="true"] { color: #a92f18; background: #fff0e5; border-color: #edb28c; }
+    .recipe-action.primary { color: white; border-color: transparent; background: linear-gradient(135deg,#e96d37,#c63e1b); box-shadow: 0 3px 0 #a93416, 0 7px 12px rgba(180,58,22,.13); }
+
+    /* ---------- Personal cooking toolbox ---------- */
+    .toolbox-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(42,25,16,.43);
+      backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+    }
+    .toolbox-backdrop[hidden], .toolbox[hidden] { display: none; }
+    .toolbox {
+      position: fixed; z-index: 101; top: 14px; bottom: 14px; left: 14px;
+      width: min(440px, calc(100vw - 28px)); padding: 20px;
+      display: flex; flex-direction: column; gap: 15px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.94); border-radius: 28px;
+      background: linear-gradient(155deg,#fffdf9,#fff1e0);
+      box-shadow: 0 22px 0 rgba(123,70,36,.15), 0 45px 100px rgba(40,20,10,.28), inset 0 1px 0 #fff;
+      transform: perspective(1200px) rotateY(2deg); transform-origin: left center;
+      animation: toolbox-in .28s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes toolbox-in { from { opacity: 0; translate: -18px 0; rotate: 0 1 0 3deg; } to { opacity: 1; translate: 0 0; rotate: 0 1 0 0deg; } }
+    .toolbox-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .toolbox-head h2 { margin: 0; font-size: 21px; font-weight: 900; }
+    .toolbox-head p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .toolbox-close {
+      width: 38px; height: 38px; flex: none; border: 0; border-radius: 13px;
+      color: #8b4a2c; background: #f7e3cd; font-size: 22px; cursor: pointer;
+      box-shadow: 0 4px 0 #e8c9a7;
+    }
+    .toolbox-tabs { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; padding: 5px; border-radius: 16px; background: #f5e9dc; }
+    .toolbox-tab {
+      min-height: 40px; padding: 7px 4px; border: 0; border-radius: 12px;
+      color: #806855; background: transparent; font: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer;
+    }
+    .toolbox-tab[aria-selected="true"] { color: #a33d1b; background: white; box-shadow: 0 4px 12px rgba(100,58,26,.10); }
+    .toolbox-panel { min-height: 0; flex: 1; overflow-y: auto; padding: 2px 2px 8px; }
+    .toolbox-panel[hidden] { display: none; }
+    .toolbox-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 12px; }
+    .toolbox-panel-head strong { font-size: 14px; }
+    .toolbox-panel-head small { color: var(--muted); font-size: 11px; }
+    .toolbox-select {
+      width: 100%; min-height: 43px; padding: 8px 12px; border-radius: 13px;
+      border: 1px solid #ead7c2; color: #503624; background: #fffaf3; font: inherit; font-weight: 700;
+    }
+    .toolbox-list { display: grid; gap: 9px; }
+    .toolbox-item {
+      display: flex; align-items: center; gap: 10px; padding: 11px;
+      border: 1px solid #f0dfcc; border-radius: 15px; background: rgba(255,255,255,.76);
+      box-shadow: 0 4px 0 rgba(226,205,180,.40), 0 8px 14px rgba(120,70,30,.04);
+    }
+    .toolbox-item-emoji { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 12px; background: #fff0dd; font-size: 21px; }
+    .toolbox-item-copy { flex: 1; min-width: 0; }
+    .toolbox-item-copy strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+    .toolbox-item-copy small { display: block; color: var(--muted); font-size: 10.5px; }
+    .toolbox-item button {
+      flex: none; min-height: 31px; padding: 5px 8px; border: 1px solid #edd9c5; border-radius: 10px;
+      color: #895438; background: #fff7ed; font: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer;
+    }
+    .toolbox-empty { margin: 14px 0; padding: 22px 14px; border: 1px dashed #e9d4bd; border-radius: 16px; color: var(--muted); background: rgba(255,255,255,.48); font-size: 12px; text-align: center; }
+    .toolbox-footer { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .toolbox-footer button {
+      flex: 1; min-height: 39px; padding: 7px 9px; border: 1px solid #edddca; border-radius: 12px;
+      color: #80553a; background: #fff9f1; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .toolbox-footer button.primary { color: white; border-color: transparent; background: linear-gradient(135deg,#e96d37,#c63e1b); }
+    body.toolbox-open { overflow: hidden; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .dish-card { transition: transform .12s ease-out, box-shadow .2s ease; }
+    }
+    @media (max-width: 760px) {
+      .topbar-actions { gap: 6px; }
+      .topbar-action { min-height: 38px; padding: 7px 9px; font-size: 10.5px; }
+      .kitchen-stage { bottom: -8px; width: 112vw; height: 205px; opacity: .65; }
+      .hero { padding-bottom: 33px; }
+      .picker { box-shadow: 0 12px 0 rgba(218,184,145,.25), 0 24px 45px rgba(94,55,25,.12), inset 0 1px 0 #fff; }
+      .dish-card { transform: none; }
+      .recipe-actions { gap: 6px; }
+      .recipe-action { flex: 1 1 auto; }
+      .toolbox { top: 8px; bottom: 8px; left: 8px; width: calc(100vw - 16px); padding: 16px; border-radius: 23px; transform: none; }
+    }
+    @media (max-width: 400px) {
+      .topbar-actions { flex-direction: column; align-items: stretch; }
+      .topbar-action { min-width: 100px; }
+      .kitchen-stage { height: 175px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kitchen-stage { display: none; }
+      .hero h1, .hero-stats, .dish-card { transform: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -840,11 +1064,16 @@
       </span>
     </a>
     <div class="topbar-note"><i></i> آفلاین، سریع و روی دستگاه شما</div>
+    <div class="topbar-actions">
+      <button class="topbar-action" id="toolbox-open" type="button" aria-haspopup="dialog" aria-controls="toolbox">دفتر آشپزی <span class="count" id="toolbox-count">۰</span></button>
+      <button class="topbar-action" id="install-app" type="button" hidden>نصب اپ</button>
+    </div>
   </header>
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-art" aria-hidden="true">
+        <div class="kitchen-stage scene-fallback"><canvas id="kitchen-scene" aria-hidden="true"></canvas></div>
         <span class="float-card f1">🍳</span>
         <span class="float-card f2">🥘</span>
         <span class="float-card f3">🍅</span>
@@ -927,6 +1156,41 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="toolbox-backdrop" id="toolbox-backdrop" hidden></div>
+  <aside class="toolbox" id="toolbox" role="dialog" aria-modal="true" aria-labelledby="toolbox-title" hidden>
+    <div class="toolbox-head">
+      <div><h2 id="toolbox-title">دفتر آشپزی من</h2><p>چیزهای خوشمزه‌ای که می‌خواهید یادتان بماند.</p></div>
+      <button class="toolbox-close" id="toolbox-close" type="button" aria-label="بستن دفتر آشپزی">×</button>
+    </div>
+    <nav class="toolbox-tabs" aria-label="ابزارهای آشپزی">
+      <button class="toolbox-tab" type="button" data-tool-tab="favorites" aria-selected="true">علاقه‌مندی‌ها</button>
+      <button class="toolbox-tab" type="button" data-tool-tab="shopping" aria-selected="false">لیست خرید</button>
+      <button class="toolbox-tab" type="button" data-tool-tab="planner" aria-selected="false">برنامه هفته</button>
+    </nav>
+    <section class="toolbox-panel" id="favorites-panel">
+      <div class="toolbox-panel-head"><strong>دستورهای ذخیره‌شده</strong><small id="favorite-count">۰ دستور</small></div>
+      <div class="toolbox-list" id="favorites-list"></div>
+    </section>
+    <section class="toolbox-panel" id="shopping-panel" hidden>
+      <div class="toolbox-panel-head"><strong>چیزهایی که باید بخرید</strong><small id="shopping-count">۰ قلم</small></div>
+      <div class="toolbox-list" id="shopping-list"></div>
+    </section>
+    <section class="toolbox-panel" id="planner-panel" hidden>
+      <div class="toolbox-panel-head"><strong>برنامه غذایی هفتگی</strong><small>برای هر روز، غذاهایتان را بچینید.</small></div>
+      <label for="toolbox-day" class="caption">روز موردنظر</label>
+      <select class="toolbox-select" id="toolbox-day">
+        <option value="شنبه">شنبه</option><option value="یکشنبه">یکشنبه</option><option value="دوشنبه">دوشنبه</option>
+        <option value="سه‌شنبه">سه‌شنبه</option><option value="چهارشنبه">چهارشنبه</option><option value="پنجشنبه">پنجشنبه</option><option value="جمعه">جمعه</option>
+      </select>
+      <div class="toolbox-list" id="plan-list" style="margin-top:12px"></div>
+    </section>
+    <div class="toolbox-footer">
+      <button type="button" id="toolbox-copy">کپی لیست خرید</button>
+      <button type="button" id="toolbox-clear-shopping">پاک‌کردن لیست خرید</button>
+      <button class="primary" type="button" id="toolbox-close-bottom">بستن دفتر</button>
+    </div>
+  </aside>
 
   <script>
     /* ============================================================
@@ -1989,7 +2253,7 @@
     function ingredientPill(id, status) {
       const item = ING.get(id);
       if (status === "missing") {
-        return `<span class="ing-pill missing"><span class="ing-e" aria-hidden="true">${item.emoji}</span>${item.label}<span class="ing-x">کم است</span></span>`;
+        return `<span class="ing-pill missing" data-ingredient-id="${id}" data-ingredient-label="${esc(item.label)}" data-ingredient-emoji="${esc(item.emoji)}"><span class="ing-e" aria-hidden="true">${item.emoji}</span>${item.label}<span class="ing-x">کم است</span></span>`;
       }
       if (status === "opt") {
         return `<span class="ing-pill opt"><span class="ing-e" aria-hidden="true">${item.emoji}</span>${item.label}<span class="ing-x">اختیاری</span></span>`;
@@ -2007,7 +2271,7 @@
       const needs = recipe.need.map((id) => ingredientPill(id, missingIds.has(id) ? "missing" : "need"));
       const optionals = recipe.opt.map((id) => ingredientPill(id, "opt"));
       const steps = recipe.steps.map((step, i) => `<li><span class="step-num" aria-hidden="true">${fa(i + 1)}</span><p>${step}</p></li>`).join("");
-      return `<article class="dish-card${featured ? " featured" : ""}" style="--c1:${cat.c1};--c2:${cat.c2};animation-delay:${Math.min(index, 9) * 45}ms">
+      return `<article class="dish-card${featured ? " featured" : ""}" data-recipe-id="${recipe.id}" data-recipe-name="${esc(recipe.name)}" data-recipe-emoji="${esc(recipe.emoji)}" data-recipe-time="${recipe.time}" style="--c1:${cat.c1};--c2:${cat.c2};animation-delay:${Math.min(index, 9) * 45}ms">
         <div class="dish-top">
           <div class="dish-emoji" aria-hidden="true">${recipe.emoji}</div>
           <div class="dish-titles">
@@ -2036,6 +2300,11 @@
         <div class="dish-foot">
           <span><svg class="icon" aria-hidden="true"><use href="#i-serving"></use></svg> دستور خانگی ایرانی</span>
           <span>${fa(recipe.steps.length)} مرحله</span>
+          <div class="recipe-actions" aria-label="ابزارهای دستور پخت">
+            <button class="recipe-action" type="button" data-favorite-toggle="${recipe.id}" aria-pressed="false">♡ ذخیره</button>
+            <button class="recipe-action" type="button" data-shopping-add="${recipe.id}">＋ مواد کمبود</button>
+            <button class="recipe-action" type="button" data-plan-add="${recipe.id}">＋ برنامه هفته</button>
+          </div>
         </div>
       </article>`;
     }
@@ -2247,6 +2516,388 @@
     renderTray();
     updateActionBar();
     renderWelcome();
+  </script>
+
+  <script>
+    (() => {
+      "use strict";
+      const KEYS = {
+        favorites: "chi-bepazam.favorites.v2",
+        shopping: "chi-bepazam.shopping.v2",
+        planner: "chi-bepazam.planner.v2"
+      };
+      const read = (key, fallback) => {
+        try { const value = JSON.parse(localStorage.getItem(key) || "null"); return value ?? fallback; }
+        catch (_) { return fallback; }
+      };
+      const write = (key, value) => {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+        catch (_) { notify("ذخیره‌سازی در این مرورگر در دسترس نیست."); return false; }
+      };
+      const favorites = new Map();
+      const shopping = new Map();
+      const rawFavorites = read(KEYS.favorites, []);
+      const rawShopping = read(KEYS.shopping, []);
+      if (Array.isArray(rawFavorites)) rawFavorites.forEach(item => { if (item && item.id) favorites.set(item.id, item); });
+      if (Array.isArray(rawShopping)) rawShopping.forEach(item => { if (item && item.id) shopping.set(item.id, item); });
+      let planner = read(KEYS.planner, {});
+      if (!planner || typeof planner !== "object" || Array.isArray(planner)) planner = {};
+
+      const toolbox = document.getElementById("toolbox");
+      const backdrop = document.getElementById("toolbox-backdrop");
+      const daySelect = document.getElementById("toolbox-day");
+      const countLabel = document.getElementById("toolbox-count");
+      const favoriteList = document.getElementById("favorites-list");
+      const shoppingList = document.getElementById("shopping-list");
+      const planList = document.getElementById("plan-list");
+      const toast = document.getElementById("toast");
+      let toastTimer = 0;
+      let installPrompt = null;
+
+      function notify(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+      function node(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+      }
+      function button(label, action, value, className) {
+        const element = node("button", className || "", label);
+        element.type = "button";
+        element.dataset[action] = value;
+        return element;
+      }
+      function recipeFromCard(card) {
+        return {
+          id: card.dataset.recipeId,
+          name: card.dataset.recipeName || "دستور پخت",
+          emoji: card.dataset.recipeEmoji || "🍽️",
+          time: Number(card.dataset.recipeTime) || 0
+        };
+      }
+      function saveAll() {
+        write(KEYS.favorites, Array.from(favorites.values()));
+        write(KEYS.shopping, Array.from(shopping.values()));
+        write(KEYS.planner, planner);
+        updateCounters();
+      }
+      function updateCounters() {
+        countLabel.textContent = String(favorites.size + shopping.size).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+        document.getElementById("favorite-count").textContent = String(favorites.size).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]) + " دستور";
+        document.getElementById("shopping-count").textContent = String(shopping.size).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]) + " قلم";
+      }
+      function empty(target, message) {
+        target.replaceChildren(node("p", "toolbox-empty", message));
+      }
+      function makeItem(item, meta, actionLabel, actionName, actionValue) {
+        const row = node("div", "toolbox-item");
+        row.append(node("span", "toolbox-item-emoji", item.emoji || "🍽️"));
+        const copy = node("div", "toolbox-item-copy");
+        copy.append(node("strong", "", item.name || item.label || "مورد ذخیره‌شده"));
+        copy.append(node("small", "", meta || ""));
+        row.append(copy);
+        if (actionName) row.append(button(actionLabel, actionName, actionValue, ""));
+        return row;
+      }
+      function renderFavorites() {
+        favoriteList.replaceChildren();
+        const items = Array.from(favorites.values()).sort((a, b) => a.name.localeCompare(b.name, "fa"));
+        if (!items.length) return empty(favoriteList, "هنوز دستوری ذخیره نکرده‌اید. روی «ذخیره» در کارت غذا بزنید.");
+        items.forEach(item => favoriteList.append(makeItem(item, item.time ? item.time + " دقیقه" : "دستور محبوب شما", "حذف", "removeFavorite", item.id)));
+      }
+      function renderShopping() {
+        shoppingList.replaceChildren();
+        const items = Array.from(shopping.values()).sort((a, b) => a.label.localeCompare(b.label, "fa"));
+        if (!items.length) return empty(shoppingList, "لیست خرید خالی است. از غذاهایی که یک ماده کم دارند، مواد موردنیاز را اضافه کنید.");
+        items.forEach(item => shoppingList.append(makeItem({emoji:item.emoji, name:item.label}, "برای خرید", "خریدم ✓", "removeShopping", item.id)));
+      }
+      function renderPlan() {
+        planList.replaceChildren();
+        const day = daySelect.value;
+        const items = Array.isArray(planner[day]) ? planner[day] : [];
+        if (!items.length) return empty(planList, "برای " + day + " هنوز غذایی نچیده‌اید. از کارت یک غذا، «برنامه هفته» را انتخاب کنید.");
+        items.forEach(item => {
+          const row = node("div", "toolbox-item");
+          row.append(node("span", "toolbox-item-emoji", item.emoji || "🍽️"));
+          const copy = node("div", "toolbox-item-copy");
+          copy.append(node("strong", "", item.name || "غذای برنامه‌ریزی‌شده"));
+          copy.append(node("small", "", item.time ? item.time + " دقیقه" : day));
+          row.append(copy);
+          row.append(button("حذف", "removePlan", day + "|" + item.id, ""));
+          planList.append(row);
+        });
+      }
+      function renderAll() {
+        renderFavorites(); renderShopping(); renderPlan(); updateCounters(); syncFavoriteButtons();
+      }
+      function showPanel(name) {
+        ["favorites", "shopping", "planner"].forEach(key => {
+          const panel = document.getElementById(key + "-panel");
+          const tab = document.querySelector('[data-tool-tab="' + key + '"]');
+          panel.hidden = key !== name;
+          tab.setAttribute("aria-selected", String(key === name));
+        });
+      }
+      function openToolbox(panelName) {
+        toolbox.hidden = false; backdrop.hidden = false;
+        document.body.classList.add("toolbox-open");
+        renderAll(); showPanel(panelName || "favorites");
+        document.getElementById("toolbox-close").focus();
+      }
+      function closeToolbox() {
+        toolbox.hidden = true; backdrop.hidden = true;
+        document.body.classList.remove("toolbox-open");
+        document.getElementById("toolbox-open").focus();
+      }
+      function syncFavoriteButtons() {
+        document.querySelectorAll("[data-favorite-toggle]").forEach(btn => {
+          const saved = favorites.has(btn.dataset.favoriteToggle);
+          btn.setAttribute("aria-pressed", String(saved));
+          btn.textContent = saved ? "♥ ذخیره شد" : "♡ ذخیره";
+        });
+      }
+      function copyShopping() {
+        const text = Array.from(shopping.values()).map(item => "□ " + item.label).join("\n");
+        if (!text) return notify("لیست خرید شما خالی است.");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => notify("لیست خرید کپی شد.")).catch(() => notify("امکان کپی خودکار فراهم نشد."));
+        } else {
+          const field = node("textarea");
+          field.value = text; document.body.append(field); field.select();
+          try { document.execCommand("copy"); notify("لیست خرید کپی شد."); }
+          catch (_) { notify("کپی خودکار در این مرورگر پشتیبانی نمی‌شود."); }
+          field.remove();
+        }
+      }
+
+      document.getElementById("toolbox-open").addEventListener("click", () => openToolbox("favorites"));
+      document.getElementById("toolbox-close").addEventListener("click", closeToolbox);
+      document.getElementById("toolbox-close-bottom").addEventListener("click", closeToolbox);
+      backdrop.addEventListener("click", closeToolbox);
+      daySelect.addEventListener("change", renderPlan);
+      document.querySelectorAll("[data-tool-tab]").forEach(tab => tab.addEventListener("click", () => showPanel(tab.dataset.toolTab)));
+      document.getElementById("toolbox-copy").addEventListener("click", copyShopping);
+      document.getElementById("toolbox-clear-shopping").addEventListener("click", () => {
+        if (!shopping.size) return notify("لیست خرید از قبل خالی است.");
+        shopping.clear(); saveAll(); renderAll(); notify("لیست خرید پاک شد.");
+      });
+
+      document.addEventListener("click", event => {
+        const target = event.target.closest("button");
+        if (!target) return;
+        if (target.hasAttribute("data-favorite-toggle")) {
+          const card = target.closest(".dish-card");
+          if (!card) return;
+          const recipe = recipeFromCard(card);
+          if (favorites.has(recipe.id)) {
+            favorites.delete(recipe.id); notify("از علاقه‌مندی‌ها حذف شد.");
+          } else {
+            favorites.set(recipe.id, recipe); notify("به دفتر علاقه‌مندی‌ها اضافه شد.");
+          }
+          saveAll(); syncFavoriteButtons(); renderFavorites();
+          return;
+        }
+        if (target.hasAttribute("data-shopping-add")) {
+          const card = target.closest(".dish-card");
+          if (!card) return;
+          const missing = Array.from(card.querySelectorAll(".ing-pill.missing"));
+          if (!missing.length) return notify("همه مواد لازم را دارید؛ چیزی برای خرید کم نیست.");
+          let added = 0;
+          missing.forEach(pill => {
+            const id = pill.dataset.ingredientId;
+            if (!id || shopping.has(id)) return;
+            shopping.set(id, {
+              id,
+              label: pill.dataset.ingredientLabel || pill.textContent.replace("کم است", "").trim(),
+              emoji: pill.dataset.ingredientEmoji || "🛒"
+            });
+            added++;
+          });
+          saveAll(); renderShopping();
+          notify(added ? added + " ماده به لیست خرید اضافه شد." : "این مواد از قبل در لیست خرید هستند.");
+          return;
+        }
+        if (target.hasAttribute("data-plan-add")) {
+          const card = target.closest(".dish-card");
+          if (!card) return;
+          const recipe = recipeFromCard(card);
+          const day = daySelect.value;
+          if (!Array.isArray(planner[day])) planner[day] = [];
+          if (planner[day].some(item => item.id === recipe.id)) return notify("این غذا از قبل برای " + day + " ثبت شده است.");
+          planner[day].push(recipe);
+          saveAll(); renderPlan(); showPanel("planner");
+          notify("به برنامه غذایی " + day + " اضافه شد.");
+          return;
+        }
+        if (target.hasAttribute("data-remove-favorite")) {
+          favorites.delete(target.dataset.removeFavorite);
+          saveAll(); renderAll(); return;
+        }
+        if (target.hasAttribute("data-remove-shopping")) {
+          shopping.delete(target.dataset.removeShopping);
+          saveAll(); renderAll(); return;
+        }
+        if (target.hasAttribute("data-remove-plan")) {
+          const parts = target.dataset.removePlan.split("|");
+          const day = parts[0], id = parts.slice(1).join("|");
+          if (Array.isArray(planner[day])) planner[day] = planner[day].filter(item => item.id !== id);
+          saveAll(); renderPlan(); return;
+        }
+      });
+
+      document.addEventListener("keydown", event => { if (event.key === "Escape" && !toolbox.hidden) closeToolbox(); });
+      const results = document.getElementById("results");
+      if (results) {
+        new MutationObserver(syncFavoriteButtons).observe(results, {childList:true, subtree:true});
+      }
+      if (daySelect) {
+        const today = new Intl.DateTimeFormat("fa-IR", {weekday:"long"}).format(new Date());
+        if (Array.from(daySelect.options).some(option => option.value === today)) daySelect.value = today;
+      }
+      renderAll();
+
+      // PWA installation prompt. Browsers that do not expose it simply keep the site usable.
+      const installButton = document.getElementById("install-app");
+      window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault(); installPrompt = event; installButton.hidden = false;
+      });
+      installButton.addEventListener("click", async () => {
+        if (!installPrompt) return notify("از منوی مرورگر، گزینه «نصب برنامه» را انتخاب کنید.");
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null; installButton.hidden = true;
+      });
+      window.addEventListener("appinstalled", () => notify("چی بپزم؟ به صفحه برنامه‌های شما اضافه شد."));
+
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+      }
+
+      // A light-weight, decorative 3D cooking scene. CSS remains as a graceful fallback.
+      const canvas = document.getElementById("kitchen-scene");
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (canvas && !reduceMotion) {
+        import("https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js").then(THREE => {
+          const host = canvas.parentElement;
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
+          camera.position.set(0, 1.0, 7.2);
+          camera.lookAt(0, 0.05, 0);
+          const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:"low-power"});
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+          renderer.setClearColor(0x000000, 0);
+          renderer.outputColorSpace = THREE.SRGBColorSpace;
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.15;
+          scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+          const keyLight = new THREE.DirectionalLight(0xffe2bd, 3.1);
+          keyLight.position.set(-3, 5, 6); scene.add(keyLight);
+          const rimLight = new THREE.PointLight(0xf07b35, 75, 15);
+          rimLight.position.set(3, 2.5, -1); scene.add(rimLight);
+
+          const kitchen = new THREE.Group(); scene.add(kitchen);
+          const ceramic = new THREE.MeshStandardMaterial({color:0xc94b24, roughness:.28, metalness:.08});
+          const inner = new THREE.MeshStandardMaterial({color:0x5f291b, roughness:.36});
+          const gold = new THREE.MeshStandardMaterial({color:0xf3bd69, roughness:.24, metalness:.66});
+          const stew = new THREE.MeshStandardMaterial({color:0xc66a2b, roughness:.24, metalness:.04});
+          const bowlProfile = [
+            new THREE.Vector2(0,0), new THREE.Vector2(.72,0), new THREE.Vector2(.94,.1),
+            new THREE.Vector2(1.12,.3), new THREE.Vector2(1.23,.57), new THREE.Vector2(1.18,.65)
+          ];
+          const bowl = new THREE.Mesh(new THREE.LatheGeometry(bowlProfile,72), ceramic);
+          bowl.position.y = -.42; bowl.scale.set(1,.95,.8); kitchen.add(bowl);
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(1.18,.065,16,80), gold);
+          rim.rotation.x = Math.PI/2; rim.position.y = .18; rim.scale.z = .8; kitchen.add(rim);
+          const soup = new THREE.Mesh(new THREE.CircleGeometry(1.08,72), stew);
+          soup.rotation.x = -Math.PI/2; soup.position.y = .155; soup.scale.set(1,.8,1); kitchen.add(soup);
+          const innerDisk = new THREE.Mesh(new THREE.CircleGeometry(1.0,64), inner);
+          innerDisk.rotation.x = -Math.PI/2; innerDisk.position.y = .16; innerDisk.scale.set(1,.8,1); kitchen.add(innerDisk);
+          const soupTop = new THREE.Mesh(new THREE.CircleGeometry(.98,64), stew);
+          soupTop.rotation.x = -Math.PI/2; soupTop.position.y = .17; soupTop.scale.set(1,.8,1); kitchen.add(soupTop);
+
+          const herbMat = new THREE.MeshStandardMaterial({color:0x4c8b42, roughness:.5});
+          const tomatoMat = new THREE.MeshStandardMaterial({color:0xd74728, roughness:.28});
+          const creamMat = new THREE.MeshStandardMaterial({color:0xffd99b, roughness:.33});
+          for (let i=0;i<11;i++) {
+            const angle = i * Math.PI * 2 / 11;
+            const garnish = new THREE.Mesh(new THREE.SphereGeometry(.095 + (i%3)*.018,16,12), i%3===0 ? herbMat : (i%3===1 ? creamMat : tomatoMat));
+            garnish.position.set(Math.cos(angle)*(.35+(i%2)*.18), .19, Math.sin(angle)*(.27+(i%2)*.14));
+            garnish.scale.set(1.3,.42,.75); kitchen.add(garnish);
+          }
+          for (let i=0;i<7;i++) {
+            const leaf = new THREE.Mesh(new THREE.SphereGeometry(.16,18,12), herbMat);
+            leaf.position.set(Math.cos(i*2.4)*.5,.24,Math.sin(i*2.4)*.42);
+            leaf.scale.set(1.8,.22,.62); leaf.rotation.y=i*.8; kitchen.add(leaf);
+          }
+          const orbit = new THREE.Group(); scene.add(orbit);
+          const produce = [
+            {c:0xd8462b,x:-2.0,y:.55,z:.1,s:.34},
+            {c:0xf0b846,x:2.0,y:.85,z:-.25,s:.28},
+            {c:0x70944b,x:-1.62,y:-.65,z:.15,s:.25},
+            {c:0xf6e1b9,x:1.75,y:-.72,z:.2,s:.23}
+          ];
+          produce.forEach((item,index) => {
+            const material = new THREE.MeshStandardMaterial({color:item.c, roughness:.34});
+            const mesh = new THREE.Mesh(new THREE.SphereGeometry(item.s,24,18),material);
+            mesh.position.set(item.x,item.y,item.z);
+            mesh.scale.set(1.05,.82,1.15); mesh.rotation.z=index*.7; orbit.add(mesh);
+          });
+          const steam = [];
+          const steamMat = new THREE.MeshBasicMaterial({color:0xfff4df,transparent:true,opacity:.27,depthWrite:false});
+          for (let i=0;i<5;i++) {
+            const puff = new THREE.Mesh(new THREE.SphereGeometry(.13+(i%2)*.04,12,10),steamMat.clone());
+            puff.position.set((i-2)*.18,.72+(i%3)*.18,-.05);
+            steam.push({mesh:puff,offset:i*.8}); scene.add(puff);
+          }
+          const floorGlow = new THREE.Mesh(new THREE.CircleGeometry(1.8,64), new THREE.MeshBasicMaterial({color:0xf1a15a,transparent:true,opacity:.10,depthWrite:false}));
+          floorGlow.rotation.x=-Math.PI/2; floorGlow.position.y=-.47; floorGlow.scale.set(1.3,.75,1); scene.add(floorGlow);
+
+          let pointerX=0, pointerY=0;
+          host.addEventListener("pointermove", event => {
+            const rect=host.getBoundingClientRect();
+            pointerX=((event.clientX-rect.left)/rect.width-.5)*2;
+            pointerY=((event.clientY-rect.top)/rect.height-.5)*2;
+          }, {passive:true});
+          host.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0;},{passive:true});
+          const resize=()=>{
+            const width=Math.max(1,host.clientWidth), height=Math.max(1,host.clientHeight);
+            camera.aspect=width/height; camera.updateProjectionMatrix(); renderer.setSize(width,height,false);
+          };
+          new ResizeObserver(resize).observe(host); resize();
+          const clock=new THREE.Clock();
+          let frame=0;
+          const animate=()=>{
+            frame=requestAnimationFrame(animate);
+            const time=clock.getElapsedTime();
+            kitchen.rotation.y=Math.sin(time*.35)*.12 + pointerX*.075;
+            kitchen.rotation.x=pointerY*-.045;
+            orbit.rotation.y=time*.18;
+            orbit.children.forEach((mesh,i)=>{mesh.position.y=produce[i].y+Math.sin(time*1.15+i)*.075;});
+            steam.forEach(item=>{
+              const phase=(time*.34+item.offset)%1;
+              item.mesh.position.y=.7+phase*1.45;
+              item.mesh.position.x=Math.sin(time*1.2+item.offset)*.13;
+              item.mesh.scale.setScalar(.72+phase*.8);
+              item.mesh.material.opacity=.24*(1-phase);
+            });
+            renderer.render(scene,camera);
+          };
+          animate();
+          document.addEventListener("visibilitychange",()=>{
+            if (document.hidden) cancelAnimationFrame(frame);
+            else animate();
+          });
+        }).catch(() => {
+          canvas.parentElement.classList.add("scene-fallback");
+        });
+      }
+    })();
   </script>
 </body>
 </html>
