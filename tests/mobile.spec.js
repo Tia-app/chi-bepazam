@@ -67,3 +67,63 @@ test("one-missing-ingredient suggestions can populate the shopping list", async 
   await page.locator('.toolbox-tab[data-tool-tab="shopping"]').click();
   await expect(page.locator("#shopping-list")).toContainText("روغن");
 });
+
+test("ingredient selection stays visibly synchronized across category changes", async ({ page }) => {
+  const egg = page.locator('.chip[data-id="egg"]');
+  await expect(egg).toHaveAttribute("aria-pressed", "false");
+
+  await egg.click();
+  await expect(egg).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#tray")).toBeVisible();
+  await expect(page.locator("#selection-count")).toContainText("۱ ماده");
+
+  const vegetableTab = page.locator('.tab[data-group="veg"]');
+  await vegetableTab.click();
+  await expect(vegetableTab).toHaveAttribute("aria-selected", "true");
+  const tomato = page.locator('.chip[data-id="tomato"]');
+  await tomato.click();
+  await expect(tomato).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#selection-count")).toContainText("۲ ماده");
+
+  await page.locator('.tab[data-group="protein"]').click();
+  await expect(egg).toHaveAttribute("aria-pressed", "true");
+  await egg.click();
+  await expect(egg).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#selection-count")).toContainText("۱ ماده");
+  await expect(page.locator("#tray")).toContainText("گوجه");
+});
+
+test("select all and clear controls update every visible ingredient", async ({ page }) => {
+  const chips = page.locator("#ingredients .chip[data-id]");
+  const selectAll = page.locator("#select-all");
+
+  await selectAll.click();
+  await expect(page.locator("#ingredients .chip[aria-pressed='true']")).toHaveCount(await chips.count());
+  await expect(page.locator("#tray")).toBeVisible();
+
+  await selectAll.click();
+  await expect(page.locator("#ingredients .chip[aria-pressed='true']")).toHaveCount(0);
+
+  await page.locator('.chip[data-id="egg"]').click();
+  await page.locator("#clear-selection").click();
+  await expect(page.locator("#ingredients .chip[data-id='egg']")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#tray")).toBeHidden();
+});
+
+test("the kitchen hero has an active offline CSS 3D scene and motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const scene = page.locator("#kitchen-scene");
+  await expect(scene).toBeVisible();
+  await expect(scene.locator(".scene-bowl")).toBeVisible();
+  await expect(scene.locator(".scene-produce")).toHaveCount(2);
+
+  const animation = await scene.locator(".scene-bowl").evaluate(element => ({
+    name: getComputedStyle(element).animationName,
+    duration: getComputedStyle(element).animationDuration,
+    transformStyle: getComputedStyle(element).transformStyle
+  }));
+  expect(animation.name).toBe("scene-bowl-float");
+  expect(animation.duration).not.toBe("0s");
+  expect(animation.transformStyle).toBe("preserve-3d");
+  await expect(scene.locator(".scene-steam")).toHaveCount(3);
+});
