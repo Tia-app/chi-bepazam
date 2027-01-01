@@ -27,7 +27,7 @@ void main() {
       final chip = find.text(name).first;
       await tester.ensureVisible(chip);
       await tester.tap(chip);
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 220));
     }
     expect(find.text('۱۴ ماده انتخاب شده'), findsOneWidget);
     expect(find.byKey(const ValueKey('ingredient-egg')), findsOneWidget);
