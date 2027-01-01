@@ -1,4 +1,4 @@
-name: Android Release
+name: Flutter Android Release
 
 on:
   workflow_dispatch:
@@ -15,15 +15,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
         with:
-          node-version: 24
-      - name: Set up Java
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "21"
+          channel: stable
+          cache: true
       - name: Validate release signing secrets
         shell: bash
         env:
@@ -38,28 +34,20 @@ jobs:
               exit 1
             fi
           done
-      - name: Set up Android command-line tools
-        uses: android-actions/setup-android@v4
-        with:
-          packages: ''
-      - name: Install Android 17 API 37.0 platform and Build Tools
-        run: sdkmanager --channel=3 --install "platform-tools" "platforms;android-37.0" "build-tools;37.0.0"
-      - name: Install Node dependencies
-        run: npm install --no-audit --no-fund
-      - name: Build web assets
-        run: npm run build
-      - name: Create Android project
+      - name: Generate native Android runner
+        shell: bash
         run: |
-          if [ ! -d android ]; then
-            npx cap add android
-          fi
-      - name: Sync Capacitor
-        run: npx cap sync android
-      - name: Build Android App Bundle
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew --no-daemon bundleRelease
+          flutter create --project-name chibepazam --org com.tia --platforms android --no-pub /tmp/chi-bepazam-runner
+          mkdir -p flutter_app
+          cp -R /tmp/chi-bepazam-runner/android flutter_app/android
+          cp /tmp/chi-bepazam-runner/.metadata flutter_app/.metadata
+          sed -i 's/android:label="chibepazam"/android:label="چی بپزم؟"/' flutter_app/android/app/src/main/AndroidManifest.xml
+      - name: Install Flutter dependencies
+        working-directory: flutter_app
+        run: flutter pub get
+      - name: Build Flutter App Bundle
+        working-directory: flutter_app
+        run: flutter build appbundle --release
       - name: Sign and verify App Bundle
         shell: bash
         env:
@@ -70,7 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           KEYSTORE_FILE="$RUNNER_TEMP/chi-bepazam-release.jks"
-          AAB_FILE="android/app/build/outputs/bundle/release/app-release.aab"
+          AAB_FILE="flutter_app/build/app/outputs/bundle/release/app-release.aab"
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
           test -s "$KEYSTORE_FILE"
           jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
@@ -80,13 +68,13 @@ jobs:
             "$AAB_FILE" "$ANDROID_KEY_ALIAS"
           jarsigner -verify -certs "$AAB_FILE"
           sha256sum "$AAB_FILE" > "$AAB_FILE.sha256"
-      - name: Upload signed Android App Bundle
+      - name: Upload signed Flutter App Bundle
         uses: actions/upload-artifact@v4
         with:
-          name: chi-bepazam-android-release
+          name: chi-bepazam-flutter-android-release
           path: |
-            android/app/build/outputs/bundle/release/app-release.aab
-            android/app/build/outputs/bundle/release/app-release.aab.sha256
+            flutter_app/build/app/outputs/bundle/release/app-release.aab
+            flutter_app/build/app/outputs/bundle/release/app-release.aab.sha256
           if-no-files-found: error
           retention-days: 90
       - name: Publish GitHub Release for version tags
@@ -95,6 +83,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            android/app/build/outputs/bundle/release/app-release.aab \
-            android/app/build/outputs/bundle/release/app-release.aab.sha256 \
+            flutter_app/build/app/outputs/bundle/release/app-release.aab \
+            flutter_app/build/app/outputs/bundle/release/app-release.aab.sha256 \
             --title "$GITHUB_REF_NAME" --generate-notes

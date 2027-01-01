@@ -23,6 +23,25 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Verify app and build web assets
         run: npm run verify
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate Flutter Android runner for tests
+        shell: bash
+        run: |
+          flutter create --project-name chibepazam --org com.tia --platforms android --no-pub /tmp/chi-bepazam-runner
+          mkdir -p flutter_app
+          cp -R /tmp/chi-bepazam-runner/android flutter_app/android
+          cp /tmp/chi-bepazam-runner/.metadata flutter_app/.metadata
+      - name: Analyze and test native Dart app
+        working-directory: flutter_app
+        run: |
+          flutter pub get
+          flutter analyze --fatal-infos
+          flutter test
       - name: Install Chromium for mobile browser tests
         run: npx playwright install --with-deps chromium
       - name: Run mobile browser tests

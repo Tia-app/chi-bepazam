@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:chi_bepazam/main.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  testWidgets('all fourteen protein ingredients are native tappable controls', (tester) async {
+    await tester.view.setPhysicalSize(const Size(440, 956));
+    await tester.view.setDevicePixelRatio(1);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ChiBepazamApp());
+    await tester.pumpAndSettle();
+
+    const names = <String>[
+      'تخم‌مرغ', 'مرغ', 'گوشت تکه', 'گوشت چرخ‌کرده', 'ماهی', 'تن ماهی',
+      'میگو', 'سوسیس', 'عدس', 'نخود', 'لوبیا قرمز', 'ماش', 'لپه', 'باقالی',
+    ];
+    for (final name in names) {
+      final chip = find.text(name).first;
+      await tester.ensureVisible(chip);
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('۱۴ ماده انتخاب شده'), findsOneWidget);
+    expect(find.byKey(const ValueKey('ingredient-egg')), findsOneWidget);
+    expect(find.byKey(const ValueKey('ingredient-fava')), findsOneWidget);
+
+    for (final name in names.reversed) {
+      final chip = find.text(name).first;
+      await tester.ensureVisible(chip);
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('مواد موجود را لمس کن تا به سینی اضافه شوند.'), findsOneWidget);
+  });
+}

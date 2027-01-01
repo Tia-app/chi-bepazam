@@ -1,4 +1,4 @@
-name: Android APK
+name: Flutter Android APK
 
 on:
   push:
@@ -10,47 +10,38 @@ permissions:
 
 jobs:
   build-android:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
         with:
-          node-version: 24
-      - name: Set up Java
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "21"
-      - name: Set up Android command-line tools
-        uses: android-actions/setup-android@v4
-        with:
-          packages: ''
-      - name: Install Android 17 API 37.0 platform and Build Tools
+          channel: stable
+          cache: true
+      - name: Generate native Android runner
         shell: bash
         run: |
-          sdkmanager --channel=3 --install "platform-tools" "platforms;android-37.0" "build-tools;37.0.0"
-      - name: Install Node dependencies
-        run: npm install --no-audit --no-fund
-      - name: Build web assets
-        run: npm run build
-      - name: Create Android project when it is not committed yet
+          flutter create --project-name chibepazam --org com.tia --platforms android --no-pub /tmp/chi-bepazam-runner
+          mkdir -p flutter_app
+          cp -R /tmp/chi-bepazam-runner/android flutter_app/android
+          cp /tmp/chi-bepazam-runner/.metadata flutter_app/.metadata
+          sed -i 's/android:label="chibepazam"/android:label="چی بپزم؟"/' flutter_app/android/app/src/main/AndroidManifest.xml
+      - name: Install Flutter dependencies
+        working-directory: flutter_app
+        run: flutter pub get
+      - name: Analyze and test Dart app
+        working-directory: flutter_app
         run: |
-          if [ ! -d android ]; then
-            npx cap add android
-          fi
-      - name: Sync Capacitor
-        run: npx cap sync android
-      - name: Build Debug APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
-      - name: Upload APK
+          flutter analyze --fatal-infos
+          flutter test
+      - name: Build native Flutter APK
+        working-directory: flutter_app
+        run: flutter build apk --debug
+      - name: Upload native Flutter APK
         uses: actions/upload-artifact@v4
         with:
-          name: chi-bepazam-android-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: chi-bepazam-flutter-android-debug
+          path: flutter_app/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 30
