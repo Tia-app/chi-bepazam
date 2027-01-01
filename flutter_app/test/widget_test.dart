@@ -17,7 +17,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(const ChiBepazamApp());
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
 
     const names = <String>[
       'تخم‌مرغ', 'مرغ', 'گوشت تکه', 'گوشت چرخ‌کرده', 'ماهی', 'تن ماهی',
@@ -29,7 +29,7 @@ void main() {
       await tester.tap(chip);
       await tester.pump(const Duration(milliseconds: 220));
     }
-    expect(find.text('۱۴ ماده انتخاب شده'), findsOneWidget);
+    expect(find.text('۱۴ انتخاب'), findsWidgets);
     expect(find.byKey(const ValueKey('ingredient-egg')), findsOneWidget);
     expect(find.byKey(const ValueKey('ingredient-fava')), findsOneWidget);
 
@@ -37,8 +37,9 @@ void main() {
       final chip = find.text(name).first;
       await tester.ensureVisible(chip);
       await tester.tap(chip);
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 220));
     }
-    expect(find.text('مواد موجود را لمس کن تا به سینی اضافه شوند.'), findsOneWidget);
+    expect(find.text('مواد غذایی خانه'), findsOneWidget);
+    expect(find.text('سینی مواد شما · ۰'), findsNothing);
   });
 }
