@@ -69,9 +69,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 220));
     expect(find.text('۱۳ انتخاب'), findsWidgets);
 
-    await tester.drag(pageScroll, const Offset(0, 1800));
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('پاک‌کردن').first);
+    final clearButton = find.text('پاک‌کردن').first;
+    await tester.ensureVisible(clearButton);
+    await tester.tap(clearButton);
     await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.text('۱۳ انتخاب'), findsNothing);
