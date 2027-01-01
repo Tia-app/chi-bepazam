@@ -64,7 +64,7 @@ jobs:
           s = p.read_text()
           if "val keystoreProperties = Properties()" not in s:
               s = "import java.util.Properties\nimport java.io.FileInputStream\n\n" + s
-              marker = "}\\n\\nandroid {"
+              marker = "}\n\nandroid {"
               config = """}
 
           val keystoreProperties = Properties()
