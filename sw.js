@@ -1,4 +1,4 @@
-const CACHE_NAME = "chi-bepazam-shell-v6";
+const CACHE_NAME = "chi-bepazam-shell-v7";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./assets/icon.svg"];
 
 self.addEventListener("install", event => {
