@@ -23,16 +23,14 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - name: Accept Android SDK licenses and install API 37
+      - name: Set up Android command-line tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+      - name: Install Android 17 / API 37 platform
         shell: bash
         run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "$SDKMANAGER" ]; then
-            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
-          fi
-          test -x "$SDKMANAGER"
-          yes | "$SDKMANAGER" --licenses >/dev/null || true
-          "$SDKMANAGER" --install "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          sdkmanager --install "platform-tools" "platforms;android-37" "build-tools;37.0.0"
       - name: Install Node dependencies
         run: npm install --no-audit --no-fund
       - name: Build web assets
