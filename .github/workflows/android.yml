@@ -1,4 +1,4 @@
-name: Flutter Android APK
+name: Flutter Android Release APK
 
 on:
   push:
@@ -35,13 +35,13 @@ jobs:
         run: |
           flutter analyze --fatal-infos
           flutter test
-      - name: Build native Flutter APK
+      - name: Build optimized universal Release APK
         working-directory: flutter_app
-        run: flutter build apk --debug
-      - name: Upload native Flutter APK
+        run: flutter build apk --release --obfuscate --split-debug-info=build/symbols
+      - name: Upload single universal Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: chi-bepazam-flutter-android-debug
-          path: flutter_app/build/app/outputs/flutter-apk/app-debug.apk
+          name: chi-bepazam-flutter-android-release
+          path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
