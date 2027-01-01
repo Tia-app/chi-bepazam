@@ -127,3 +127,28 @@ test("the kitchen hero has an active offline CSS 3D scene and motion", async ({ 
   expect(animation.transformStyle).toBe("preserve-3d");
   await expect(scene.locator(".scene-steam")).toHaveCount(3);
 });
+
+test("real touchscreen taps select and deselect ingredients on mobile", async ({ page }) => {
+  async function tap(locator) {
+    await expect(locator).toBeVisible();
+    const box = await locator.boundingBox();
+    expect(box, "ingredient control must have a visible hit area").not.toBeNull();
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+  }
+
+  const egg = page.locator('.chip[data-id="egg"]');
+  await expect(egg).toHaveAttribute("aria-pressed", "false");
+  await tap(egg);
+  await expect(egg).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#selection-count")).toContainText("۱ ماده");
+
+  const chicken = page.locator('.chip[data-id="chicken"]');
+  await tap(chicken);
+  await expect(chicken).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#selection-count")).toContainText("۲ ماده");
+
+  await tap(egg);
+  await expect(egg).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#selection-count")).toContainText("۱ ماده");
+  await expect(page.locator("#tray")).toContainText("مرغ");
+});
