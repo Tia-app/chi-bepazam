@@ -19,6 +19,20 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Validate release signing secrets
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing required Actions secret: $name"
+              exit 1
+            fi
+          done
       - name: Generate native Android runner
         shell: bash
         run: |
@@ -27,6 +41,51 @@ jobs:
           cp -R /tmp/chi-bepazam-runner/android flutter_app/android
           cp /tmp/chi-bepazam-runner/.metadata flutter_app/.metadata
           sed -i 's/android:label="chibepazam"/android:label="چی بپزم؟"/' flutter_app/android/app/src/main/AndroidManifest.xml
+      - name: Configure private release signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > flutter_app/android/app/upload-keystore.jks
+          test -s flutter_app/android/app/upload-keystore.jks
+          cat > flutter_app/android/key.properties <<EOF
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyPassword=$ANDROID_KEY_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          storeFile=app/upload-keystore.jks
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("flutter_app/android/app/build.gradle.kts")
+          s = p.read_text()
+          if "val keystoreProperties = Properties()" not in s:
+              s = "import java.util.Properties\nimport java.io.FileInputStream\n\n" + s
+              marker = "plugins {"
+              s = s.replace(marker, """val keystoreProperties = Properties()
+          val keystorePropertiesFile = rootProject.file("key.properties")
+          if (keystorePropertiesFile.exists()) {
+              keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+          }
+
+          plugins {""", 1)
+          if 'create("release")' not in s:
+              s = s.replace("    buildTypes {", """    signingConfigs {
+                  create("release") {
+                      keyAlias = keystoreProperties["keyAlias"] as String
+                      keyPassword = keystoreProperties["keyPassword"] as String
+                      storeFile = file(keystoreProperties["storeFile"] as String)
+                      storePassword = keystoreProperties["storePassword"] as String
+                  }
+              }
+
+              buildTypes {""", 1)
+              s = s.replace('            signingConfig = signingConfigs.getByName("debug")', '            signingConfig = signingConfigs.getByName("release")', 1)
+          p.write_text(s)
+          PY
       - name: Install Flutter dependencies
         working-directory: flutter_app
         run: flutter pub get
@@ -35,13 +94,22 @@ jobs:
         run: |
           flutter analyze --fatal-infos
           flutter test
-      - name: Build optimized universal Release APK
+      - name: Build optimized signed universal Release APK
         working-directory: flutter_app
         run: flutter build apk --release --obfuscate --split-debug-info=build/symbols
-      - name: Upload single universal Release APK
+      - name: Verify APK release signature
+        shell: bash
+        run: |
+          APK="flutter_app/build/app/outputs/flutter-apk/app-release.apk"
+          apksigner verify --verbose "$APK"
+          apksigner verify --print-certs "$APK"
+          sha256sum "$APK" > "$APK.sha256"
+      - name: Upload single signed universal Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: chi-bepazam-flutter-android-release
-          path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
+          name: chi-bepazam-flutter-android-release-signed
+          path: |
+            flutter_app/build/app/outputs/flutter-apk/app-release.apk
+            flutter_app/build/app/outputs/flutter-apk/app-release.apk.sha256
           if-no-files-found: error
           retention-days: 30
