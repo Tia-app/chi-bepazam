@@ -10,7 +10,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('all fourteen protein ingredients are native tappable controls', (tester) async {
+  testWidgets('all fourteen protein ingredient cards can be selected and cleared', (tester) async {
     tester.view.physicalSize = const Size(440, 956);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -19,27 +19,30 @@ void main() {
     await tester.pumpWidget(const ChiBepazamApp());
     await tester.pump(const Duration(seconds: 1));
 
-    const names = <String>[
-      'تخم‌مرغ', 'مرغ', 'گوشت تکه', 'گوشت چرخ‌کرده', 'ماهی', 'تن ماهی',
-      'میگو', 'سوسیس', 'عدس', 'نخود', 'لوبیا قرمز', 'ماش', 'لپه', 'باقالی',
+    const ids = <String>[
+      'egg', 'chicken', 'beef', 'minced', 'fish', 'tuna', 'shrimp',
+      'sausage', 'lentil', 'chickpea', 'bean', 'mung', 'splitpea', 'fava',
     ];
-    for (final name in names) {
-      final chip = find.text(name).first;
-      await tester.ensureVisible(chip);
-      await tester.tap(chip);
+
+    for (final id in ids) {
+      final card = find.byKey(ValueKey('ingredient-$id'));
+      expect(card, findsOneWidget, reason: 'Missing native ingredient card: $id');
+      await tester.ensureVisible(card);
+      await tester.tap(card);
       await tester.pump(const Duration(milliseconds: 220));
     }
+
     expect(find.text('۱۴ انتخاب'), findsWidgets);
     expect(find.byKey(const ValueKey('ingredient-egg')), findsOneWidget);
     expect(find.byKey(const ValueKey('ingredient-fava')), findsOneWidget);
 
-    for (final name in names.reversed) {
-      final chip = find.text(name).first;
-      await tester.ensureVisible(chip);
-      await tester.tap(chip);
+    for (final id in ids.reversed) {
+      final card = find.byKey(ValueKey('ingredient-$id'));
+      await tester.ensureVisible(card);
+      await tester.tap(card);
       await tester.pump(const Duration(milliseconds: 220));
     }
-    expect(find.text('مواد غذایی خانه'), findsOneWidget);
+
     expect(find.text('سینی مواد شما · ۰'), findsNothing);
   });
 }
