@@ -1,0 +1,2903 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#c33d17" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="چی بپزم؟ — با مواد موجود در خانه، از میان بیش از صد دستور غذای خانگی ایرانی، غذای مناسب پیدا کن." />
+  <title>چی بپزم؟ | آشپزخانه هوشمند خانه</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf3e7;
+      --card: #fffdf9;
+      --card-soft: #fff8ef;
+      --ink: #2b1d15;
+      --ink-2: #4c382b;
+      --muted: #8a7667;
+      --line: rgba(106, 68, 38, 0.13);
+      --line-strong: rgba(106, 68, 38, 0.22);
+      --flame: #e2532b;
+      --flame-deep: #c33d17;
+      --tangerine: #f58a2f;
+      --saffron: #f5b23f;
+      --honey: #ffe4b7;
+      --basil: #2c7a57;
+      --basil-soft: #e7f4ec;
+      --amber: #a45a08;
+      --amber-soft: #fff1da;
+      --shadow-sm: 0 2px 10px rgba(94, 55, 25, 0.06);
+      --shadow-md: 0 14px 36px rgba(94, 55, 25, 0.11);
+      --shadow-lg: 0 30px 70px rgba(94, 55, 25, 0.16);
+      --radius-xl: 32px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --font: "Vazirmatn", "Vazir", "IRANSansX", "IRANSans", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-bottom: 118px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--ink);
+      line-height: 1.85;
+      background:
+        radial-gradient(1100px 620px at 88% -12%, #ffd9ad 0%, rgba(255, 217, 173, 0) 62%),
+        radial-gradient(900px 560px at 2% 4%, #ffe8d2 0%, rgba(255, 232, 210, 0) 58%),
+        radial-gradient(800px 520px at 50% 110%, #f9dfc0 0%, rgba(249, 223, 192, 0) 62%),
+        linear-gradient(180deg, #fdf7ef 0%, #fbf2e6 48%, #f9eee0 100%);
+      background-attachment: fixed;
+      padding-bottom: 138px;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.55;
+      background-image: radial-gradient(rgba(138, 84, 40, 0.13) 1px, transparent 1.2px);
+      background-size: 24px 24px;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent 62%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent 62%);
+    }
+    button, input { font-family: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(226, 83, 43, 0.38);
+      outline-offset: 2px;
+    }
+    ::selection { background: #ffd3ad; color: #3b2010; }
+
+    .icon { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: middle; flex: none; }
+    .shell { width: min(1160px, calc(100% - 36px)); margin-inline: auto; }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      width: min(1160px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 22px 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+    .brand-mark {
+      width: 46px; height: 46px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 15px;
+      color: #fff;
+      background: linear-gradient(140deg, #f47a35 0%, #e2532b 48%, #bc3714 100%);
+      box-shadow: 0 10px 22px rgba(208, 68, 26, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .brand-mark .icon { width: 25px; height: 25px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.35; }
+    .brand-text strong { font-size: 18px; font-weight: 900; letter-spacing: -0.2px; }
+    .brand-text small { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .topbar-note {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 600; color: var(--muted);
+      background: rgba(255, 253, 249, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-sm);
+      padding: 7px 14px; border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+    .topbar-note i { width: 8px; height: 8px; border-radius: 50%; background: #3f9a6e; box-shadow: 0 0 0 4px rgba(63, 154, 110, 0.14); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; text-align: center; padding: 40px 10px 32px; }
+    .hero-art { position: absolute; inset: 0; pointer-events: none; }
+    .float-card {
+      position: absolute;
+      width: 76px; height: 76px;
+      display: grid; place-items: center;
+      font-size: 36px;
+      border-radius: 25px;
+      background: rgba(255, 253, 249, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 20px 42px rgba(120, 70, 30, 0.15);
+      backdrop-filter: blur(8px);
+      animation: floaty 7s ease-in-out infinite;
+    }
+    .float-card::after {
+      content: ""; position: absolute; inset: 7px; border-radius: 19px;
+      border: 1px dashed rgba(208, 108, 48, 0.2);
+    }
+    .f1 { right: 5%; top: 8%; transform: rotate(-9deg); animation-delay: -1s; }
+    .f2 { left: 7%; top: 14%; transform: rotate(8deg); animation-delay: -3s; animation-duration: 8s; }
+    .f3 { right: 12%; bottom: 4%; transform: rotate(6deg); animation-delay: -5s; animation-duration: 9s; }
+    .f4 { left: 4%; bottom: 12%; transform: rotate(-7deg); animation-delay: -2s; }
+    .f5 { right: 1%; top: 46%; transform: rotate(12deg) scale(0.78); animation-delay: -4s; }
+    .f6 { left: 1%; top: 50%; transform: rotate(-12deg) scale(0.78); animation-delay: -6s; }
+    @keyframes floaty {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -12px; }
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 15px 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-sm);
+      color: var(--flame-deep);
+      font-size: 13px; font-weight: 800;
+      backdrop-filter: blur(10px);
+      animation: fadeUp 0.6s ease both;
+    }
+    .eyebrow .icon { color: var(--tangerine); }
+    .hero h1 {
+      position: relative;
+      display: inline-block;
+      margin: 12px 0 6px;
+      font-size: clamp(56px, 9vw, 96px);
+      line-height: 1.18;
+      font-weight: 900;
+      letter-spacing: -2px;
+      animation: fadeUp 0.7s 0.05s ease both;
+    }
+    .hero h1 .grad {
+      position: relative;
+      display: inline-block;
+      padding-inline: 0.04em 0.1em;
+      background: linear-gradient(135deg, #d6441b 0%, #ee7426 48%, #e89c25 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero h1 .grad::after {
+      content: "";
+      position: absolute;
+      right: 4%; left: 0; bottom: -2px;
+      height: 14px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 16' preserveAspectRatio='none'%3E%3Cpath d='M4 11 C 55 2, 120 3, 216 8' fill='none' stroke='%23f2a33a' stroke-width='5' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      z-index: -1;
+    }
+    .hero-sub {
+      max-width: 640px;
+      margin: 10px auto 0;
+      color: var(--ink-2);
+      font-size: clamp(15px, 1.7vw, 17.5px);
+      line-height: 2;
+      animation: fadeUp 0.7s 0.12s ease both;
+    }
+    .hero-sub strong { color: var(--flame-deep); font-weight: 800; }
+    .hero-stats {
+      display: inline-flex;
+      align-items: stretch;
+      margin-top: 22px;
+      padding: 10px 6px;
+      border-radius: 24px;
+      background: rgba(255, 253, 249, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(12px);
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .stat { padding: 4px 26px; display: flex; flex-direction: column; align-items: center; line-height: 1.45; }
+    .stat + .stat { border-right: 1px solid var(--line); }
+    .stat strong { font-size: 25px; font-weight: 900; color: var(--ink); letter-spacing: -0.5px; }
+    .stat strong em { font-style: normal; color: var(--flame); }
+    .stat span { font-size: 12px; color: var(--muted); font-weight: 600; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Picker ---------- */
+    .picker {
+      position: relative;
+      margin-top: 8px;
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.97), rgba(255, 249, 241, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(120, 75, 35, 0.045);
+      scroll-margin-top: 20px;
+    }
+    .picker.attention { animation: nudge 0.5s ease; }
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-7px); }
+      44% { transform: translateX(7px); }
+      66% { transform: translateX(-4px); }
+      82% { transform: translateX(4px); }
+    }
+    .picker-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .section-heading { display: flex; align-items: center; gap: 14px; }
+    .heading-icon {
+      width: 52px; height: 52px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 18px;
+      color: var(--flame-deep);
+      background: linear-gradient(145deg, #fff3e2, #ffe4c4);
+      border: 1px solid #ffead3;
+      box-shadow: inset 0 1px 0 #fff, 0 8px 18px rgba(160, 96, 42, 0.1);
+      font-size: 26px;
+    }
+    .section-heading h2 { margin: 0; font-size: clamp(20px, 2.4vw, 25px); font-weight: 900; line-height: 1.5; letter-spacing: -0.3px; }
+    .section-heading p { margin: 1px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 340px;
+      min-width: 230px;
+    }
+    .search-box .icon {
+      position: absolute; right: 15px; top: 50%; translate: 0 -50%;
+      color: #a38d7c; width: 19px; height: 19px; pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      height: 48px;
+      border-radius: 16px;
+      border: 1.5px solid #eddfce;
+      background: #fffaf4;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 44px 0 40px;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .search-box input::placeholder { color: #ad9a8a; font-weight: 500; }
+    .search-box input:focus {
+      outline: none;
+      background: #fff;
+      border-color: #e9aa7f;
+      box-shadow: 0 0 0 4px rgba(240, 138, 74, 0.14);
+    }
+    .search-clear {
+      position: absolute; left: 9px; top: 50%; translate: 0 -50%;
+      width: 30px; height: 30px; border-radius: 10px; border: 0;
+      background: #f6e8d8; color: #8a6a53; cursor: pointer;
+      display: none; place-items: center;
+    }
+    .search-clear.show { display: grid; }
+    .search-clear:hover { background: #f1d8c0; color: var(--ink); }
+
+    .tabs {
+      display: flex; gap: 5px;
+      margin-top: 24px;
+      padding: 6px;
+      border-radius: 20px;
+      background: #f6ecdf;
+      border: 1px solid #f0e2d1;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 1 0 auto;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 14px;
+      border: 0; border-radius: 14px;
+      background: transparent;
+      color: #7a6759;
+      font-size: 13.5px; font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s, transform 0.12s;
+    }
+    .tab .tab-emoji { font-size: 17px; line-height: 1; }
+    .tab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.55); }
+    .tab:active { transform: scale(0.98); }
+    .tab[aria-selected="true"] {
+      background: #fff;
+      color: var(--flame-deep);
+      box-shadow: 0 6px 16px rgba(100, 58, 26, 0.1), inset 0 0 0 1px rgba(140, 90, 50, 0.06);
+    }
+    .tab-count {
+      min-width: 22px; height: 22px; padding: 0 6px;
+      display: inline-grid; place-items: center;
+      border-radius: 999px;
+      background: rgba(125, 92, 66, 0.1);
+      color: #7a6759;
+      font-size: 11px; font-weight: 800;
+      line-height: 1;
+    }
+    .tab[aria-selected="true"] .tab-count { background: #f6e7d6; color: #9a5b2d; }
+    .tab-count.has { background: var(--flame); color: #fff; }
+    .tab[aria-selected="true"] .tab-count.has { background: var(--flame); color: #fff; }
+
+    .picker-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap;
+      margin-top: 14px; padding: 0 4px;
+      color: var(--muted); font-size: 12.5px; font-weight: 600;
+    }
+    .picker-tools > div { flex: none; white-space: nowrap; margin-inline-start: auto; }
+    .tool-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 0; background: transparent; cursor: pointer;
+      padding: 5px 9px; border-radius: 10px;
+      color: #96603a; font-size: 12.5px; font-weight: 700;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tool-btn:hover { background: #f8ebdc; color: var(--flame-deep); }
+    .tool-btn.danger { color: #a76558; }
+    .tool-btn:disabled { opacity: 0.4; cursor: default; }
+    .tool-btn + .tool-btn { margin-inline-start: 2px; }
+
+    .ingredients-area { margin-top: 12px; min-height: 150px; }
+    .group-block + .group-block { margin-top: 22px; }
+    .group-caption {
+      display: flex; align-items: center; gap: 8px;
+      margin: 0 0 10px;
+      color: #6f5948; font-size: 13px; font-weight: 800;
+    }
+    .group-caption::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--tangerine); box-shadow: 0 0 0 4px rgba(245, 138, 47, 0.15); }
+    .group-caption span { color: #a38e7d; font-weight: 600; font-size: 12px; margin-inline-start: auto; }
+    .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 9px; }
+    .chip {
+      position: relative;
+      display: flex; align-items: center; gap: 8px;
+      min-height: 46px;
+      padding: 8px 11px;
+      border-radius: 14px;
+      border: 1.5px solid #efdfcd;
+      background: #fffaf3;
+      color: var(--ink-2);
+      font-size: 13.5px; font-weight: 650;
+      text-align: right;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.18s, background 0.18s, box-shadow 0.18s, color 0.18s;
+      user-select: none;
+    }
+    .chip:hover { border-color: #e7b68d; background: #fff; transform: translateY(-1px); }
+    .chip:active { transform: scale(0.97); }
+    .chip .chip-emoji { width: 23px; text-align: center; font-size: 18px; line-height: 1; flex: none; }
+    .chip .chip-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chip .check {
+      width: 20px; height: 20px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      border: 1.5px solid #e7d4bf;
+      color: transparent;
+      background: #fff;
+      font-size: 11px; font-weight: 900; line-height: 1;
+      transition: background 0.18s, border-color 0.18s, color 0.18s;
+    }
+    .chip[aria-pressed="true"] {
+      background: linear-gradient(135deg, #eb6634 0%, #d8491f 100%);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(211, 70, 28, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .chip[aria-pressed="true"] .check { background: rgba(255, 255, 255, 0.24); border-color: transparent; color: #fff; }
+    .no-match {
+      padding: 28px 16px; text-align: center;
+      color: var(--muted); font-size: 14px;
+      background: #fffaf3; border: 1.5px dashed #ead8c2; border-radius: 18px;
+    }
+    .no-match strong { display: block; color: var(--ink-2); font-size: 15px; margin-bottom: 2px; }
+
+    .tray {
+      margin-top: 20px;
+      padding: 15px 16px 16px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #fff8ee 0%, #ffeedb 100%);
+      border: 1px dashed #e8c39e;
+    }
+    .tray[hidden] { display: none; }
+    .tray-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .tray-title { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; color: #7a421d; }
+    .tray-title .icon { color: var(--flame); width: 18px; height: 18px; }
+    .tray-hint { font-size: 12px; color: #a08470; font-weight: 600; }
+    .tray-chips { display: flex; flex-wrap: wrap; gap: 7px; max-height: 142px; overflow-y: auto; padding: 2px 2px 2px 0; scrollbar-width: thin; scrollbar-color: #e4c5a4 transparent; }
+    .tray-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px 5px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #f0dcc6;
+      color: #5b3a24;
+      font-size: 12.5px; font-weight: 650;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(110, 65, 30, 0.05);
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .tray-chip:hover { background: #fff0ea; border-color: #f3b99d; color: #b13a15; }
+    .tray-chip .x { font-size: 15px; line-height: 1; font-weight: 700; color: #c38d70; }
+    .tray-chip:hover .x { color: var(--flame-deep); }
+
+    /* ---------- Results ---------- */
+    .results { margin-top: 34px; scroll-margin-top: 16px; }
+    .welcome { text-align: center; padding: 22px 8px 4px; animation: fadeUp 0.55s ease both; }
+    .welcome-orb {
+      width: 86px; height: 86px; margin: 0 auto 12px;
+      display: grid; place-items: center;
+      font-size: 42px;
+      border-radius: 28px;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 18px 40px rgba(120, 70, 30, 0.14);
+      transform: rotate(-4deg);
+    }
+    .welcome h2 { margin: 0 0 4px; font-size: clamp(22px, 3vw, 28px); font-weight: 900; letter-spacing: -0.3px; }
+    .welcome > p { margin: 0 auto; max-width: 520px; color: var(--muted); font-size: 14.5px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; text-align: right; }
+    .guide-card {
+      display: flex; gap: 13px; align-items: flex-start;
+      padding: 18px 18px 17px;
+      border-radius: 22px;
+      background: rgba(255, 253, 249, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(8px);
+    }
+    .guide-num {
+      width: 36px; height: 36px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: #fff0dd; color: var(--flame-deep);
+      font-size: 15px; font-weight: 900;
+    }
+    .guide-card strong { display: block; font-size: 14.5px; font-weight: 800; margin-bottom: 2px; }
+    .guide-card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+
+    .result-hero {
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 28px 30px;
+      margin-bottom: 30px;
+      border-radius: 30px;
+      color: #fff;
+      background:
+        radial-gradient(420px 240px at 12% 0%, rgba(255, 181, 92, 0.42) 0%, rgba(255, 181, 92, 0) 70%),
+        linear-gradient(120deg, #2b1710 0%, #4c2614 46%, #8e3c1a 100%);
+      box-shadow: 0 26px 54px rgba(88, 42, 16, 0.28);
+      animation: fadeUp 0.5s ease both;
+    }
+    .result-hero::after {
+      content: "🍲";
+      position: absolute; left: -18px; bottom: -42px;
+      font-size: 150px; opacity: 0.07; transform: rotate(-12deg);
+      pointer-events: none;
+    }
+    .result-hero-copy { position: relative; z-index: 1; min-width: 0; }
+    .result-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: #ffd7a8; margin-bottom: 4px; }
+    .result-hero h2 { margin: 0 0 4px; font-size: clamp(22px, 3.2vw, 32px); font-weight: 900; line-height: 1.5; letter-spacing: -0.4px; }
+    .result-hero h2 em { font-style: normal; color: #ffc16b; }
+    .result-hero p { margin: 0; color: rgba(255, 238, 220, 0.8); font-size: 13.5px; line-height: 1.9; max-width: 560px; }
+    .result-stats { position: relative; z-index: 1; display: flex; gap: 10px; flex: none; }
+    .result-stat {
+      min-width: 104px;
+      padding: 13px 16px 11px;
+      text-align: center;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+    }
+    .result-stat strong { display: block; font-size: 28px; font-weight: 900; line-height: 1.3; color: #fff; }
+    .result-stat.good strong { color: #b8f0c9; }
+    .result-stat.warm strong { color: #ffd089; }
+    .result-stat span { font-size: 11.5px; font-weight: 600; color: rgba(255, 241, 227, 0.8); white-space: nowrap; }
+
+    .list-block + .list-block { margin-top: 36px; }
+    .list-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 16px; padding-inline: 4px; flex-wrap: wrap; }
+    .list-title { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .list-icon {
+      width: 42px; height: 42px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 14px; font-size: 21px;
+      background: rgba(255, 253, 249, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-sm);
+    }
+    .list-title h3 { margin: 0; font-size: clamp(18px, 2.2vw, 22px); font-weight: 900; line-height: 1.5; letter-spacing: -0.2px; }
+    .list-title h3 b { color: var(--flame); }
+    .list-title p { margin: 1px 0 0; font-size: 12.5px; color: var(--muted); }
+    .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+    .more-wrap { display: flex; justify-content: center; margin-top: 20px; }
+    .more-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 24px;
+      border-radius: 15px;
+      border: 1.5px solid #ecd5bc;
+      background: rgba(255, 253, 249, 0.82);
+      color: #8b4a21; font-size: 13.5px; font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .more-btn:hover { background: #fff; border-color: #e3b58d; transform: translateY(-1px); }
+
+    .dish-card {
+      --c1: #e2532b;
+      --c2: #f5a544;
+      position: relative;
+      display: flex; flex-direction: column;
+      padding: 22px 22px 20px;
+      border-radius: 26px;
+      background: var(--card);
+      border: 1px solid rgba(110, 70, 38, 0.12);
+      box-shadow: 0 5px 20px rgba(90, 52, 22, 0.055);
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      animation: cardIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .dish-card::before {
+      content: "";
+      position: absolute; inset: 0 0 auto 0; height: 4px;
+      background: linear-gradient(90deg, var(--c1), var(--c2));
+    }
+    .dish-card:hover { transform: translateY(-4px); box-shadow: 0 20px 42px rgba(90, 52, 22, 0.125); border-color: rgba(226, 120, 63, 0.24); }
+    .dish-card.featured { border-color: rgba(226, 95, 43, 0.3); box-shadow: 0 16px 40px rgba(206, 80, 31, 0.13); }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(0.99); } to { opacity: 1; transform: none; } }
+
+    .dish-top { display: flex; align-items: flex-start; gap: 13px; }
+    .dish-emoji {
+      width: 58px; height: 58px; flex: none;
+      display: grid; place-items: center;
+      font-size: 31px; line-height: 1;
+      border-radius: 19px;
+      background: #fff1df;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--c2) 26%, #fff), color-mix(in srgb, var(--c1) 15%, #fff));
+      border: 1px solid color-mix(in srgb, var(--c1) 16%, #fff);
+      box-shadow: inset 0 1px 0 #fff, 0 7px 16px rgba(120, 66, 28, 0.08);
+    }
+    .dish-titles { flex: 1; min-width: 0; }
+    .dish-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dish-name { margin: 0; font-size: 19px; font-weight: 900; line-height: 1.55; letter-spacing: -0.2px; color: var(--ink); }
+    .chef-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 9px 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px; font-weight: 800;
+      color: #a43b14;
+      background: #ffeadb;
+      border: 1px solid #ffd5b8;
+      white-space: nowrap;
+    }
+    .dish-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 5px; font-size: 12px; font-weight: 650; color: var(--muted); }
+    .meta-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .meta-item .icon { width: 14px; height: 14px; color: #b08a69; }
+    .meta-dot { width: 3px; height: 3px; border-radius: 50%; background: #cdb7a3; }
+
+    .status-banner {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 14px;
+      padding: 8px 12px;
+      border-radius: 13px;
+      font-size: 12.5px; font-weight: 800;
+      line-height: 1.7;
+    }
+    .status-banner .icon { width: 16px; height: 16px; }
+    .status-banner.ready { color: #236a4a; background: var(--basil-soft); border: 1px solid #cde8d8; }
+    .status-banner.almost { color: #8f4e06; background: var(--amber-soft); border: 1px solid #f6dcb4; }
+    .status-banner.almost strong { color: #7b3d00; font-weight: 900; }
+
+    .dish-section { margin-top: 15px; }
+    .dish-label {
+      display: flex; align-items: center; gap: 7px;
+      margin-bottom: 8px;
+      font-size: 11.5px; font-weight: 800; color: #9b8574;
+      letter-spacing: 0.1px;
+    }
+    .dish-label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #eee0cf, transparent); }
+    .ing-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ing-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px 4px 10px;
+      border-radius: 10px;
+      font-size: 12px; font-weight: 650;
+      color: #584131;
+      background: #fbf4ea;
+      border: 1px solid #f0e3d3;
+      line-height: 1.7;
+    }
+    .ing-pill .ing-e { font-size: 13px; line-height: 1; }
+    .ing-pill .ing-x { font-size: 10.5px; font-weight: 600; color: #a69280; }
+    .ing-pill.opt { background: transparent; border-style: dashed; color: #978575; font-weight: 550; }
+    .ing-pill.opt .ing-x { color: #b4a291; }
+    .ing-pill.missing {
+      color: #a13a12;
+      background: #fff0e6;
+      border-color: #f3bd9e;
+      box-shadow: inset 0 0 0 1px rgba(243, 189, 158, 0.3);
+    }
+    .ing-pill.missing .ing-x { color: #c25a2d; }
+
+    .steps-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+    .steps-list li { display: flex; align-items: flex-start; gap: 10px; color: #4a3729; font-size: 13.5px; line-height: 1.95; }
+    .step-num {
+      width: 25px; height: 25px; flex: none;
+      display: grid; place-items: center;
+      margin-top: 3px;
+      border-radius: 9px;
+      background: #fff1df;
+      color: #ad4a1d;
+      font-size: 11.5px; font-weight: 900; line-height: 1;
+    }
+    .steps-list li p { margin: 0; }
+    .dish-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 16px; padding-top: 12px;
+      border-top: 1px dashed #efe1d1;
+      color: #a08b7a; font-size: 11.5px; font-weight: 600;
+    }
+    .dish-foot span { display: inline-flex; align-items: center; gap: 5px; }
+    .dish-foot .icon { width: 13px; height: 13px; }
+
+    .empty-result {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 34px 22px;
+      border-radius: 26px;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1.5px dashed #e6cfb7;
+      box-shadow: var(--shadow-sm);
+    }
+    .empty-result .big { font-size: 44px; line-height: 1.3; margin-bottom: 4px; }
+    .empty-result h3 { margin: 0 0 4px; font-size: 19px; font-weight: 900; }
+    .empty-result p { margin: 0; max-width: 480px; color: var(--muted); font-size: 13.5px; }
+    .empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+    .quick-add {
+      padding: 7px 14px; border-radius: 999px;
+      border: 1.5px solid #efd7bf; background: #fffaf4; color: #86471f;
+      font-size: 12.5px; font-weight: 750; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    }
+    .quick-add:hover { background: #fff; border-color: #e4ad83; transform: translateY(-1px); }
+
+    footer {
+      margin-top: 44px; padding: 22px 16px 8px;
+      text-align: center; color: var(--muted); font-size: 12px; line-height: 1.9;
+    }
+    footer strong { color: var(--ink-2); font-weight: 800; }
+    footer .heart { color: var(--flame); }
+
+    /* ---------- Sticky action bar ---------- */
+    .action-wrap {
+      position: fixed; z-index: 50;
+      inset-inline: 0; bottom: 0;
+      display: flex; justify-content: center;
+      padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+      pointer-events: none;
+    }
+    .action-bar {
+      pointer-events: auto;
+      width: min(960px, 100%);
+      display: flex; align-items: center; gap: 14px;
+      padding: 10px 12px 10px 14px;
+      border-radius: 25px;
+      background: rgba(255, 252, 247, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 22px 54px rgba(80, 42, 15, 0.22), inset 0 0 0 1px rgba(120, 75, 35, 0.055);
+      backdrop-filter: blur(18px) saturate(1.35);
+      -webkit-backdrop-filter: blur(18px) saturate(1.35);
+    }
+    .action-info { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding-inline-start: 4px; }
+    .basket-icon {
+      width: 42px; height: 42px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 14px; font-size: 21px;
+      background: linear-gradient(145deg, #fff2e2, #ffe1c2);
+      border: 1px solid #ffe8d1;
+    }
+    .action-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.5; }
+    .action-text strong { font-size: 14px; font-weight: 850; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .action-text small { font-size: 11.5px; color: var(--muted); font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn-suggest {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      flex: none;
+      min-height: 50px;
+      padding: 12px 25px;
+      border: 0; border-radius: 17px;
+      background: linear-gradient(135deg, #f17332 0%, #e2532b 46%, #cb3e18 100%);
+      color: #fff;
+      font-size: 15.5px; font-weight: 900;
+      letter-spacing: -0.1px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(211, 66, 24, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.14s, box-shadow 0.18s, filter 0.18s;
+      white-space: nowrap;
+    }
+    .btn-suggest::before {
+      content: "";
+      position: absolute; top: 0; bottom: 0; width: 45%;
+      right: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-18deg);
+      animation: shine 4.4s ease-in-out infinite;
+    }
+    @keyframes shine { 0%, 62% { right: -60%; } 88%, 100% { right: 130%; } }
+    .btn-suggest:hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 16px 32px rgba(211, 66, 24, 0.4); }
+    .btn-suggest:active { transform: scale(0.975); }
+    .btn-suggest .icon { width: 19px; height: 19px; }
+    .btn-suggest .arrow { font-size: 17px; margin-inline-start: 1px; transition: transform 0.2s; }
+    .btn-suggest:hover .arrow { transform: translateX(-3px); }
+
+    .toast {
+      position: fixed; z-index: 70;
+      left: 50%; bottom: 104px;
+      translate: -50% 12px;
+      max-width: calc(100% - 32px);
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: #2e1c13;
+      color: #fff5e9;
+      font-size: 13px; font-weight: 650;
+      box-shadow: 0 16px 36px rgba(50, 25, 10, 0.3);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s, translate 0.25s;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; translate: -50% 0; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1020px) {
+      .float-card { width: 62px; height: 62px; font-size: 29px; border-radius: 20px; }
+      .f1 { right: 2%; } .f2 { left: 2%; } .f3 { right: 4%; } .f4 { left: 3%; }
+      .f5, .f6 { display: none; }
+    }
+    @media (max-width: 880px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .result-hero { flex-direction: column; align-items: stretch; gap: 18px; padding: 24px 22px; }
+      .result-stats { justify-content: flex-start; }
+      .result-stat { flex: 1; }
+    }
+    @media (max-width: 760px) {
+      body { padding-bottom: 124px; }
+      .shell, .topbar { width: min(100% - 24px, 1160px); }
+      .topbar { padding-top: 16px; }
+      .topbar-note { display: none; }
+      .hero { padding: 34px 4px 28px; }
+      .hero h1 { letter-spacing: -1px; margin-top: 12px; }
+      .float-card { display: none; }
+      .hero-stats { margin-top: 20px; padding: 8px 2px; }
+      .stat { padding: 3px 17px; }
+      .stat strong { font-size: 21px; }
+      .stat span { font-size: 11px; }
+      .picker { padding: 18px 14px 16px; border-radius: 26px; }
+      .picker-head { align-items: stretch; gap: 14px; }
+      .search-box { max-width: none; flex-basis: 100%; }
+      .tabs { margin-top: 18px; border-radius: 17px; }
+      .tab { padding: 9px 12px; font-size: 12.5px; }
+      .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .chip { min-height: 45px; padding: 8px 9px; font-size: 12.5px; gap: 6px; border-radius: 13px; }
+      .chip .chip-emoji { font-size: 17px; width: 21px; }
+      .chip .check { width: 18px; height: 18px; font-size: 10px; }
+      .picker-tools { align-items: flex-start; }
+      .guide-grid { grid-template-columns: 1fr; gap: 9px; }
+      .guide-card { padding: 14px 15px; align-items: center; }
+      .guide-card p { font-size: 12px; }
+      .results { margin-top: 26px; }
+      .result-hero { border-radius: 25px; padding: 22px 18px; }
+      .result-stat { min-width: 0; padding: 10px 8px; border-radius: 16px; }
+      .result-stat strong { font-size: 24px; }
+      .dish-card { padding: 19px 16px 17px; border-radius: 23px; }
+      .dish-emoji { width: 52px; height: 52px; font-size: 28px; border-radius: 17px; }
+      .dish-name { font-size: 17.5px; }
+      .action-wrap { padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
+      .action-bar { border-radius: 22px; padding: 8px 9px 8px 10px; gap: 8px; }
+      .basket-icon { display: none; }
+      .action-info { padding-inline-start: 6px; }
+      .action-text strong { font-size: 12.5px; white-space: normal; line-height: 1.55; }
+      .action-text small { font-size: 10.5px; }
+      .btn-suggest { min-height: 48px; padding: 11px 15px; font-size: 13.5px; border-radius: 15px; gap: 6px; }
+      .btn-suggest .icon { width: 17px; height: 17px; }
+      .btn-suggest .arrow { display: none; }
+    }
+    @media (max-width: 400px) {
+      .chips { grid-template-columns: 1fr 1fr; }
+      .chip { font-size: 12px; }
+      .btn-suggest { padding-inline: 12px; font-size: 13px; }
+      .action-text small { display: none; }
+      .stat { padding-inline: 12px; }
+      .hero h1 { font-size: 54px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* ---------- TIA 3D kitchen experience ---------- */
+    :root {
+      --font: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+      --depth-shadow: 0 28px 55px rgba(94, 45, 17, .18), 0 8px 18px rgba(94, 45, 17, .10);
+    }
+    body {
+      font-family: var(--font);
+      perspective: 1500px;
+    }
+    .topbar { position: relative; z-index: 30; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .topbar-action {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 42px; padding: 8px 14px; border-radius: 15px;
+      border: 1px solid rgba(255,255,255,.9); color: #773b1e;
+      background: linear-gradient(145deg, #fffdf9, #ffe9d2);
+      box-shadow: 0 7px 0 #e8c7a5, 0 13px 23px rgba(119,65,28,.13), inset 0 1px 0 #fff;
+      font: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
+      transform: translateY(0); transition: transform .16s, box-shadow .16s, filter .16s;
+    }
+    .topbar-action:hover { transform: translateY(-3px); box-shadow: 0 10px 0 #e8c7a5, 0 18px 28px rgba(119,65,28,.16), inset 0 1px 0 #fff; }
+    .topbar-action:active { transform: translateY(4px); box-shadow: 0 2px 0 #e8c7a5, 0 5px 12px rgba(119,65,28,.12); }
+    .topbar-action .count {
+      min-width: 21px; height: 21px; padding-inline: 5px; display: grid; place-items: center;
+      border-radius: 8px; color: white; background: linear-gradient(145deg,#ed7840,#c63d18);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 3px 8px rgba(190,67,27,.23);
+      font-size: 10px;
+    }
+    .topbar-action[hidden] { display: none; }
+    .hero { perspective: 1050px; transform-style: preserve-3d; }
+    .hero > :not(.hero-art) { position: relative; z-index: 2; }
+    .hero-art { z-index: 0; }
+    .hero h1 {
+      transform: perspective(900px) rotateX(9deg) translateZ(22px);
+      transform-style: preserve-3d;
+      text-shadow: 0 2px 0 rgba(130,67,34,.16), 0 5px 0 rgba(130,67,34,.10), 0 13px 22px rgba(110,55,20,.16);
+      filter: drop-shadow(0 13px 16px rgba(147,76,30,.11));
+    }
+    .hero h1 .grad { filter: drop-shadow(0 5px 0 rgba(177,72,26,.18)); }
+    .eyebrow, .hero-stats, .heading-icon, .welcome-orb, .guide-card {
+      transform-style: preserve-3d;
+    }
+    .eyebrow { box-shadow: 0 5px 0 rgba(226,189,151,.48), 0 13px 24px rgba(120,70,30,.09), inset 0 1px 0 #fff; }
+    .hero-stats { transform: perspective(900px) rotateX(7deg) translateZ(16px); }
+    .stat strong { text-shadow: 0 3px 0 rgba(120,75,35,.11), 0 8px 14px rgba(120,75,35,.12); }
+    .kitchen-stage {
+      position: absolute; z-index: 0; left: 50%; bottom: -38px;
+      width: min(690px, 94vw); height: 310px; transform: translateX(-50%);
+      pointer-events: auto; opacity: .82; filter: drop-shadow(0 30px 35px rgba(142,65,27,.16));
+      mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 78%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 78%, transparent 100%);
+    }
+    .kitchen-stage canvas { display: block; width: 100%; height: 100%; outline: none; }
+    .kitchen-stage::after {
+      content: ""; position: absolute; left: 16%; right: 16%; bottom: 15px; height: 32px;
+      border-radius: 50%; background: rgba(169,82,32,.15); filter: blur(18px); pointer-events: none;
+    }
+    .scene-fallback { background: radial-gradient(ellipse at 50% 73%, rgba(229,119,47,.22), transparent 58%); }
+    .picker {
+      transform: perspective(1400px) rotateX(.7deg);
+      transform-style: preserve-3d;
+      box-shadow: 0 26px 0 rgba(218,184,145,.32), 0 38px 70px rgba(94,55,25,.13), inset 0 1px 0 #fff;
+    }
+    .heading-icon {
+      transform: translateZ(15px) rotateY(-9deg);
+      box-shadow: 0 7px 0 #efcfac, 0 14px 23px rgba(160,96,42,.13), inset 0 1px 0 #fff;
+    }
+    .tab, .chip, .tool-btn, .tray-chip, .btn-suggest {
+      transform-style: preserve-3d;
+    }
+    .chip {
+      box-shadow: 0 4px 0 rgba(226,205,180,.78), 0 8px 13px rgba(110,70,35,.05);
+    }
+    .chip:hover { transform: translateY(-3px) rotateX(4deg); box-shadow: 0 7px 0 rgba(226,205,180,.72), 0 15px 20px rgba(110,70,35,.10); }
+    .chip[aria-pressed="true"] { box-shadow: 0 5px 0 #a93618, 0 12px 22px rgba(211,70,28,.25), inset 0 1px 0 rgba(255,255,255,.24); }
+    .tray { box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 0 rgba(220,183,143,.22), 0 15px 25px rgba(130,79,35,.07); }
+    .guide-card {
+      box-shadow: 0 7px 0 rgba(224,204,180,.4), 0 17px 27px rgba(120,70,30,.08), inset 0 1px 0 #fff;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .guide-card:hover { transform: translateY(-5px) rotateX(3deg); box-shadow: 0 12px 0 rgba(224,204,180,.34), 0 24px 35px rgba(120,70,30,.12), inset 0 1px 0 #fff; }
+    .dish-card {
+      transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transform-style: preserve-3d;
+      box-shadow: 0 9px 0 rgba(219,191,161,.62), 0 24px 38px rgba(94,55,25,.11), inset 0 1px 0 #fff;
+      transition: transform .18s ease, box-shadow .2s ease;
+      will-change: transform;
+    }
+    .dish-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,255,255,.55), transparent 36%, transparent 72%, rgba(228,132,63,.08));
+      transform: translateZ(1px);
+    }
+    .dish-card:hover {
+      box-shadow: 0 13px 0 rgba(219,191,161,.52), 0 34px 48px rgba(94,55,25,.15), inset 0 1px 0 #fff;
+    }
+    .dish-top, .dish-section, .dish-foot, .status-banner { transform: translateZ(13px); }
+    .dish-emoji {
+      box-shadow: 0 6px 0 rgba(192,120,75,.18), 0 13px 23px rgba(120,70,30,.14), inset 0 1px 0 rgba(255,255,255,.8);
+      transform: translateZ(20px) rotateY(-9deg);
+    }
+    .result-hero {
+      transform: perspective(1200px) rotateX(2deg);
+      box-shadow: 0 10px 0 rgba(199,105,56,.21), 0 28px 44px rgba(120,55,25,.13), inset 0 1px 0 rgba(255,255,255,.22);
+    }
+    .btn-suggest {
+      box-shadow: 0 6px 0 #a93516, 0 13px 22px rgba(180,58,22,.24), inset 0 1px 0 rgba(255,255,255,.26);
+      transition: transform .15s, box-shadow .15s, filter .15s;
+    }
+    .btn-suggest:hover { transform: translateY(-3px) rotateX(4deg); box-shadow: 0 9px 0 #a93516, 0 19px 27px rgba(180,58,22,.25), inset 0 1px 0 rgba(255,255,255,.26); }
+    .btn-suggest:active { transform: translateY(4px); box-shadow: 0 2px 0 #a93516, 0 5px 10px rgba(180,58,22,.18); }
+
+    /* ---------- Recipe tools ---------- */
+    .dish-foot { flex-wrap: wrap; gap: 10px; }
+    .recipe-actions { display: flex; flex-wrap: wrap; gap: 7px; width: 100%; margin-top: 8px; }
+    .recipe-action {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-height: 34px; padding: 6px 10px; border-radius: 11px;
+      border: 1px solid #f0deca; color: #76503a; background: linear-gradient(145deg,#fff,#fff4e8);
+      box-shadow: 0 3px 0 #ead5bd, 0 6px 10px rgba(120,70,30,.06);
+      font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+      transition: transform .14s, box-shadow .14s, background .14s;
+    }
+    .recipe-action:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #ead5bd, 0 10px 15px rgba(120,70,30,.09); }
+    .recipe-action:active { transform: translateY(2px); box-shadow: 0 1px 0 #ead5bd; }
+    .recipe-action[aria-pressed="true"] { color: #a92f18; background: #fff0e5; border-color: #edb28c; }
+    .recipe-action.primary { color: white; border-color: transparent; background: linear-gradient(135deg,#e96d37,#c63e1b); box-shadow: 0 3px 0 #a93416, 0 7px 12px rgba(180,58,22,.13); }
+
+    /* ---------- Personal cooking toolbox ---------- */
+    .toolbox-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(42,25,16,.43);
+      backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+    }
+    .toolbox-backdrop[hidden], .toolbox[hidden] { display: none; }
+    .toolbox {
+      position: fixed; z-index: 101; top: 14px; bottom: 14px; left: 14px;
+      width: min(440px, calc(100vw - 28px)); padding: 20px;
+      display: flex; flex-direction: column; gap: 15px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.94); border-radius: 28px;
+      background: linear-gradient(155deg,#fffdf9,#fff1e0);
+      box-shadow: 0 22px 0 rgba(123,70,36,.15), 0 45px 100px rgba(40,20,10,.28), inset 0 1px 0 #fff;
+      transform: perspective(1200px) rotateY(2deg); transform-origin: left center;
+      animation: toolbox-in .28s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes toolbox-in { from { opacity: 0; translate: -18px 0; rotate: 0 1 0 3deg; } to { opacity: 1; translate: 0 0; rotate: 0 1 0 0deg; } }
+    .toolbox-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .toolbox-head h2 { margin: 0; font-size: 21px; font-weight: 900; }
+    .toolbox-head p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .toolbox-close {
+      width: 38px; height: 38px; flex: none; border: 0; border-radius: 13px;
+      color: #8b4a2c; background: #f7e3cd; font-size: 22px; cursor: pointer;
+      box-shadow: 0 4px 0 #e8c9a7;
+    }
+    .toolbox-tabs { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; padding: 5px; border-radius: 16px; background: #f5e9dc; }
+    .toolbox-tab {
+      min-height: 40px; padding: 7px 4px; border: 0; border-radius: 12px;
+      color: #806855; background: transparent; font: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer;
+    }
+    .toolbox-tab[aria-selected="true"] { color: #a33d1b; background: white; box-shadow: 0 4px 12px rgba(100,58,26,.10); }
+    .toolbox-panel { min-height: 0; flex: 1; overflow-y: auto; padding: 2px 2px 8px; }
+    .toolbox-panel[hidden] { display: none; }
+    .toolbox-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 12px; }
+    .toolbox-panel-head strong { font-size: 14px; }
+    .toolbox-panel-head small { color: var(--muted); font-size: 11px; }
+    .toolbox-select {
+      width: 100%; min-height: 43px; padding: 8px 12px; border-radius: 13px;
+      border: 1px solid #ead7c2; color: #503624; background: #fffaf3; font: inherit; font-weight: 700;
+    }
+    .toolbox-list { display: grid; gap: 9px; }
+    .toolbox-item {
+      display: flex; align-items: center; gap: 10px; padding: 11px;
+      border: 1px solid #f0dfcc; border-radius: 15px; background: rgba(255,255,255,.76);
+      box-shadow: 0 4px 0 rgba(226,205,180,.40), 0 8px 14px rgba(120,70,30,.04);
+    }
+    .toolbox-item-emoji { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 12px; background: #fff0dd; font-size: 21px; }
+    .toolbox-item-copy { flex: 1; min-width: 0; }
+    .toolbox-item-copy strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+    .toolbox-item-copy small { display: block; color: var(--muted); font-size: 10.5px; }
+    .toolbox-item button {
+      flex: none; min-height: 31px; padding: 5px 8px; border: 1px solid #edd9c5; border-radius: 10px;
+      color: #895438; background: #fff7ed; font: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer;
+    }
+    .toolbox-empty { margin: 14px 0; padding: 22px 14px; border: 1px dashed #e9d4bd; border-radius: 16px; color: var(--muted); background: rgba(255,255,255,.48); font-size: 12px; text-align: center; }
+    .toolbox-footer { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .toolbox-footer button {
+      flex: 1; min-height: 39px; padding: 7px 9px; border: 1px solid #edddca; border-radius: 12px;
+      color: #80553a; background: #fff9f1; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .toolbox-footer button.primary { color: white; border-color: transparent; background: linear-gradient(135deg,#e96d37,#c63e1b); }
+    body.toolbox-open { overflow: hidden; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .dish-card { transition: transform .12s ease-out, box-shadow .2s ease; }
+    }
+    @media (max-width: 760px) {
+      .topbar-actions { gap: 6px; }
+      .topbar-action { min-height: 38px; padding: 7px 9px; font-size: 10.5px; }
+      .kitchen-stage { bottom: -8px; width: 112vw; height: 205px; opacity: .65; }
+      .hero { padding-bottom: 33px; }
+      .picker { box-shadow: 0 12px 0 rgba(218,184,145,.25), 0 24px 45px rgba(94,55,25,.12), inset 0 1px 0 #fff; }
+      .dish-card { transform: none; }
+      .recipe-actions { gap: 6px; }
+      .recipe-action { flex: 1 1 auto; }
+      .toolbox { top: 8px; bottom: 8px; left: 8px; width: calc(100vw - 16px); padding: 16px; border-radius: 23px; transform: none; }
+    }
+    @media (max-width: 400px) {
+      .topbar-actions { flex-direction: column; align-items: stretch; }
+      .topbar-action { min-width: 100px; }
+      .kitchen-stage { height: 175px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kitchen-stage { display: none; }
+      .hero h1, .hero-stats, .dish-card { transform: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></g></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 2.5c.5 4.9 2.6 7 7.5 7.5-4.9.5-7 2.6-7.5 7.5-.5-4.9-2.6-7-7.5-7.5 4.9-.5 7-2.6 7.5-7.5Z"/><path d="M19 15.5c.25 2.2 1.3 3.25 3.5 3.5-2.2.25-3.25 1.3-3.5 3.5-.25-2.2-1.3-3.25-3.5-3.5 2.2-.25 3.25-1.3 3.5-3.5Z" opacity=".65"/><path d="M4.8 15.2c.16 1.5.9 2.24 2.4 2.4-1.5.16-2.24.9-2.4 2.4-.16-1.5-.9-2.24-2.4-2.4 1.5-.16 2.24-.9 2.4-2.4Z" opacity=".55"/></g></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-basket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.6 9.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8L4 9Z"/><path d="m8.5 9 3.5-5 3.5 5"/><path d="M9.5 13v3.5M14.5 13v3.5"/></g></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+      <symbol id="i-chef" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 13.2A4.2 4.2 0 0 1 7 5a4.7 4.7 0 0 1 8.2-.3 4.1 4.1 0 0 1 3.5 8.4"/><path d="M6.2 13.2h11.5V18a2 2 0 0 1-2 2H8.2a2 2 0 0 1-2-2v-4.8Z"/><path d="M9.5 16.5h5"/></g></symbol>
+      <symbol id="i-serving" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a7.5 7.5 0 0 1-15 0Z"/><path d="M8 8.5c0-1.4 1-1.8 1-3M12 8.5c0-1.4 1-1.8 1-3M16 8.5c0-1.4 1-1.8 1-3"/></g></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="چی بپزم؟ — آشپزخانه هوشمند خانه">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-chef"></use></svg></span>
+      <span class="brand-text">
+        <strong>چی بپزم؟</strong>
+        <small>آشپزخانه هوشمند خانه</small>
+      </span>
+    </a>
+    <div class="topbar-note"><i></i> آفلاین، سریع و روی دستگاه شما</div>
+    <div class="topbar-actions">
+      <button class="topbar-action" id="toolbox-open" type="button" aria-haspopup="dialog" aria-controls="toolbox">دفتر آشپزی <span class="count" id="toolbox-count">۰</span></button>
+      <button class="topbar-action" id="install-app" type="button" hidden>نصب اپ</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <div class="kitchen-stage scene-fallback"><canvas id="kitchen-scene" aria-hidden="true"></canvas></div>
+        <span class="float-card f1">🍳</span>
+        <span class="float-card f2">🥘</span>
+        <span class="float-card f3">🍅</span>
+        <span class="float-card f4">🌿</span>
+        <span class="float-card f5">🧄</span>
+        <span class="float-card f6">🍋</span>
+      </div>
+      <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> دستیار آشپزی خانگی</span>
+      <h1 id="hero-title">چی <span class="grad">بپزم؟</span></h1>
+      <p class="hero-sub">مواد یخچال و کابینت را انتخاب کنید؛ <strong>«چی بپزم؟»</strong> از میان دستورهای اصیل خانگی ایرانی، غذاهایی را پیدا می‌کند که همین حالا می‌توانید بپزید.</p>
+      <div class="hero-stats" aria-label="آمار برنامه">
+        <div class="stat"><strong id="stat-recipes">۱۲۰</strong><span>دستور خانگی</span></div>
+        <div class="stat"><strong id="stat-ingredients">۸۰</strong><span>ماده غذایی</span></div>
+        <div class="stat"><strong>۴<em> دسته</em></strong><span>انتخاب آسان</span></div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="picker" id="picker" aria-labelledby="picker-title">
+        <div class="picker-head">
+          <div class="section-heading">
+            <span class="heading-icon" aria-hidden="true">🧺</span>
+            <div>
+              <h2 id="picker-title">مواد موجود در خانه</h2>
+              <p>هر چه دارید انتخاب کنید؛ کم‌کم سینی مواد شما پر می‌شود.</p>
+            </div>
+          </div>
+          <div class="search-box">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="ing-search" type="search" inputmode="search" autocomplete="off" placeholder="جستجوی ماده غذایی…" aria-label="جستجوی ماده غذایی" />
+            <button class="search-clear" id="search-clear" type="button" aria-label="پاک کردن جستجو"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+          </div>
+        </div>
+
+        <div class="tabs" id="tabs" role="tablist" aria-label="دسته‌های مواد غذایی"></div>
+
+        <div class="picker-tools">
+          <span id="picker-hint">برای شروع، چند ماده را انتخاب کنید.</span>
+          <div>
+            <button class="tool-btn" id="select-all" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg><span>انتخاب همه</span></button>
+            <button class="tool-btn danger" id="clear-selection" type="button">پاک کردن</button>
+          </div>
+        </div>
+
+        <div id="ingredients" class="ingredients-area" role="tabpanel"></div>
+
+        <div class="tray" id="tray" hidden>
+          <div class="tray-head">
+            <span class="tray-title"><svg class="icon" aria-hidden="true"><use href="#i-basket"></use></svg><span id="tray-title">سینی مواد شما</span></span>
+            <span class="tray-hint">برای حذف، روی ماده بزنید</span>
+          </div>
+          <div class="tray-chips" id="tray-chips"></div>
+        </div>
+      </section>
+
+      <section class="results" id="results" aria-live="polite" aria-atomic="false"></section>
+    </div>
+
+    <footer>
+      <strong>چی بپزم؟</strong> — ساخته‌شده با <span class="heart">♥</span> برای آشپزخانه‌های ایرانی<br />
+      همه دستورها به‌صورت آفلاین روی دستگاه شما اجرا می‌شوند.
+    </footer>
+  </main>
+
+  <div class="action-wrap">
+    <div class="action-bar" role="region" aria-label="پیشنهاد غذا">
+      <div class="action-info">
+        <span class="basket-icon" aria-hidden="true">🧺</span>
+        <div class="action-text">
+          <strong id="selection-count">هنوز ماده‌ای انتخاب نشده</strong>
+          <small id="selection-sub">مواد موجود در خانه را از بالا انتخاب کنید</small>
+        </div>
+      </div>
+      <button class="btn-suggest" id="suggest" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>
+        <span>غذا پیشنهاد بده</span>
+        <span class="arrow" aria-hidden="true">←</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="toolbox-backdrop" id="toolbox-backdrop" hidden></div>
+  <aside class="toolbox" id="toolbox" role="dialog" aria-modal="true" aria-labelledby="toolbox-title" hidden>
+    <div class="toolbox-head">
+      <div><h2 id="toolbox-title">دفتر آشپزی من</h2><p>چیزهای خوشمزه‌ای که می‌خواهید یادتان بماند.</p></div>
+      <button class="toolbox-close" id="toolbox-close" type="button" aria-label="بستن دفتر آشپزی">×</button>
+    </div>
+    <nav class="toolbox-tabs" aria-label="ابزارهای آشپزی">
+      <button class="toolbox-tab" type="button" data-tool-tab="favorites" aria-selected="true">علاقه‌مندی‌ها</button>
+      <button class="toolbox-tab" type="button" data-tool-tab="shopping" aria-selected="false">لیست خرید</button>
+      <button class="toolbox-tab" type="button" data-tool-tab="planner" aria-selected="false">برنامه هفته</button>
+    </nav>
+    <section class="toolbox-panel" id="favorites-panel">
+      <div class="toolbox-panel-head"><strong>دستورهای ذخیره‌شده</strong><small id="favorite-count">۰ دستور</small></div>
+      <div class="toolbox-list" id="favorites-list"></div>
+    </section>
+    <section class="toolbox-panel" id="shopping-panel" hidden>
+      <div class="toolbox-panel-head"><strong>چیزهایی که باید بخرید</strong><small id="shopping-count">۰ قلم</small></div>
+      <div class="toolbox-list" id="shopping-list"></div>
+    </section>
+    <section class="toolbox-panel" id="planner-panel" hidden>
+      <div class="toolbox-panel-head"><strong>برنامه غذایی هفتگی</strong><small>برای هر روز، غذاهایتان را بچینید.</small></div>
+      <label for="toolbox-day" class="caption">روز موردنظر</label>
+      <select class="toolbox-select" id="toolbox-day">
+        <option value="شنبه">شنبه</option><option value="یکشنبه">یکشنبه</option><option value="دوشنبه">دوشنبه</option>
+        <option value="سه‌شنبه">سه‌شنبه</option><option value="چهارشنبه">چهارشنبه</option><option value="پنجشنبه">پنجشنبه</option><option value="جمعه">جمعه</option>
+      </select>
+      <div class="toolbox-list" id="plan-list" style="margin-top:12px"></div>
+    </section>
+    <div class="toolbox-footer">
+      <button type="button" id="toolbox-copy">کپی لیست خرید</button>
+      <button type="button" id="toolbox-clear-shopping">پاک‌کردن لیست خرید</button>
+      <button class="primary" type="button" id="toolbox-close-bottom">بستن دفتر</button>
+    </div>
+  </aside>
+
+  <script>
+    /* ============================================================
+       داده‌های برنامه: دسته‌ها، مواد غذایی و دستورهای پخت
+       ============================================================ */
+    const GROUPS = [
+      {
+        id: "protein", title: "پروتئین و حبوبات", emoji: "🍗",
+        items: [
+          ["egg", "🥚", "تخم‌مرغ"], ["chicken", "🍗", "مرغ"], ["beef", "🥩", "گوشت تکه"],
+          ["minced", "🥩", "گوشت چرخ‌کرده"], ["fish", "🐟", "ماهی"], ["tuna", "🐟", "تن ماهی"],
+          ["shrimp", "🦐", "میگو"], ["sausage", "🌭", "سوسیس"], ["lentil", "🫘", "عدس"],
+          ["chickpea", "🫘", "نخود"], ["bean", "🫘", "لوبیا قرمز"], ["mung", "🫘", "ماش"],
+          ["splitpea", "🫘", "لپه"], ["fava", "🫛", "باقالی"]
+        ]
+      },
+      {
+        id: "dairy", title: "لبنیات", emoji: "🥛",
+        items: [
+          ["milk", "🥛", "شیر"], ["yogurt", "🥣", "ماست"], ["cheese", "🧀", "پنیر"],
+          ["cream", "🍶", "خامه"], ["butter", "🧈", "کره"], ["kashk", "🥣", "کشک"],
+          ["doogh", "🥛", "دوغ"]
+        ]
+      },
+      {
+        id: "veg", title: "سبزیجات", emoji: "🥬",
+        items: [
+          ["tomato", "🍅", "گوجه‌فرنگی"], ["onion", "🧅", "پیاز"], ["potato", "🥔", "سیب‌زمینی"],
+          ["eggplant", "🍆", "بادمجان"], ["cucumber", "🥒", "خیار"], ["carrot", "🥕", "هویج"],
+          ["zucchini", "🥒", "کدو سبز"], ["spinach", "🥬", "اسفناج"], ["mushroom", "🍄", "قارچ"],
+          ["bellpepper", "🫑", "فلفل دلمه‌ای"], ["garlic", "🧄", "سیر"], ["herbs", "🌿", "سبزی خوردن"],
+          ["leek", "🥬", "تره"], ["cabbage", "🥬", "کلم"], ["cauliflower", "🥦", "گل‌کلم"],
+          ["broccoli", "🥦", "کلم بروکلی"], ["pumpkin", "🎃", "کدو حلوایی"], ["greenbean", "🫛", "لوبیا سبز"],
+          ["pea", "🫛", "نخود فرنگی"], ["corn", "🌽", "ذرت"], ["lettuce", "🥬", "کاهو"],
+          ["beet", "🍠", "چغندر"], ["celery", "🥬", "کرفس"], ["turnip", "🥔", "شلغم"],
+          ["okra", "🫛", "بامیه"], ["greenonion", "🌱", "پیازچه"], ["dill", "🌿", "شوید"],
+          ["coriander", "🌿", "گشنیز"], ["parsley", "🌿", "جعفری"], ["mint", "🌿", "نعنا"],
+          ["basil", "🌿", "ریحان"], ["tamarind", "🌰", "تمر هندی"], ["lime", "🍋", "لیموترش"]
+        ]
+      },
+      {
+        id: "pantry", title: "غلات و بقیه", emoji: "🌾",
+        items: [
+          ["rice", "🍚", "برنج"], ["pasta", "🍝", "ماکارونی"], ["bread", "🍞", "نان"],
+          ["flour", "🌾", "آرد"], ["oil", "🫒", "روغن"], ["paste", "🥫", "رب گوجه‌فرنگی"],
+          ["lemonjuice", "🍋", "آبلیمو"], ["driedlime", "🟤", "لیموعمانی"], ["cinnamon", "🟤", "دارچین"],
+          ["turmeric", "🟡", "زردچوبه"], ["curry", "🟡", "پودر کاری"], ["saffron", "🌾", "زعفران"],
+          ["cumin", "🌰", "زیره"], ["sumac", "🟤", "سماق"], ["sesame", "⚪", "کنجد"],
+          ["walnut", "🌰", "گردو"], ["almond", "🌰", "بادام"], ["raisin", "🍇", "کشمش"],
+          ["barberry", "🍒", "زرشک"], ["date", "🌰", "خرما"], ["sugar", "🍬", "شکر"],
+          ["honey", "🍯", "عسل"], ["rosewater", "🌹", "گلاب"], ["vermicelli", "🍜", "رشته پلویی"],
+          ["noodle", "🍜", "رشته آش"], ["bakingpowder", "🧁", "بیکینگ پودر"], ["cocoa", "🍫", "پودر کاکائو"],
+          ["pomegranate", "🍷", "رب انار"], ["vinegar", "🧴", "سرکه"], ["barley", "🥣", "جو پرک"]
+        ]
+      }
+    ];
+
+    const CATS = {
+      breakfast: { label: "صبحانه", emoji: "🍳", c1: "#e5912f", c2: "#f6c65b" },
+      main:      { label: "غذای اصلی", emoji: "🍛", c1: "#e2532b", c2: "#f39a4a" },
+      stew:      { label: "خورش", emoji: "🥘", c1: "#a83a2a", c2: "#dc6a3d" },
+      soup:      { label: "آش و سوپ", emoji: "🍲", c1: "#c9711f", c2: "#f0ae57" },
+      salad:     { label: "سالاد و پیش‌غذا", emoji: "🥗", c1: "#2f805a", c2: "#86ba70" },
+      side:      { label: "مخلفات", emoji: "🍟", c1: "#9a7430", c2: "#ddb45e" },
+      dessert:   { label: "دسر و شیرینی", emoji: "🍮", c1: "#b84a68", c2: "#e58ca0" },
+      drink:     { label: "نوشیدنی", emoji: "🥤", c1: "#c95c25", c2: "#f0aa4c" }
+    };
+
+    /* هر دستور: [شناسه، نام، ایموجی، زمان (دقیقه)، دسته، مواد اصلی، مواد اختیاری، مراحل] */
+    const RAW_RECIPES = [
+      ["omelet-tomato", "املت گوجه", "🍳", 10, "breakfast", ["egg", "tomato", "oil"], ["onion", "butter", "cheese", "parsley"], [
+        "گوجه‌ها را نگینی خرد کنید و در تابه با روغن داغ چند دقیقه تفت دهید تا آبشان کمی گرفته شود.",
+        "تخم‌مرغ‌ها را با کمی نمک و فلفل بزنید و روی گوجه‌ها بریزید.",
+        "با حرارت ملایم هم بزنید تا ببندد. گرم و همراه نان سرو کنید."
+      ]],
+      ["nimru", "نیمرو", "🍳", 5, "breakfast", ["egg", "oil"], ["bread", "tomato", "butter", "cheese", "parsley"], [
+        "روغن را در تابه‌ای کوچک روی حرارت متوسط داغ کنید.",
+        "تخم‌مرغ‌ها را بشکنید و داخل تابه بریزید. کمی نمک و فلفل بزنید.",
+        "بگذارید سفیده خودش را بگیرد و زرده کمی نرم بماند. با نان گرم سرو کنید."
+      ]],
+      ["boiled-egg", "تخم‌مرغ آب‌پز", "🥚", 12, "breakfast", ["egg"], ["bread", "cheese", "tomato", "butter"], [
+        "تخم‌مرغ‌ها را در قابلمه کوچک بگذارید و روی آن‌ها آب بریزید تا کامل پوشیده شوند.",
+        "بعد از جوش آمدن، حرارت را کم کنید و ۸ دقیقه بجوشانید.",
+        "آب سرد روی تخم‌مرغ‌ها بریزید، پوست بگیرید و با نان و پنیر سرو کنید."
+      ]],
+      ["omelet-mushroom", "املت قارچ", "🍄", 12, "breakfast", ["egg", "mushroom", "oil"], ["onion", "butter", "cheese", "garlic", "parsley"], [
+        "قارچ‌ها را ورقه کنید و با روغن و کمی کره تفت دهید تا آبشان برود و طلایی شوند.",
+        "تخم‌مرغ‌ها را با کمی نمک و فلفل بزنید و روی قارچ‌ها بریزید.",
+        "با حرارت ملایم هم بزنید تا ببندد. در صورت دلخواه روی آن پنیر رنده‌شده بریزید."
+      ]],
+      ["omelet-potato", "املت سیب‌زمینی", "🥔", 20, "breakfast", ["egg", "potato", "oil"], ["onion", "tomato", "butter", "turmeric"], [
+        "سیب‌زمینی را نگینی خرد کنید و در روغن داغ با حرارت متوسط سرخ کنید تا نرم و طلایی شود.",
+        "پیاز خردشده را اضافه کنید و چند دقیقه تفت دهید تا نرم شود.",
+        "تخم‌مرغ‌های زده‌شده را بریزید و بگذارید با حرارت کم ببندد. دو طرفش را برگردانید."
+      ]],
+      ["omelet-spinach", "املت اسفناج", "🥬", 12, "breakfast", ["egg", "spinach", "oil"], ["onion", "garlic", "butter", "cheese"], [
+        "اسفناج را بشویید و خرد کنید. پیاز و سیر را با روغن تفت دهید.",
+        "اسفناج را اضافه کنید و چند دقیقه تفت دهید تا آبش گرفته شود.",
+        "تخم‌مرغ‌های زده‌شده را بریزید و با حرارت کم بپزید تا سفت شود."
+      ]],
+      ["omelet-eggplant", "املت بادمجان", "🍆", 18, "breakfast", ["egg", "eggplant", "oil"], ["tomato", "garlic", "onion"], [
+        "بادمجان را کوچک خرد کنید و با روغن تفت دهید تا نرم و طلایی شود.",
+        "سیر و گوجه خردشده را اضافه کنید و چند دقیقه بپزید تا آب گوجه گرفته شود.",
+        "تخم‌مرغ‌های زده‌شده را بریزید و با حرارت ملایم هم بزنید تا ببندد."
+      ]],
+      ["omelet-sausage", "املت سوسیس", "🍳", 12, "breakfast", ["egg", "sausage", "oil"], ["tomato", "onion", "cheese", "butter"], [
+        "سوسیس را حلقه‌حلقه خرد کنید و با کمی روغن تفت دهید تا رنگ بگیرد.",
+        "گوجه و پیاز خردشده را در صورت دلخواه اضافه کنید و ۳ دقیقه تفت دهید.",
+        "تخم‌مرغ‌های زده‌شده را بریزید و با حرارت کم بپزید تا ببندد."
+      ]],
+      ["bread-cheese", "نان و پنیر", "🧀", 3, "breakfast", ["bread", "cheese"], ["cucumber", "tomato", "walnut", "butter", "herbs"], [
+        "نان تازه را برش بزنید و در صورت دلخواه کمی کره روی آن بمالید.",
+        "پنیر را ورق کنید و روی نان بچینید.",
+        "خیار و گوجه را کنارش بگذارید و با گردو و سبزی خوردن سرو کنید."
+      ]],
+      ["bread-butter", "نان و کره", "🍞", 3, "breakfast", ["bread", "butter"], ["cheese", "honey", "date", "cream"], [
+        "نان را برش بزنید و اگر دوست دارید کمی گرم کنید.",
+        "کره را چند دقیقه بیرون بگذارید تا نرم شود و روی نان بمالید.",
+        "با پنیر، عسل یا خرما سرو کنید."
+      ]],
+      ["bread-honey", "نان و عسل", "🍯", 3, "breakfast", ["bread", "honey"], ["butter", "cream", "walnut", "sesame"], [
+        "نان را برش بزنید و در صورت دلخواه کمی کره روی آن بمالید.",
+        "عسل را روی نان‌ها بریزید و با پشت قاشق پهن کنید.",
+        "با خامه، گردوی خردشده یا کمی کنجد سرو کنید."
+      ]],
+      ["shakshuka", "شاکشوکا", "🍳", 18, "breakfast", ["egg", "tomato", "bellpepper", "onion", "oil"], ["garlic", "cheese", "parsley", "cumin"], [
+        "پیاز و فلفل دلمه‌ای را نگینی خرد کنید و با روغن تفت دهید تا نرم شوند.",
+        "گوجه رنده‌شده، سیر و کمی نمک و فلفل را اضافه کنید و ۶ دقیقه بپزید تا سس غلیظ شود.",
+        "چاله‌هایی در سس باز کنید و تخم‌مرغ‌ها را داخلشان بشکنید. درِ تابه را ببندید تا سفیده ببندد.",
+        "با جعفری خردشده و در صورت دلخواه پنیر رنده‌شده سرو کنید."
+      ]],
+      ["tuna-sandwich", "ساندویچ تن ماهی", "🥪", 8, "breakfast", ["bread", "tuna"], ["cucumber", "tomato", "lemonjuice", "lettuce", "cheese"], [
+        "تن ماهی را آبکش کنید و با کمی آبلیمو، نمک و فلفل مخلوط کنید.",
+        "نان را برش بزنید و کاهو، خیار و گوجه ورقه‌شده را روی آن بچینید.",
+        "تن ماهی و در صورت دلخواه پنیر را اضافه کنید، ساندویچ را ببندید و سرو کنید."
+      ]],
+      ["french-toast", "فرنچ تست", "🍞", 10, "breakfast", ["bread", "egg", "milk"], ["butter", "sugar", "honey", "cinnamon", "cream"], [
+        "تخم‌مرغ، شیر، کمی شکر و دارچین را در کاسه‌ای پهن با چنگال بزنید.",
+        "نان‌ها را دو طرف در مایه بزنید تا خوب آغشته شوند.",
+        "کره را در تابه داغ کنید و نان‌ها را دو طرف طلایی کنید. با عسل یا خامه سرو کنید."
+      ]],
+      ["pancake", "پنکیک", "🥞", 15, "breakfast", ["flour", "egg", "milk"], ["butter", "honey", "sugar", "bakingpowder", "cinnamon"], [
+        "آرد، تخم‌مرغ، شیر، کمی شکر و بیکینگ پودر را مخلوط کنید تا مایه‌ای صاف و کشدار به دست آید.",
+        "تابه نچسب را چرب کنید و روی حرارت متوسط بگذارید. کمی از مایه را در آن بریزید.",
+        "وقتی حباب‌ها روی پنکیک ظاهر شد، آن را برگردانید تا طرف دیگر هم طلایی شود. با عسل سرو کنید."
+      ]],
+
+      ["pasta-paste", "ماکارونی با رب گوجه", "🍝", 25, "main", ["pasta", "paste", "oil"], ["garlic", "onion", "minced", "cheese", "butter"], [
+        "ماکارونی را در آب جوش و نمک طبق دستور بپزید و آبکش کنید.",
+        "در تابه روغن را داغ کنید، سیر یا پیاز را تفت دهید و رب را چند دقیقه سرخ کنید.",
+        "کمی آب اضافه کنید تا سس جا بیفتد. ماکارونی را با سس مخلوط کنید و در صورت دلخواه پنیر بپاشید."
+      ]],
+      ["pasta-tuna", "ماکارونی با تن ماهی", "🍝", 25, "main", ["pasta", "tuna", "oil"], ["tomato", "onion", "garlic", "lemonjuice", "cheese"], [
+        "ماکارونی را بپزید و آبکش کنید.",
+        "پیاز یا سیر را با روغن تفت دهید و گوجه خردشده را اضافه کنید تا نرم شود.",
+        "تن ماهی آبکش‌شده را بریزید، چند دقیقه گرم کنید و با ماکارونی مخلوط کنید. با آبلیمو طعم بدهید."
+      ]],
+      ["pasta-chicken", "ماکارونی با مرغ", "🍝", 35, "main", ["pasta", "chicken", "onion", "oil"], ["paste", "bellpepper", "cheese", "garlic", "mushroom", "cream"], [
+        "مرغ را با پیاز و روغن تفت دهید تا رنگ بگیرد.",
+        "رب، فلفل دلمه‌ای و کمی آب اضافه کنید و بگذارید مرغ با حرارت کم بپزد.",
+        "ماکارونی آبکش‌شده را اضافه کنید و چند دقیقه هم بزنید تا سس به خوردش برود."
+      ]],
+      ["pasta-bolognese", "ماکارونی با گوشت چرخ‌کرده", "🍝", 35, "main", ["pasta", "minced", "onion", "tomato", "paste", "oil"], ["garlic", "cheese", "butter", "carrot", "celery"], [
+        "پیاز و سیر را با روغن تفت دهید و گوشت چرخ‌کرده را اضافه کنید تا خرد شود و رنگ بگیرد.",
+        "گوجه رنده‌شده و رب را اضافه کنید و ۱۰ دقیقه با حرارت کم بپزید تا سس غلیظ شود.",
+        "ماکارونی پخته را با سس مخلوط کنید و در صورت دلخواه روی آن پنیر رنده‌شده بپاشید."
+      ]],
+      ["pasta-veg", "ماکارونی با سبزیجات", "🍝", 25, "main", ["pasta", "zucchini", "bellpepper", "tomato", "oil"], ["garlic", "onion", "mushroom", "cheese"], [
+        "ماکارونی را بپزید و آبکش کنید.",
+        "کدو، فلفل دلمه‌ای و قارچ را خرد کنید و با روغن و سیر تفت دهید تا نرم شوند.",
+        "گوجه رنده‌شده را اضافه کنید و ۵ دقیقه بپزید. ماکارونی را با سس مخلوط کنید."
+      ]],
+      ["pasta-mushroom-cream", "ماکارونی با قارچ و خامه", "🍝", 25, "main", ["pasta", "mushroom", "cream", "oil"], ["garlic", "cheese", "chicken", "butter"], [
+        "ماکارونی را بپزید و آبکش کنید.",
+        "قارچ را ورقه کنید و با کره یا روغن و سیر تفت دهید تا آبش برود.",
+        "خامه را اضافه کنید و چند دقیقه با حرارت کم بپزید تا سس غلیظ شود. ماکارونی را با سس مخلوط کنید."
+      ]],
+      ["chelo-sade", "چلو ساده", "🍚", 35, "main", ["rice", "oil"], ["butter", "saffron", "bread"], [
+        "برنج را با آب سرد چند بار بشویید تا آب آن شفاف شود.",
+        "در قابلمه آب و نمک بجوشانید، برنج را ۵ تا ۷ دقیقه بپزید تا مغزدار شود و آبکش کنید.",
+        "روغن را کف قابلمه بریزید و برنج را آرام بریزید. با حرارت کم ۲۰ دقیقه دم کنید."
+      ]],
+      ["chelo-morgh", "چلو مرغ", "🍗", 45, "main", ["rice", "chicken", "onion", "oil"], ["butter", "saffron", "tomato", "paste"], [
+        "مرغ را با پیاز و روغن تفت دهید تا رنگ بگیرد.",
+        "کمی آب، نمک، زردچوبه و در صورت دلخواه رب اضافه کنید و بگذارید مرغ بپزد.",
+        "برنج را آبکش کنید و با روغن یا کره دم بگذارید. چلو را با مرغ و زعفران دم‌کرده سرو کنید."
+      ]],
+      ["zereshk-polo", "زرشک‌پلو با مرغ", "🍗", 50, "main", ["rice", "chicken", "barberry", "onion", "oil"], ["butter", "saffron", "sugar", "almond"], [
+        "مرغ را با پیاز و روغن تفت دهید، کمی آب و زردچوبه اضافه کنید و با حرارت کم بپزید تا نرم شود.",
+        "زرشک را بشویید و با کمی کره یا روغن و کمی شکر چند ثانیه تفت دهید. مراقب باشید نسوزد.",
+        "برنج را آبکش و دم کنید. چلو را با مرغ، زرشک و زعفران دم‌کرده تزئین کنید."
+      ]],
+      ["baghali-polo-beef", "باقالی‌پلو با ماهیچه", "🍖", 65, "main", ["rice", "fava", "dill", "beef", "onion", "oil"], ["butter", "garlic", "saffron"], [
+        "گوشت را با پیاز و روغن تفت دهید، آب و ادویه اضافه کنید و با حرارت کم بپزید تا نرم شود.",
+        "باقالی را بپزید. برنج را با آب و کمی شوید و باقالی مخلوط کنید و آبکش کنید.",
+        "کف قابلمه را با روغن یا کره چرب کنید و برنج را ۳۰ دقیقه دم بگذارید. با گوشت سرو کنید."
+      ]],
+      ["baghali-polo-fish", "باقالی‌پلو با ماهی", "🐟", 45, "main", ["rice", "fava", "dill", "fish", "oil"], ["butter", "garlic", "lemonjuice", "flour"], [
+        "ماهی را با آبلیمو، سیر و کمی نمک مزه‌دار کنید و در صورت دلخواه در آرد بزنید.",
+        "ماهی را در روغن داغ دو طرف سرخ کنید تا طلایی و مغزپخت شود.",
+        "باقالی را بپزید و برنج را با شوید و باقالی آبکش و دم کنید. ماهی را کنار باقالی‌پلو سرو کنید."
+      ]],
+      ["tahchin", "تهچین مرغ", "🍛", 60, "main", ["rice", "chicken", "yogurt", "egg", "saffron", "butter"], ["barberry", "onion", "oil"], [
+        "مرغ را با پیاز، کمی آب و زردچوبه بپزید و ریش‌ریش کنید.",
+        "برنج را آبکش کنید. ماست، تخم‌مرغ، زعفران دم‌کرده، کمی کره و نمک را مخلوط کنید.",
+        "کف قابلمه را چرب کنید و لایه‌ای از برنج را با مایه ماست مخلوط و ته قابلمه پهن کنید. مرغ و بقیه برنج را بریزید.",
+        "با حرارت کم حدود ۴۰ دقیقه دم کنید تا ته‌دیگ طلایی شود. با زرشک تفت‌داده تزئین کنید."
+      ]],
+      ["estamboli", "استامبولی", "🍚", 45, "main", ["rice", "potato", "tomato", "paste", "onion", "oil"], ["minced", "greenbean", "pea", "garlic"], [
+        "پیاز را با روغن تفت دهید و در صورت دلخواه گوشت چرخ‌کرده را اضافه کنید تا رنگ بگیرد.",
+        "رب و گوجه رنده‌شده را اضافه کنید، ۵ دقیقه سرخ کنید و ادویه بزنید.",
+        "سیب‌زمینی نگینی را اضافه کنید. برنج آبکش‌شده را با سس مخلوط کنید و با حرارت کم دم بگذارید."
+      ]],
+      ["kalam-polo", "کلم‌پلو", "🥬", 45, "main", ["rice", "cabbage", "minced", "onion", "oil"], ["paste", "driedlime", "cinnamon", "mint"], [
+        "کلم را خلالی خرد کنید و با پیاز و روغن تفت دهید تا نرم شود.",
+        "گوشت چرخ‌کرده را اضافه کنید تا رنگ بگیرد. رب، لیموعمانی و دارچین را اضافه کنید و ۵ دقیقه بپزید.",
+        "برنج آبکش‌شده را با مخلوط کلم لایه کنید و ۲۵ دقیقه با حرارت کم دم بگذارید."
+      ]],
+      ["sabzi-polo-mahi", "سبزی‌پلو با ماهی", "🐟", 45, "main", ["rice", "herbs", "dill", "fish", "oil"], ["garlic", "lemonjuice", "butter", "flour"], [
+        "سبزی خوردن و شوید را بشویید و ریز خرد کنید.",
+        "ماهی را با آبلیمو و سیر مزه‌دار کنید و در روغن داغ دو طرف سرخ کنید.",
+        "برنج را آبکش کنید و سبزی را بین لایه‌های آن بریزید. به مدت ۲۵ دقیقه دم بگذارید و با ماهی سرو کنید."
+      ]],
+      ["morgh-polo", "مرغ‌پلو", "🍛", 45, "main", ["rice", "chicken", "onion", "oil"], ["paste", "potato", "butter", "saffron", "tomato"], [
+        "مرغ را با پیاز و روغن تفت دهید تا رنگ بگیرد. رب و کمی آب اضافه کنید و بگذارید بپزد.",
+        "سیب‌زمینی را در صورت دلخواه نگینی سرخ کنید.",
+        "برنج را آبکش کرده و با روغن یا کره دم بگذارید. برنج را با مرغ، سس و سیب‌زمینی سرخ‌شده سرو کنید."
+      ]],
+      ["loobia-polo", "لوبیاپلو", "🍚", 45, "main", ["rice", "bean", "minced", "onion", "paste", "oil"], ["driedlime", "cinnamon", "tomato", "garlic"], [
+        "پیاز را با روغن تفت دهید و گوشت چرخ‌کرده را اضافه کنید تا رنگ بگیرد و خرد شود.",
+        "رب، لیموعمانی، دارچین و کمی آب اضافه کنید. لوبیای پخته را بریزید و ۱۰ دقیقه بپزید تا سس جمع شود.",
+        "برنج آبکش‌شده را با مخلوط لوبیا لایه کنید و با حرارت کم ۲۵ دقیقه دم بگذارید."
+      ]],
+      ["adas-polo", "عدس‌پلو", "🍚", 45, "main", ["rice", "lentil", "onion", "oil"], ["raisin", "date", "minced", "cumin", "butter"], [
+        "عدس را با آب و کمی نمک بپزید تا نرم شود ولی له نشود.",
+        "پیاز را با روغن طلایی کنید؛ در صورت دلخواه گوشت چرخ‌کرده، زیره و کشمش را اضافه کنید و تفت دهید.",
+        "برنج را آبکش کنید و با عدس و پیازداغ لایه کنید. ۲۵ دقیقه دم بگذارید."
+      ]],
+      ["shirin-polo", "شیرین‌پلو", "🍛", 55, "main", ["rice", "chicken", "carrot", "sugar", "butter"], ["almond", "raisin", "saffron", "cinnamon"], [
+        "مرغ را با پیاز و ادویه بپزید و ریش‌ریش کنید.",
+        "هویج را خلالی خرد کنید و با کمی کره و شکر تفت دهید تا نرم و براق شود. بادام و کشمش را هم کمی تفت دهید.",
+        "برنج را آبکش و با کره دم کنید. با مرغ، هویج شیرین، کشمش و زعفران لایه‌لایه و تزئین‌شده سرو کنید."
+      ]],
+      ["reshteh-polo", "رشته‌پلو", "🍚", 45, "main", ["rice", "vermicelli", "sugar", "butter"], ["cinnamon", "date", "almond", "raisin", "saffron"], [
+        "رشته پلویی را در روغن یا کره کمی تفت دهید تا طلایی شود.",
+        "برنج آبکش‌شده را با رشته لایه کنید و با حرارت کم ۲۵ دقیقه دم بگذارید.",
+        "شکر را با کمی آب و کره شربت کنید و روی برنج بدهید. با دارچین، خرما و بادام تزئین کنید."
+      ]],
+      ["koobideh", "کباب کوبیده", "🍢", 25, "main", ["minced", "onion", "oil"], ["sumac", "tomato", "bread", "butter", "turmeric"], [
+        "پیاز را رنده و آبش را خوب بگیرید. گوشت چرخ‌کرده را با پیاز، نمک و فلفل ورز دهید تا چسبناک شود.",
+        "مایه را چند ساعت در یخچال استراحت دهید. آن را دور سیخ به شکل کباب بپیچید.",
+        "روی حرارت زیاد و مداوم بچرخانید تا دو طرف کباب شود. با گوجه کبابی، سماق و نان سرو کنید."
+      ]],
+      ["jujeh-kabab", "جوجه‌کباب", "🍗", 35, "main", ["chicken", "yogurt", "lemonjuice", "oil"], ["saffron", "onion", "butter", "bellpepper", "tomato"], [
+        "مرغ را به قطعات متوسط خرد کنید. پیاز رنده‌شده را با ماست، آبلیمو، روغن و زعفران دم‌کرده مخلوط کنید.",
+        "مرغ را حداقل یک ساعت در این مایه بخوابانید.",
+        "مرغ را در ماهیتابه یا روی منقل با حرارت متوسط بچرخانید تا مغزپخت و طلایی شود. با کره آب‌شده و گوجه کبابی سرو کنید."
+      ]],
+      ["taskabab", "تاس‌کباب", "🥘", 60, "stew", ["beef", "potato", "onion", "tomato", "paste", "oil"], ["driedlime", "greenbean", "eggplant", "garlic"], [
+        "گوشت را با پیاز و روغن تفت دهید تا رنگ بگیرد.",
+        "رب و گوجه رنده‌شده را اضافه کنید و چند دقیقه سرخ کنید. آب و لیموعمانی بریزید و بگذارید گوشت نیم‌پز شود.",
+        "سیب‌زمینی و در صورت دلخواه بادمجان و لوبیا سبز را سرخ کنید و به خورش اضافه کنید. با حرارت کم تا جا افتادن بپزید."
+      ]],
+      ["gheymeh", "قیمه", "🍲", 60, "stew", ["beef", "splitpea", "paste", "onion", "oil"], ["driedlime", "potato", "tomato", "cinnamon"], [
+        "پیاز را نگینی خرد کنید و با روغن طلایی کنید. گوشت را اضافه کنید و تفت دهید تا رنگ بگیرد.",
+        "رب را اضافه کنید و چند دقیقه سرخ کنید. آب، لیموعمانی و کمی دارچین بریزید و بگذارید گوشت بپزد.",
+        "لپه را نیم‌پز کنید و اضافه کنید. سیب‌زمینی خلالی را سرخ کنید و در پایان روی قیمه بگذارید."
+      ]],
+      ["ghormeh-sabzi", "قورمه‌سبزی", "🌿", 75, "stew", ["beef", "bean", "herbs", "leek", "coriander", "driedlime", "oil"], ["onion", "garlic", "potato"], [
+        "سبزی، تره و گشنیز را بشویید و ریز خرد کنید و با روغن خوب تفت دهید تا عطرش بلند شود.",
+        "پیاز و گوشت را در روغن تفت دهید تا رنگ بگیرد. سبزی تفت‌داده را اضافه کنید.",
+        "آب، لیموعمانی و لوبیا را بریزید و با حرارت کم ۱ تا ۱.۵ ساعت بپزید تا گوشت نرم و خورش جا بیفتد."
+      ]],
+      ["fesenjan", "فسنجان", "🍛", 60, "stew", ["chicken", "walnut", "pomegranate", "onion", "oil"], ["sugar", "honey", "rice"], [
+        "گردو را ریز آسیاب کنید و با کمی آب روی حرارت کم بجوشانید تا روغن بیندازد و تیره شود.",
+        "پیاز را با روغن طلایی کنید، مرغ را اضافه کنید و تفت دهید تا رنگ بگیرد.",
+        "رب انار، کمی شکر یا عسل و آب اضافه کنید و مرغ را با حرارت کم بپزید. در پایان گردوی پخته را اضافه کنید تا خورش غلیظ شود."
+      ]],
+      ["khoresh-karafs", "خورش کرفس", "🥬", 60, "stew", ["beef", "celery", "mint", "parsley", "onion", "oil"], ["driedlime", "walnut", "garlic", "lemonjuice"], [
+        "پیاز و گوشت را با روغن تفت دهید تا رنگ بگیرد. کمی آب و لیموعمانی اضافه کنید و بگذارید نیم‌پز شود.",
+        "کرفس را خلالی خرد کنید و با نعنا و جعفری خردشده ۱۰ دقیقه تفت دهید.",
+        "کرفس تفت‌داده را به خورش اضافه کنید و ۳۰ دقیقه با حرارت کم بپزید. در صورت دلخواه گردو اضافه کنید."
+      ]],
+      ["khoresh-bademjan", "خورش بادمجان", "🍆", 55, "stew", ["beef", "eggplant", "onion", "tomato", "paste", "oil"], ["driedlime", "garlic", "lime"], [
+        "پیاز و گوشت را با روغن تفت دهید. رب و گوجه رنده‌شده را اضافه کنید و ۵ دقیقه سرخ کنید.",
+        "آب و لیموعمانی بریزید و بگذارید گوشت با حرارت کم بپزد.",
+        "بادمجان‌ها را ورقه‌ورقه سرخ کنید و در ۱۵ دقیقه آخر به خورش اضافه کنید تا نرم شوند ولی له نشوند."
+      ]],
+      ["khoresh-kadoo", "خورش کدو", "🥒", 45, "stew", ["chicken", "zucchini", "tomato", "paste", "onion", "oil"], ["driedlime", "garlic", "yogurt"], [
+        "پیاز را با روغن تفت دهید، مرغ را اضافه کنید و تا رنگ گرفتن تفت دهید.",
+        "رب و گوجه رنده‌شده را اضافه کنید، کمی آب بریزید و بگذارید مرغ بپزد.",
+        "کدو را حلقه‌حلقه خرد کنید و در ۱۵ دقیقه آخر اضافه کنید تا نرم شود. با آبلیمو یا لیموعمانی طعم بدهید."
+      ]],
+      ["khoresh-lubia-sabz", "خورش لوبیا سبز", "🫛", 55, "stew", ["beef", "greenbean", "tomato", "paste", "onion", "oil"], ["driedlime", "garlic", "potato"], [
+        "پیاز و گوشت را با روغن تفت دهید. رب و گوجه رنده‌شده را اضافه کنید و چند دقیقه سرخ کنید.",
+        "آب و لیموعمانی بریزید و بگذارید گوشت با حرارت کم بپزد.",
+        "لوبیا سبز را خلالی خرد کنید و در ۲۵ دقیقه آخر اضافه کنید تا نرم و مغزپخت شود."
+      ]],
+      ["khoresh-morgh-gharch", "خورش مرغ و قارچ", "🍗", 45, "stew", ["chicken", "mushroom", "onion", "tomato", "paste", "oil"], ["garlic", "cream", "lemonjuice"], [
+        "مرغ را با پیاز و روغن تفت دهید تا رنگ بگیرد.",
+        "رب و گوجه رنده‌شده را اضافه کنید، کمی آب بریزید و بگذارید مرغ بپزد.",
+        "قارچ ورقه‌شده را اضافه کنید و ۱۲ دقیقه بپزید. در صورت دلخواه کمی خامه و آبلیمو اضافه کنید."
+      ]],
+      ["khoresh-kadoo-halvai", "خورش کدو حلوایی", "🎃", 50, "stew", ["chicken", "pumpkin", "onion", "tomato", "paste", "oil"], ["driedlime", "garlic", "cinnamon"], [
+        "مرغ را با پیاز و روغن تفت دهید تا رنگ بگیرد.",
+        "رب، گوجه رنده‌شده و کمی آب را اضافه کنید و ۲۰ دقیقه با حرارت کم بپزید.",
+        "کدو حلوایی را مکعبی خرد کنید و اضافه کنید. با حرارت کم بپزید تا نرم شود و شکلش نریزد."
+      ]],
+      ["khoresh-bamieh", "خورش بامیه", "🥘", 50, "stew", ["beef", "okra", "tomato", "onion", "tamarind", "oil"], ["garlic", "driedlime"], [
+        "پیاز و گوشت را با روغن تفت دهید تا رنگ بگیرد.",
+        "گوجه رنده‌شده، رب و کمی آب اضافه کنید و بگذارید گوشت نیم‌پز شود.",
+        "بامیه را کمی تفت دهید و با تمر هندی حل‌شده به خورش اضافه کنید. با حرارت کم بپزید تا بامیه نرم شود."
+      ]],
+      ["kofteh-tabrizi", "کوفته تبریزی", "🍲", 75, "main", ["minced", "rice", "egg", "onion", "tomato", "paste", "oil"], ["splitpea", "herbs", "driedlime", "garlic"], [
+        "برنج و لپه را بپزید. گوشت چرخ‌کرده، پیاز رنده‌شده، تخم‌مرغ، برنج، لپه و سبزی خردشده را با نمک و فلفل ورز دهید.",
+        "از مایه کوفته‌های یکدست بسازید. در صورت دلخواه وسط هر کوفته یک تخم‌مرغ آب‌پز و کمی پیازداغ بگذارید و ببندید.",
+        "پیاز را با روغن طلایی کنید، رب و گوجه را اضافه کنید و کمی آب بریزید. کوفته‌ها را آرام داخل سس بگذارید و ۴۰ دقیقه با حرارت کم بپزید."
+      ]],
+      ["dolmeh-bellpepper", "دلمه فلفل دلمه‌ای", "🫑", 55, "main", ["bellpepper", "rice", "minced", "onion", "tomato", "paste", "oil"], ["herbs", "splitpea", "garlic"], [
+        "برنج را نیم‌پز کنید. پیاز و گوشت چرخ‌کرده را با روغن تفت دهید و رب و گوجه رنده‌شده را اضافه کنید.",
+        "برنج، گوشت، سبزی خردشده و ادویه را مخلوط کنید. سر فلفل‌ها را برش بزنید و داخلشان را با این مایه پر کنید.",
+        "فلفل‌ها را در قابلمه بچینید، کمی سس گوجه و آب بریزید و ۳۵ دقیقه با حرارت کم بپزید."
+      ]],
+      ["mirza-ghasemi", "میرزاقاسمی", "🍆", 30, "main", ["eggplant", "tomato", "garlic", "oil"], ["egg", "onion", "butter", "turmeric"], [
+        "بادمجان‌ها را روی شعله یا در تابه بپزید تا پوستشان بسوزد و مغزشان نرم شود. پوست بگیرید و له کنید.",
+        "سیر و پیاز را با روغن و کمی کره تفت دهید. گوجه رنده‌شده را اضافه کنید و بپزید تا آبش گرفته شود.",
+        "بادمجان را اضافه کنید و با حرارت کم ۱۰ دقیقه بپزید. در صورت دلخواه تخم‌مرغ را اضافه کنید و هم بزنید تا ببندد."
+      ]],
+      ["kuku-sabzi", "کوکو سبزی", "🌿", 30, "main", ["egg", "herbs", "oil"], ["walnut", "flour", "garlic", "parsley", "coriander"], [
+        "سبزی خوردن، جعفری و گشنیز را بشویید، خشک کنید و ریز خرد کنید.",
+        "تخم‌مرغ‌ها را با کمی نمک و فلفل بزنید. سبزی، گردوی خردشده و کمی آرد را اضافه کنید و مخلوط کنید.",
+        "تابه را چرب و داغ کنید، مایه را بریزید و با درِ بسته روی حرارت کم بپزید. دو طرف کوکو را طلایی کنید."
+      ]],
+      ["kuku-potato", "کوکو سیب‌زمینی", "🥔", 30, "main", ["egg", "potato", "oil"], ["onion", "flour", "turmeric", "bakingpowder"], [
+        "سیب‌زمینی‌ها را بپزید، پوست بگیرید و رنده کنید.",
+        "تخم‌مرغ‌ها را با نمک، فلفل، زردچوبه و در صورت دلخواه پیاز رنده‌شده و کمی آرد مخلوط کنید. سیب‌زمینی را اضافه کنید.",
+        "مایه را در تابه چرب و داغ پهن کنید و با حرارت کم بپزید تا دو طرف طلایی شود."
+      ]],
+      ["kuku-eggplant", "کوکو بادمجان", "🍆", 30, "main", ["egg", "eggplant", "oil"], ["onion", "garlic", "flour", "tomato"], [
+        "بادمجان‌ها را پوست بگیرید و در روغن سرخ کنید تا نرم شوند. روی دستمال بگذارید تا روغن اضافه بگیرد.",
+        "تخم‌مرغ‌ها را با سیر، نمک، فلفل و کمی آرد مخلوط کنید. بادمجان را له کنید و اضافه کنید.",
+        "مایه را در تابه با حرارت کم بپزید تا دو طرف طلایی و مغزپخت شود."
+      ]],
+      ["kotlet", "کتلت", "🥔", 35, "main", ["potato", "egg", "minced", "onion", "oil"], ["flour", "turmeric", "parsley", "sumac"], [
+        "سیب‌زمینی‌ها را بپزید، پوست بگیرید و رنده کنید. پیاز رنده‌شده را خوب آبکش کنید.",
+        "گوشت چرخ‌کرده، سیب‌زمینی، پیاز، تخم‌مرغ، زردچوبه و نمک و فلفل را خوب ورز دهید تا مایه یکدست شود.",
+        "از مایه بیضی‌های صاف بسازید و در صورت دلخواه در آرد بزنید. در روغن داغ دو طرف طلایی سرخ کنید."
+      ]],
+      ["falafel", "فلافل", "🫘", 30, "main", ["chickpea", "onion", "garlic", "herbs", "oil"], ["flour", "cumin", "turmeric", "parsley"], [
+        "نخود را از شب قبل خیس کنید. آبکش کنید و با پیاز، سیر، سبزی و زیره آسیاب کنید تا خمیر شود.",
+        "کمی آرد، نمک و فلفل اضافه کنید و مایه را ۳۰ دقیقه در یخچال استراحت دهید.",
+        "از مایه گلوله‌های کوچک بسازید و در روغن داغ سرخ کنید تا ترد و طلایی شوند."
+      ]],
+      ["hamburger", "همبرگر خانگی", "🍔", 25, "main", ["minced", "bread", "egg", "onion", "oil"], ["cheese", "lettuce", "tomato", "flour"], [
+        "نان را در کمی آب بخیسانید و آبش را بگیرید. پیاز را رنده و آبکش کنید.",
+        "گوشت، نان، پیاز، تخم‌مرغ، نمک و فلفل را ورز دهید و به شکل کتلت‌های گرد درآورید.",
+        "در روغن کمی دو طرف را سرخ کنید. با نان، کاهو، گوجه و در صورت دلخواه پنیر سرو کنید."
+      ]],
+      ["pizza-bread", "پیتزا نانی", "🍕", 20, "main", ["bread", "cheese", "tomato", "paste", "mushroom", "bellpepper", "oil"], ["sausage", "chicken", "herbs", "garlic"], [
+        "رب را با کمی روغن و آب مخلوط کنید تا سس رقیق شود. سیر خردشده را در صورت دلخواه اضافه کنید.",
+        "نان‌ها را روی سینی بچینید، سس رب را پهن کنید و قارچ، فلفل دلمه‌ای و پنیر رنده‌شده را روی آن بریزید.",
+        "در فر داغ یا تابه دربسته بپزید تا پنیر آب شود و لبه‌ها برشته شوند."
+      ]],
+      ["adasi", "عدسی", "🍲", 45, "main", ["lentil", "onion", "paste", "oil"], ["potato", "garlic", "driedlime", "lemonjuice"], [
+        "عدس را بشویید و با آب روی شعله ملایم بگذارید تا نرم شود. سیب‌زمینی مکعبی را در صورت دلخواه اضافه کنید.",
+        "پیاز را نگینی خرد کنید و با روغن طلایی کنید. رب را اضافه کنید و چند دقیقه سرخ کنید.",
+        "پیاز و رب را به عدس اضافه کنید و بگذارید ۱۰ دقیقه جا بیفتد. با آبلیمو یا لیموعمانی طعم بدهید."
+      ]],
+      ["bean-stew", "خوراک لوبیا", "🍲", 40, "main", ["bean", "tomato", "paste", "onion", "oil"], ["garlic", "bellpepper", "potato", "driedlime"], [
+        "پیاز و فلفل دلمه‌ای را خرد کنید و با روغن تفت دهید تا نرم شوند.",
+        "گوجه رنده‌شده و رب را اضافه کنید و ۱۰ دقیقه بپزید تا سس غلیظ شود.",
+        "لوبیای پخته یا کنسروی آبکش‌شده را بریزید و با حرارت کم بجوشانید تا جا بیفتد."
+      ]],
+      ["chickpea-stew", "خوراک نخود", "🥘", 45, "main", ["chickpea", "onion", "tomato", "paste", "oil"], ["garlic", "driedlime", "potato"], [
+        "پیاز را با روغن تفت دهید و سیر را اضافه کنید.",
+        "رب و گوجه رنده‌شده را بریزید و چند دقیقه سرخ کنید تا رنگ سس باز شود.",
+        "نخود پخته را اضافه کنید، کمی آب بریزید و ۱۵ دقیقه با حرارت کم بپزید تا طعم‌ها جا بیفتند."
+      ]],
+      ["mung-stew", "خوراک ماش", "🥣", 40, "main", ["mung", "onion", "tomato", "paste", "oil"], ["garlic", "driedlime", "spinach"], [
+        "پیاز را با روغن تفت دهید تا نرم و طلایی شود. رب و گوجه رنده‌شده را اضافه کنید و ۵ دقیقه بپزید.",
+        "ماش را بشویید و با کمی آب اضافه کنید. بگذارید با حرارت کم بپزد تا نرم شود.",
+        "ادویه و در صورت دلخواه اسفناج خردشده را اضافه کنید و ۱۰ دقیقه دیگر بپزید."
+      ]],
+      ["splitpea-stew", "خوراک لپه", "🍲", 40, "main", ["splitpea", "onion", "tomato", "paste", "oil"], ["garlic", "potato", "driedlime"], [
+        "پیاز را با روغن طلایی کنید. رب و گوجه رنده‌شده را اضافه کنید و چند دقیقه سرخ کنید.",
+        "لپه را بشویید، با کمی آب و ادویه اضافه کنید و بگذارید نرم شود.",
+        "سیب‌زمینی مکعبی را در صورت دلخواه اضافه کنید و ۱۵ دقیقه بپزید تا جا بیفتد."
+      ]],
+      ["chicken-stew-simple", "خوراک مرغ ساده", "🍗", 40, "main", ["chicken", "onion", "tomato", "oil"], ["bellpepper", "paste", "potato", "garlic"], [
+        "مرغ را با پیاز و روغن تفت دهید تا رنگ بگیرد.",
+        "گوجه رنده‌شده، کمی رب و آب اضافه کنید و بگذارید با حرارت کم بپزد.",
+        "فلفل دلمه‌ای و سیب‌زمینی را در صورت دلخواه اضافه کنید و ۱۵ دقیقه دیگر بپزید تا مرغ نرم شود."
+      ]],
+      ["fish-stew", "خوراک ماهی با لیمو", "🐟", 25, "main", ["fish", "garlic", "lime", "oil"], ["herbs", "tomato", "onion", "lemonjuice", "flour"], [
+        "ماهی را بشویید، خشک کنید و با نمک، فلفل و کمی آبلیمو مزه‌دار کنید.",
+        "سیر را با روغن تفت دهید. ماهی را در صورت دلخواه در آرد بزنید و دو طرف در تابه سرخ کنید.",
+        "آب لیموترش تازه را روی ماهی بچربانید و با سبزی خوردن و گوجه سرو کنید."
+      ]],
+      ["shrimp-stew", "خوراک میگو", "🦐", 25, "main", ["shrimp", "garlic", "tomato", "onion", "oil"], ["lemonjuice", "herbs", "bellpepper", "cream"], [
+        "میگوها را تمیز کنید و بشویید. سیر و پیاز را با روغن تفت دهید تا نرم شوند.",
+        "گوجه رنده‌شده و فلفل دلمه‌ای را اضافه کنید و ۵ دقیقه بپزید تا سس جا بیفتد.",
+        "میگوها را بریزید و ۵ تا ۷ دقیقه با حرارت متوسط بپزید تا صورتی و مغزپخت شوند. آبلیمو و سبزی اضافه کنید."
+      ]],
+      ["chicken-curry", "مرغ کاری", "🍛", 40, "stew", ["chicken", "onion", "curry", "tomato", "oil"], ["garlic", "yogurt", "cream", "rice"], [
+        "پیاز را با روغن تفت دهید تا طلایی شود. سیر و پودر کاری را یک دقیقه تفت دهید تا عطرش بلند شود.",
+        "مرغ را اضافه کنید و تفت دهید تا رنگ بگیرد. گوجه رنده‌شده را بریزید و ۵ دقیقه بپزید.",
+        "کمی آب اضافه کنید و بگذارید با حرارت کم بپزد تا مرغ نرم شود و سس غلیظ شود. در صورت دلخواه کمی ماست یا خامه اضافه کنید."
+      ]],
+      ["kateh-sade", "کته ساده", "🍚", 25, "main", ["rice", "oil"], ["butter", "saffron", "bread", "yogurt"], [
+        "برنج را بشویید و با آب، نمک و کمی روغن در قابلمه بریزید.",
+        "بعد از جوش آمدن، حرارت را کم کنید و درِ قابلمه را ببندید.",
+        "۲۵ دقیقه دم کنید تا آب برنج کامل جذب شود و دانه‌ها نرم و جدا از هم باشند."
+      ]],
+      ["ash-reshteh", "آش رشته", "🍜", 75, "soup", ["noodle", "bean", "lentil", "chickpea", "herbs", "onion", "oil"], ["kashk", "garlic", "splitpea", "leek", "mint", "spinach"], [
+        "لوبیا، عدس، نخود و در صورت دلخواه لپه را از قبل خیس کنید و با آب بپزید تا نرم شوند.",
+        "پیاز را با روغن طلایی کنید. سبزی خردشده و تره را اضافه کنید و چند دقیقه تفت دهید تا عطرش بلند شود.",
+        "سبزی و پیازداغ را به حبوبات اضافه کنید. رشته آش را بشکنید و بریزید و هم بزنید تا به هم نچسبد.",
+        "با حرارت کم بپزید تا آش غلیظ شود. با کشک، سیر داغ و نعنا داغ سرو کنید."
+      ]],
+      ["ash-jo", "آش جو", "🥣", 50, "soup", ["barley", "herbs", "kashk", "onion", "oil"], ["chickpea", "garlic", "mint", "bean"], [
+        "جو پرک را بشویید و با آب روی حرارت کم بگذارید تا نرم و کشدار شود.",
+        "پیاز را با روغن طلایی کنید، سبزی خردشده را اضافه کنید و کمی تفت دهید.",
+        "سبزی و پیازداغ را به جو اضافه کنید و ۱۵ دقیقه بجوشانید. با کشک، نعنا داغ و سیر داغ سرو کنید."
+      ]],
+      ["soup-adasi", "سوپ عدس", "🍲", 35, "soup", ["lentil", "potato", "carrot", "onion", "oil"], ["lemonjuice", "cumin", "garlic", "parsley"], [
+        "پیاز را با روغن تفت دهید تا نرم شود. هویج و سیب‌زمینی مکعبی را اضافه کنید و ۳ دقیقه تفت دهید.",
+        "عدس را بشویید و به همراه آب اضافه کنید. بگذارید با حرارت کم بپزد تا همه مواد نرم شوند.",
+        "سوپ را با گوشت‌کوب برقی یا پشت قاشق کمی له کنید. با آبلیمو، زیره و جعفری سرو کنید."
+      ]],
+      ["soup-havij", "سوپ هویج", "🥕", 35, "soup", ["carrot", "potato", "onion", "cream", "oil"], ["butter", "celery", "milk", "garlic"], [
+        "پیاز را با روغن یا کره تفت دهید. هویج، سیب‌زمینی و کرفس خردشده را اضافه کنید و چند دقیقه تفت دهید.",
+        "آب اضافه کنید و بگذارید ۲۰ دقیقه بجوشد تا سبزیجات کاملاً نرم شوند.",
+        "سوپ را با گوشت‌کوب برقی صاف کنید. خامه را اضافه کنید و با حرارت کم گرم کنید."
+      ]],
+      ["soup-pumpkin", "سوپ کدو حلوایی", "🎃", 35, "soup", ["pumpkin", "potato", "onion", "cream", "oil"], ["butter", "milk", "garlic", "cinnamon"], [
+        "پیاز را با روغن تفت دهید. کدو حلوایی و سیب‌زمینی مکعبی را اضافه کنید و ۵ دقیقه تفت دهید.",
+        "آب اضافه کنید و ۲۰ دقیقه بجوشانید تا کدو و سیب‌زمینی نرم شوند.",
+        "سوپ را صاف و پوره کنید. خامه را اضافه کنید و با حرارت کم هم بزنید تا غلیظ شود."
+      ]],
+      ["soup-chicken", "سوپ مرغ", "🍗", 45, "soup", ["chicken", "potato", "carrot", "onion", "oil"], ["cream", "noodle", "celery", "parsley", "mushroom"], [
+        "مرغ را با پیاز و روغن تفت دهید تا رنگ بگیرد. آب اضافه کنید و بگذارید نیم‌پز شود.",
+        "هویج، سیب‌زمینی و کرفس را مکعبی خرد کنید و اضافه کنید. رشته را در صورت دلخواه بریزید.",
+        "بگذارید ۲۰ دقیقه بجوشد تا مرغ و سبزیجات نرم شوند. مرغ را ریش‌ریش کنید و با خامه و جعفری سرو کنید."
+      ]],
+      ["soup-mushroom", "سوپ قارچ", "🍄", 30, "soup", ["mushroom", "onion", "cream", "butter", "flour"], ["milk", "garlic", "cheese", "parsley"], [
+        "قارچ را ورقه کنید و با کره و پیاز خردشده تفت دهید تا آبش برود.",
+        "آرد را اضافه کنید و یک دقیقه هم بزنید. کم‌کم شیر یا آب اضافه کنید و هم بزنید تا گلوله نشود.",
+        "بگذارید ۱۰ دقیقه با حرارت کم بجوشد. خامه و در صورت دلخواه پنیر رنده‌شده را اضافه کنید."
+      ]],
+      ["soup-tomato", "سوپ گوجه", "🍅", 30, "soup", ["tomato", "onion", "cream", "oil"], ["paste", "basil", "bread", "garlic"], [
+        "پیاز را با روغن تفت دهید تا نرم شود. رب را در صورت دلخواه اضافه کنید و یک دقیقه سرخ کنید.",
+        "گوجه‌های رنده‌شده را بریزید و ۱۰ دقیقه بپزید تا غلیظ شود.",
+        "آب اضافه کنید و ۱۰ دقیقه بجوشانید. خامه و ریحان را اضافه کنید و با نان سرو کنید."
+      ]],
+      ["soup-broccoli", "سوپ بروکلی", "🥦", 30, "soup", ["broccoli", "potato", "onion", "cream", "butter"], ["cheese", "garlic", "milk", "cumin"], [
+        "پیاز را با کره تفت دهید. بروکلی و سیب‌زمینی خردشده را اضافه کنید و ۳ دقیقه تفت دهید.",
+        "آب اضافه کنید و ۱۵ دقیقه بجوشانید تا بروکلی نرم شود.",
+        "سوپ را پوره کنید. خامه را اضافه کنید و با حرارت کم گرم کنید. در صورت دلخواه پنیر بپاشید."
+      ]],
+      ["soup-mung", "سوپ ماش", "🥣", 35, "soup", ["mung", "potato", "onion", "oil"], ["carrot", "lemonjuice", "parsley", "garlic"], [
+        "ماش را بشویید. پیاز را با روغن تفت دهید و ماش را چند دقیقه با آن تفت دهید.",
+        "آب اضافه کنید و بگذارید ۱۵ دقیقه بپزد. سیب‌زمینی و هویج مکعبی را اضافه کنید.",
+        "بگذارید ۱۵ دقیقه دیگر بجوشد تا ماش و سبزیجات نرم شوند. با آبلیمو و جعفری سرو کنید."
+      ]],
+      ["soup-cauliflower", "سوپ گل‌کلم", "🥦", 30, "soup", ["cauliflower", "potato", "onion", "butter", "cream"], ["cheese", "milk", "garlic", "cumin"], [
+        "پیاز را با کره تفت دهید. گل‌کلم و سیب‌زمینی خردشده را اضافه کنید و ۴ دقیقه تفت دهید.",
+        "آب اضافه کنید و ۱۸ دقیقه بجوشانید تا گل‌کلم کاملاً نرم شود.",
+        "سوپ را پوره کنید. خامه را اضافه کنید و هم بزنید. در صورت دلخواه پنیر رنده‌شده بپاشید."
+      ]],
+      ["soup-veg", "سوپ سبزیجات", "🥕", 35, "soup", ["carrot", "potato", "onion", "greenbean", "oil"], ["pea", "celery", "tomato", "spinach", "paste"], [
+        "پیاز را با روغن تفت دهید. هویج، سیب‌زمینی، لوبیا سبز و کرفس را مکعبی خرد کنید و اضافه کنید.",
+        "چند دقیقه تفت دهید، سپس آب و در صورت دلخواه رب اضافه کنید.",
+        "بگذارید ۲۰ دقیقه با حرارت کم بجوشد تا همه سبزیجات نرم شوند. با جعفری خردشده سرو کنید."
+      ]],
+      ["soup-turnip", "سوپ شلغم", "🥣", 35, "soup", ["turnip", "potato", "carrot", "onion", "butter"], ["milk", "cream", "chicken", "garlic"], [
+        "پیاز را با کره تفت دهید. شلغم، سیب‌زمینی و هویج مکعبی را اضافه کنید و ۵ دقیقه تفت دهید.",
+        "آب یا آب مرغ اضافه کنید و ۲۰ دقیقه بجوشانید تا همه مواد نرم شوند.",
+        "سوپ را کمی پوره کنید. شیر یا خامه را اضافه کنید و با حرارت کم گرم کنید."
+      ]],
+
+      ["shirazi-salad", "سالاد شیرازی", "🥗", 10, "salad", ["tomato", "cucumber", "onion", "lemonjuice"], ["herbs", "mint", "oil", "driedlime"], [
+        "گوجه، خیار و پیاز را ریز خرد کنید و در کاسه بریزید.",
+        "سبزی خوردن و نعنا را در صورت دلخواه ریز خرد کنید و اضافه کنید.",
+        "آبلیمو، کمی روغن زیتون، نمک و فلفل بزنید و هم بزنید. خنک سرو کنید."
+      ]],
+      ["mast-khiar", "ماست و خیار", "🥣", 10, "salad", ["yogurt", "cucumber"], ["mint", "raisin", "walnut", "garlic", "dill"], [
+        "خیارها را ریز خرد کنید یا رنده کنید و آب اضافه‌شان را بگیرید.",
+        "ماست را با کمی نمک و فلفل و در صورت دلخواه سیر رنده‌شده مخلوط کنید.",
+        "خیار، نعنا، شوید، کشمش و گردو را اضافه کنید و هم بزنید. خنک سرو کنید."
+      ]],
+      ["olivieh", "الویه خانگی", "🥗", 35, "salad", ["potato", "egg", "chicken", "yogurt", "lemonjuice"], ["cucumber", "carrot", "pea", "greenonion", "oil"], [
+        "سیب‌زمینی و هویج را بپزید. تخم‌مرغ‌ها را آب‌پز کنید. مرغ را با کمی آب و ادویه بپزید.",
+        "سیب‌زمینی، هویج، مرغ و بخشی از تخم‌مرغ‌ها را ریز خرد کنید.",
+        "ماست، آبلیمو، کمی روغن، نمک و فلفل را مخلوط کنید و با مواد بریزید. با خیارشور، نخود فرنگی و تخم‌مرغ باقی‌مانده تزئین کنید."
+      ]],
+      ["salad-kalam", "سالاد کلم و هویج", "🥬", 15, "salad", ["cabbage", "carrot", "yogurt", "lemonjuice"], ["raisin", "walnut", "honey", "mint"], [
+        "کلم و هویج را خلالی خیلی نازک خرد کنید.",
+        "ماست، آبلیمو، کمی نمک و در صورت دلخواه کمی عسل را مخلوط کنید.",
+        "سس را روی کلم و هویج بریزید، کشمش و گردو را اضافه کنید و هم بزنید. خنک سرو کنید."
+      ]],
+      ["sabzi-khordan", "سبزی خوردن", "🌿", 5, "salad", ["herbs"], ["bread", "cheese", "walnut", "greenonion"], [
+        "سبزی خوردن را پاک کنید، بشویید و خوب خشک کنید.",
+        "سبزی را ریز خرد کنید و در ظرف بچینید.",
+        "با نان، پنیر و گردو سرو کنید؛ می‌توانید پیازچه هم کنارش بگذارید."
+      ]],
+      ["salad-eggplant", "سالاد بادمجان", "🍆", 25, "salad", ["eggplant", "tomato", "onion", "garlic", "oil", "lemonjuice"], ["mint", "herbs", "bellpepper"], [
+        "بادمجان‌ها را مکعبی خرد کنید و در روغن داغ سرخ کنید تا نرم و طلایی شوند. روی دستمال بگذارید.",
+        "گوجه، پیاز و فلفل دلمه‌ای را ریز خرد کنید. سیر را با کمی روغن تفت دهید.",
+        "همه مواد را با آبلیمو، نعنا، نمک و فلفل مخلوط کنید و ۱۰ دقیقه در یخچال بگذارید."
+      ]],
+      ["salad-chickpea", "سالاد نخود", "🫘", 15, "salad", ["chickpea", "tomato", "cucumber", "onion", "lemonjuice", "oil"], ["parsley", "mint", "lettuce", "sumac"], [
+        "نخود پخته را آبکش کنید و در کاسه بزرگی بریزید.",
+        "گوجه، خیار، پیاز و جعفری را ریز خرد کنید و اضافه کنید.",
+        "آبلیمو، روغن، نمک، فلفل و در صورت دلخواه سماق را مخلوط کنید و روی سالاد بریزید."
+      ]],
+      ["salad-tuna", "سالاد تن ماهی", "🥗", 12, "salad", ["tuna", "lettuce", "tomato", "cucumber", "lemonjuice", "oil"], ["egg", "corn", "onion", "cheese"], [
+        "کاهو را خلالی، گوجه و خیار را مکعبی خرد کنید و در کاسه بریزید.",
+        "تن ماهی را آبکش کنید و با چنگال کمی باز کنید.",
+        "آبلیمو، روغن، نمک و فلفل را مخلوط کنید و روی سالاد بریزید. تخم‌مرغ آب‌پز و ذرت را در صورت دلخواه اضافه کنید."
+      ]],
+      ["salad-corn", "سالاد ذرت", "🌽", 15, "salad", ["corn", "cucumber", "tomato", "yogurt", "lemonjuice"], ["lettuce", "carrot", "mint", "onion"], [
+        "ذرت پخته را آبکش کنید. خیار و گوجه را مکعبی خرد کنید.",
+        "کاهو و هویج رنده‌شده را در صورت دلخواه اضافه کنید.",
+        "ماست، آبلیمو، نمک و فلفل را مخلوط کنید و روی مواد بریزید. خنک سرو کنید."
+      ]],
+      ["salad-beet", "سالاد چغندر", "🍠", 20, "salad", ["beet", "yogurt", "garlic", "lemonjuice"], ["walnut", "mint", "oil"], [
+        "چغندرهای پخته را نگینی خرد کنید.",
+        "ماست، سیر رنده‌شده، آبلیمو، نمک و فلفل را مخلوط کنید.",
+        "چغندر را با سس مخلوط کنید یا لایه‌لایه در کاسه بچینید. با گردو و نعنا تزئین کنید."
+      ]],
+      ["salad-pasta", "سالاد ماکارونی", "🥗", 25, "salad", ["pasta", "corn", "cucumber", "tomato", "yogurt", "lemonjuice"], ["carrot", "pea", "chicken", "lettuce"], [
+        "ماکارونی را بپزید، آبکش کنید و با کمی روغن مخلوط کنید تا به هم نچسبد.",
+        "ذرت، خیار، گوجه و در صورت دلخواه هویج و نخود فرنگی را خرد یا آبکش کنید.",
+        "ماست، آبلیمو، نمک و فلفل را مخلوط کنید و با ماکارونی و سبزیجات ترکیب کنید. خنک سرو کنید."
+      ]],
+      ["torshi-liteh", "ترشی لیته", "🍆", 45, "salad", ["eggplant", "vinegar", "garlic", "herbs", "oil"], ["carrot", "celery", "mint", "turmeric"], [
+        "بادمجان‌ها را بپزید یا در فر برشته کنید. پوست بگیرید و ریز خرد کنید.",
+        "سبزی خوردن، نعنا، سیر و در صورت دلخواه هویج و کرفس را ریز خرد کنید.",
+        "همه مواد را با سرکه، کمی روغن، نمک و زردچوبه مخلوط کنید و در شیشه بریزید. چند روز در یخچال بگذارید تا جا بیفتد."
+      ]],
+      ["mast-sir", "ماست و سیر", "🥣", 8, "salad", ["yogurt", "garlic"], ["mint", "cucumber", "bread", "walnut"], [
+        "سیر را ریز رنده یا کوبیده کنید.",
+        "ماست را با سیر، کمی نمک و فلفل مخلوط کنید.",
+        "در صورت دلخواه نعنا خشک بپاشید و با نان سرو کنید."
+      ]],
+
+      ["fried-potato", "سیب‌زمینی سرخ‌کرده", "🍟", 20, "side", ["potato", "oil"], ["paste", "saffron", "sumac", "garlic", "cheese"], [
+        "سیب‌زمینی‌ها را پوست بگیرید و خلالی یکدست خرد کنید. در آب سرد بشویید و خوب خشک کنید.",
+        "روغن را داغ کنید و سیب‌زمینی‌ها را دو بار سرخ کنید تا ترد و طلایی شوند.",
+        "روی دستمال کاغذی بگذارید تا روغن اضافه گرفته شود و با نمک، سماق یا سس دلخواه سرو کنید."
+      ]],
+      ["kashk-bademjan", "کشک بادمجان", "🍆", 35, "side", ["eggplant", "kashk", "onion", "garlic", "oil"], ["walnut", "mint", "butter"], [
+        "بادمجان‌ها را پوست بگیرید و در روغن سرخ کنید تا نرم شوند. روی دستمال بگذارید و له کنید.",
+        "پیاز و سیر را با روغن تفت دهید تا طلایی شوند. بادمجان را اضافه کنید و ۵ دقیقه با هم بپزید.",
+        "کشک را با کمی آب گرم رقیق کنید و با بادمجان مخلوط کنید. با پیازداغ، نعنا داغ و گردو تزئین کنید."
+      ]],
+      ["fried-eggplant", "بادمجان سرخ‌شده", "🍆", 20, "side", ["eggplant", "oil"], ["kashk", "garlic", "tomato", "herbs", "vinegar"], [
+        "بادمجان‌ها را ورقه‌ورقه کنید، کمی نمک بزنید و ۱۵ دقیقه بگذارید تا آبشان برود.",
+        "ورقه‌ها را خشک کنید و در روغن داغ دو طرف سرخ کنید تا طلایی شوند.",
+        "روی دستمال بگذارید و با کشک، سیر، گوجه یا سبزی سرو کنید."
+      ]],
+      ["baked-potato", "سیب‌زمینی تنوری", "🥔", 50, "side", ["potato", "oil"], ["cheese", "butter", "garlic", "herbs", "cream"], [
+        "سیب‌زمینی‌ها را خوب بشویید و خشک کنید. روی آن‌ها را چند سوراخ ریز ایجاد کنید.",
+        "با کمی روغن چرب کنید و در فر ۲۰۰ درجه حدود ۴۵ دقیقه بپزید تا نرم شوند.",
+        "از وسط باز کنید و کره، پنیر رنده‌شده، سیر و سبزی را روی آن بریزید."
+      ]],
+      ["cheesy-potato", "سیب‌زمینی پنیری", "🧀", 35, "side", ["potato", "cheese", "butter"], ["cream", "garlic", "herbs", "oil"], [
+        "سیب‌زمینی‌ها را بپزید و ورقه‌ورقه در ظرف فر بچینید.",
+        "خامه، کره آب‌شده، سیر و کمی نمک و فلفل را مخلوط کنید و روی سیب‌زمینی بریزید.",
+        "پنیر رنده‌شده را روی آن بپاشید و در فر داغ بگذارید تا پنیر آب شود و رویش طلایی شود."
+      ]],
+      ["garlic-bread", "نان سیر", "🧄", 12, "side", ["bread", "garlic", "butter"], ["cheese", "herbs", "oil"], [
+        "کره را نرم کنید و سیر ریز رنده‌شده و سبزی خردشده را با آن مخلوط کنید.",
+        "نان را برش بزنید و مخلوط کره و سیر را روی آن بمالید.",
+        "در فر یا تابه داغ چند دقیقه بپزید تا لبه‌ها ترد شوند. در صورت دلخواه پنیر بپاشید."
+      ]],
+      ["sweet-corn", "ذرت شیرین با کره", "🌽", 10, "side", ["corn", "butter"], ["sumac", "lemonjuice", "cheese", "oil"], [
+        "ذرت پخته را آبکش کنید و در تابه بریزید.",
+        "کره را اضافه کنید و روی حرارت متوسط هم بزنید تا ذرت گرم شود و کره بپیچد.",
+        "با کمی نمک، سماق یا آبلیمو طعم بدهید و گرم سرو کنید."
+      ]],
+      ["fried-mushroom", "قارچ سوخاری", "🍄", 20, "side", ["mushroom", "egg", "flour", "oil"], ["cheese", "garlic", "lemonjuice", "herbs"], [
+        "قارچ‌ها را بشویید، خشک کنید و در صورت دلخواه از وسط نصف کنید.",
+        "تخم‌مرغ را با کمی نمک و فلفل بزنید. آرد را در ظرف جداگانه بریزید.",
+        "قارچ‌ها را در آرد و تخم‌مرغ بزنید و در روغن داغ سرخ کنید تا طلایی و ترد شوند. با آبلیمو سرو کنید."
+      ]],
+      ["fried-onion", "پیاز داغ", "🧅", 15, "side", ["onion", "oil"], ["turmeric"], [
+        "پیازها را خلالی نازک خرد کنید.",
+        "روغن را داغ کنید و پیازها را با حرارت متوسط هم بزنید تا طلایی و ترد شوند.",
+        "روی دستمال بگذارید تا روغن اضافه گرفته شود. با زردچوبه یا بدون آن استفاده کنید."
+      ]],
+      ["greenbean-egg", "لوبیا سبز با تخم‌مرغ", "🍳", 25, "side", ["greenbean", "egg", "onion", "oil"], ["garlic", "tomato", "turmeric"], [
+        "لوبیا سبز را خلالی خرد کنید و با پیاز و روغن تفت دهید.",
+        "کمی آب اضافه کنید و درِ تابه را ببندید تا لوبیا نیم‌پز شود.",
+        "تخم‌مرغ‌ها را بزنید و روی لوبیا بریزید. با حرارت کم هم بزنید تا ببندد و جا بیفتد."
+      ]],
+      ["broccoli-garlic", "بروکلی با کره و سیر", "🥦", 15, "side", ["broccoli", "butter", "garlic"], ["lemonjuice", "cheese", "oil"], [
+        "بروکلی را به گلچه‌های کوچک تقسیم کنید و ۴ دقیقه در آب جوش و نمک بپزید تا کمی نرم شود.",
+        "کره را در تابه داغ کنید و سیر خردشده را یک دقیقه تفت دهید.",
+        "بروکلی را آبکش کنید و به تابه اضافه کنید. یک دقیقه هم بزنید و با آبلیمو سرو کنید."
+      ]],
+      ["shole-zard", "شله‌زرد", "🍮", 60, "dessert", ["rice", "sugar", "rosewater", "butter", "saffron"], ["cinnamon", "almond", "walnut"], [
+        "برنج را بشویید و با آب زیاد و حرارت کم بپزید تا کاملاً له و کشدار شود.",
+        "شکر را اضافه کنید و هم بزنید تا حل شود. کره و زعفران دم‌کرده را بریزید و ۱۵ دقیقه دیگر بپزید.",
+        "گلاب را در پایان اضافه کنید. شله‌زرد را در کاسه بریزید و با دارچین، بادام و گردو تزئین کنید."
+      ]],
+      ["halva", "حلوا", "🍯", 35, "dessert", ["flour", "sugar", "oil", "saffron", "rosewater"], ["walnut", "almond", "butter", "cinnamon"], [
+        "شکر را با آب، زعفران دم‌کرده و گلاب روی حرارت کم بجوشانید تا شربت شود.",
+        "آرد را در روغن با حرارت متوسط تفت دهید تا بوی خامی‌اش برود و طلایی روشن شود.",
+        "شربت را کم‌کم به آرد اضافه کنید و سریع هم بزنید تا حلوا جمع شود و از ظرف جدا شود. با گردو و بادام تزئین کنید."
+      ]],
+      ["firni", "فرنی", "🍮", 30, "dessert", ["milk", "rice", "sugar", "rosewater"], ["butter", "cinnamon", "cream", "flour"], [
+        "برنج را آسیاب کنید و با کمی شیر سرد مخلوط کنید تا گلوله نداشته باشد.",
+        "بقیه شیر را با شکر روی حرارت کم گرم کنید. مخلوط برنج را آرام اضافه کنید و مدام هم بزنید.",
+        "آن‌قدر بپزید تا غلیظ و کشدار شود. کره و گلاب را اضافه کنید و با دارچین و خامه سرو کنید."
+      ]],
+      ["shir-berenj", "شیربرنج", "🍚", 50, "dessert", ["milk", "rice", "sugar", "rosewater"], ["butter", "cinnamon", "cream", "saffron"], [
+        "برنج را بشویید و با کمی آب بپزید تا نیم‌پز و نرم شود.",
+        "شیر و شکر را اضافه کنید و با حرارت کم و مدام هم بزنید تا برنج کاملاً بپزد و شیر غلیظ شود.",
+        "کره و گلاب را اضافه کنید. در کاسه بریزید و با دارچین، خامه یا زعفران تزئین کنید."
+      ]],
+      ["ranginak", "رنگینک", "🌰", 30, "dessert", ["date", "walnut", "flour", "butter"], ["cinnamon", "sesame", "oil", "honey"], [
+        "خرماها را هسته بگیرید و در صورت دلخواه از وسط باز کنید. گردوها را داخل خرما بگذارید.",
+        "آرد را با کره روی حرارت کم تفت دهید تا بوی خامی‌اش برود و طلایی شود.",
+        "کف ظرف را با بخشی از آرد تفت‌داده بپوشانید، خرماها را بچینید و رویشان را با بقیه آرد و دارچین و کنجد بپوشانید."
+      ]],
+      ["cake-yazdi", "کیک یزدی", "🧁", 40, "dessert", ["flour", "egg", "sugar", "butter", "milk", "bakingpowder"], ["rosewater", "saffron", "sesame"], [
+        "کره هم‌دمای اتاق و شکر را با همزن بزنید تا کرم‌رنگ و پفکی شود. تخم‌مرغ‌ها را یکی‌یکی اضافه کنید.",
+        "شیر، گلاب و زعفران دم‌کرده را اضافه کنید. آرد و بیکینگ پودر را الک کنید و آرام با لیسک مخلوط کنید.",
+        "قالب‌های کوچک را چرب و آردپاشی کنید و مایه را در آن‌ها بریزید. روی کیک‌ها کنجد بپاشید و در فر ۱۷۵ درجه حدود ۲۰ دقیقه بپزید."
+      ]],
+      ["cake-sade", "کیک ساده", "🎂", 45, "dessert", ["flour", "egg", "sugar", "oil", "milk", "bakingpowder"], ["cocoa", "walnut", "cinnamon", "cream"], [
+        "تخم‌مرغ‌ها و شکر را چند دقیقه با همزن بزنید تا پفکی و روشن شوند.",
+        "شیر و روغن را اضافه کنید. آرد و بیکینگ پودر را الک کنید و در دو مرحله با لیسک مخلوط کنید تا مایه صاف شود.",
+        "مایه را در قالب چرب‌شده بریزید و در فر ۱۷۵ درجه حدود ۳۰ دقیقه بپزید. بعد از خنک شدن در صورت دلخواه با خامه و گردو تزئین کنید."
+      ]],
+      ["cake-havij", "کیک هویج", "🥕", 50, "dessert", ["flour", "carrot", "egg", "sugar", "oil", "cinnamon"], ["walnut", "cream", "raisin", "bakingpowder"], [
+        "هویج را ریز رنده کنید. تخم‌مرغ‌ها را با شکر بزنید تا پفکی شوند.",
+        "روغن را اضافه کنید. آرد، بیکینگ پودر، دارچین، هویج، گردو و کشمش را مخلوط کنید و با مایه تخم‌مرغ ترکیب کنید.",
+        "مایه را در قالب بریزید و در فر ۱۷۵ درجه حدود ۳۵ دقیقه بپزید. بعد از خنک شدن با خامه سرو کنید."
+      ]],
+      ["kooluche", "کلوچه خانگی", "🥮", 45, "dessert", ["flour", "butter", "sugar", "egg", "milk"], ["cinnamon", "date", "walnut", "sesame"], [
+        "کره نرم، شکر، تخم‌مرغ و شیر را با هم مخلوط کنید.",
+        "آرد را کم‌کم اضافه کنید تا خمیری نرم و لطیف به دست آید. خمیر را ۲۰ دقیقه استراحت دهید.",
+        "خمیر را به گلوله‌های کوچک تقسیم کنید، در صورت دلخواه داخلشان خرما و گردو بگذارید و در قالب بچینید. با کنجد بپاشید و در فر ۱۸۰ درجه ۲۰ دقیقه بپزید."
+      ]],
+      ["nanokhodchi", "شیرینی نخودچی", "🍪", 30, "dessert", ["chickpea", "flour", "butter", "sugar"], ["rosewater", "saffron", "almond"], [
+        "نخود را آسیاب کنید تا پودر نرم شود. آرد را با پودر نخود و کمی زعفران دم‌کرده مخلوط کنید.",
+        "کره نرم و شکر را با هم بزنید تا کرم‌رنگ شود. گلاب را اضافه کنید.",
+        "مواد خشک را اضافه کنید و با نوک انگشتان خمیر را جمع کنید تا یکدست شود. گلوله‌های کوچک بسازید، رویشان بادام بگذارید و در فر ۱۶۰ درجه حدود ۱۵ دقیقه بپزید."
+      ]],
+      ["halva-zardak", "حلوا زردک", "🥕", 40, "dessert", ["carrot", "flour", "sugar", "oil", "rosewater"], ["saffron", "walnut", "cinnamon"], [
+        "هویج‌ها را بپزید و رنده یا پوره کنید.",
+        "شکر، گلاب و زعفران را با کمی آب بجوشانید تا شربت شود. هویج پوره‌شده را اضافه کنید.",
+        "آرد را در روغن تفت دهید تا طلایی روشن شود. شربت هویج را کم‌کم اضافه کنید و هم بزنید تا حلوا جمع شود. با گردو و دارچین سرو کنید."
+      ]],
+      ["kashmishi", "شیرینی کشمشی", "🍇", 40, "dessert", ["flour", "raisin", "egg", "butter", "sugar"], ["milk", "sesame", "honey"], [
+        "کره نرم و شکر را با هم بزنید. تخم‌مرغ را اضافه کنید و خوب مخلوط کنید.",
+        "کشمش‌ها را بشویید. آرد را کم‌کم اضافه کنید و با کشمش ترکیب کنید تا خمیر نرمی به دست آید.",
+        "از خمیر گلوله‌های کوچک بسازید و در قالب بچینید. با کنجد بپاشید و در فر ۱۷۵ درجه حدود ۱۸ دقیقه بپزید."
+      ]],
+      ["nan-shirini", "نان شیرینی", "🥐", 45, "dessert", ["flour", "egg", "milk", "butter", "sugar"], ["sesame", "date", "cinnamon", "bakingpowder"], [
+        "شیر را کمی گرم کنید و کره را در آن آب کنید. تخم‌مرغ و شکر را اضافه کنید و هم بزنید.",
+        "آرد و بیکینگ پودر را اضافه کنید و خمیر نرمی ورز دهید. ۳۰ دقیقه استراحت دهید.",
+        "خمیر را به شکل نان‌های کوچک درآورید، رویشان کنجد یا خرما بگذارید و در فر ۱۸۰ درجه حدود ۲۰ دقیقه بپزید."
+      ]],
+      ["pirashki", "پیراشکی", "🥟", 40, "dessert", ["flour", "egg", "milk", "sugar", "oil"], ["cocoa", "cream", "date", "walnut"], [
+        "شیر ولرم، تخم‌مرغ، شکر، کمی روغن و آرد را مخلوط کنید و خمیر نرمی ورز دهید. ۳۰ دقیقه استراحت دهید.",
+        "خمیر را روی سطح آردپاشی‌شده نازک باز کنید و با قالب یا لیوان دایره‌هایی ببرید.",
+        "کمی کاکائو، خامه یا خرمای خردشده وسط هر دایره بگذارید و لبه‌ها را خوب ببندید. در روغن داغ دو طرف را طلایی سرخ کنید."
+      ]],
+      ["bread-pudding", "دسر نان و شیر", "🍞", 35, "dessert", ["bread", "milk", "sugar", "egg"], ["cinnamon", "butter", "date", "walnut", "cream"], [
+        "نان‌ها را مکعبی خرد کنید و در ظرف فر بچینید. خرما و گردو را در صورت دلخواه اضافه کنید.",
+        "شیر، تخم‌مرغ، شکر و دارچین را با هم بزنید و روی نان‌ها بریزید. چند دقیقه بگذارید تا نان شیر را جذب کند.",
+        "کمی کره روی آن بگذارید و در فر ۱۸۰ درجه حدود ۲۵ دقیقه بپزید تا رویش طلایی شود."
+      ]],
+      ["chocolate-dessert", "دسر شکلاتی", "🍫", 15, "dessert", ["milk", "cocoa", "sugar", "butter"], ["cream", "walnut", "bread"], [
+        "کاکائو، شکر و کمی شیر را در قابلمه مخلوط کنید تا گلوله نداشته باشد.",
+        "بقیه شیر را اضافه کنید و با حرارت کم هم بزنید تا دسر غلیظ شود.",
+        "کره را اضافه کنید و هم بزنید تا براق شود. در کاسه بریزید و با خامه و گردو سرو کنید."
+      ]],
+      ["cream-caramel", "کرم کارامل", "🍮", 35, "dessert", ["milk", "sugar", "egg", "butter"], ["cream", "cinnamon"], [
+        "نصف شکر را در قابلمه روی حرارت کم آب کنید تا کارامل شود. آن را کف قالب‌ها بریزید.",
+        "تخم‌مرغ‌ها را با بقیه شکر هم بزنید. شیر گرم و خامه را اضافه کنید و صاف کنید.",
+        "مایه را روی کارامل بریزید. قالب‌ها را در حمام آب در فر ۱۶۰ درجه حدود ۲۵ دقیقه بپزید. بعد از خنک شدن برگردانید."
+      ]],
+      ["icecream-sonati", "بستنی سنتی خانگی", "🍨", 240, "dessert", ["milk", "cream", "sugar", "saffron", "rosewater"], ["egg", "almond", "honey"], [
+        "شیر، خامه و شکر را با حرارت کم گرم کنید تا شکر حل شود؛ نگذارید بجوشد. زعفران دم‌کرده و گلاب را اضافه کنید.",
+        "مخلوط را در ظرفی بریزید و چند ساعت در فریزر بگذارید. هر ۴۵ دقیقه یک بار با چنگال یا همزن آن را هم بزنید تا بستنی نرم و یکدست شود.",
+        "در پایان با بادام خلالی یا گلاب سرو کنید."
+      ]],
+
+      ["doogh-khiar", "دوغ خیار", "🥛", 5, "drink", ["doogh", "cucumber"], ["mint", "rosewater", "walnut", "raisin", "herbs"], [
+        "خیار را ریز خرد کنید یا رنده کنید.",
+        "دوغ را در کوزه بریزید و خیار، نعنا خشک، گردو و کشمش را اضافه کنید.",
+        "هم بزنید و در صورت دلخواه کمی گلاب بریزید. خنک سرو کنید."
+      ]],
+      ["sharbat-limoo", "شربت آبلیمو", "🍋", 10, "drink", ["lemonjuice", "sugar"], ["mint", "rosewater", "lime"], [
+        "شکر را با یک لیوان آب روی حرارت کم بجوشانید تا شربت غلیظ شود.",
+        "بعد از خنک شدن، آبلیمو و در صورت دلخواه کمی گلاب اضافه کنید.",
+        "شربت را در pitcher بریزید و با آب سرد و یخ سرو کنید. با برگ نعنا تزئین کنید."
+      ]],
+      ["sharbat-golab", "شربت گلاب", "🌹", 10, "drink", ["rosewater", "sugar"], ["lime", "lemonjuice", "almond"], [
+        "شکر را با یک لیوان آب روی حرارت کم بجوشانید تا شربت غلیظ شود.",
+        "بعد از خنک شدن گلاب را اضافه کنید. در صورت دلخواه چند قطره آبلیمو بریزید.",
+        "شربت را با آب سرد و یخ سرو کنید و با بادام خلالی تزئین کنید."
+      ]],
+      ["sekanjabin", "سکنجبین", "🌿", 15, "drink", ["vinegar", "mint", "sugar"], ["rosewater", "honey", "lime", "cucumber"], [
+        "سرکه و شکر را با یک لیوان آب روی حرارت کم بجوشانید تا شربت غلیظ شود.",
+        "نعنا را اضافه کنید و ۱۰ دقیقه روی حرارت خیلی کم بگذارید. صاف کنید.",
+        "بعد از خنک شدن با آب سرد و یخ سرو کنید. با خیار رنده‌شده و نعنا تزئین کنید."
+      ]],
+      ["shir-badam", "شیر بادام", "🥛", 20, "drink", ["almond", "milk", "sugar"], ["rosewater", "honey", "cinnamon", "cream"], [
+        "بادام‌ها را چند ساعت خیس کنید، پوست بگیرید و با کمی شیر آسیاب کنید تا خمیر صاف شود.",
+        "خمیر بادام را با بقیه شیر مخلوط کنید و از پارچه صاف کنید.",
+        "شکر یا عسل، گلاب و کمی دارچین را اضافه کنید و خوب هم بزنید. خنک سرو کنید."
+      ]],
+      ["date-smoothie", "اسموتی خرما و شیر", "🥤", 5, "drink", ["milk", "date", "honey"], ["walnut", "cinnamon", "cream", "sesame"], [
+        "خرماها را هسته بگیرید و در صورت دلخواه ۱۰ دقیقه در شیر گرم بخیسانید.",
+        "خرما، شیر، عسل، گردو و دارچین را در مخلوط‌کن بریزید و تا یکدست شدن میکس کنید.",
+        "اسموتی را در لیوان بریزید و با کمی کنجد یا گردوی خردشده سرو کنید."
+      ]],
+    ];
+    /* ============================================================
+       منطق برنامه
+       ============================================================ */
+    const ING = new Map();
+    const ING_GROUPS = new Map();
+    GROUPS.forEach((group) => {
+      group.items.forEach(([id, emoji, label]) => {
+        ING.set(id, { id, emoji, label, group: group.id });
+        ING_GROUPS.set(id, group);
+      });
+    });
+
+    // اعتبارسنجی سبک داده‌ها: مواد ناشناخته حذف می‌شوند تا برنامه هرگز نشکند.
+    const RECIPES = RAW_RECIPES.map(([id, name, emoji, time, cat, need, opt, steps]) => ({
+      id,
+      name,
+      emoji,
+      time,
+      cat: CATS[cat] ? cat : "main",
+      need: need.filter((x) => ING.has(x)),
+      opt: opt.filter((x) => ING.has(x)),
+      steps
+    }));
+
+    const STORAGE_KEY = "chi-bepazam.selected.v1";
+    const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+    const fa = (value) => String(value).replace(/\d/g, (d) => FA_DIGITS[Number(d)]);
+    const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    const normalize = (value) => String(value).toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g, "")
+      .replace(/[يىئ]/g, "ی")
+      .replace(/ك/g, "ک")
+      .replace(/[ۀة]/g, "ه")
+      .replace(/[آأإٱ]/g, "ا")
+      .replace(/ؤ/g, "و")
+      .replace(/[\u200c\s\-–]/g, "");
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const scrollBehavior = prefersReduced ? "auto" : "smooth";
+
+    function fmtTime(minutes) {
+      if (minutes < 60) return `${fa(minutes)} دقیقه`;
+      const hours = Math.floor(minutes / 60);
+      const rest = minutes % 60;
+      return rest === 0 ? `${fa(hours)} ساعت` : `${fa(hours)} ساعت و ${fa(rest)} دقیقه`;
+    }
+
+    const state = {
+      selected: new Set(),
+      tab: GROUPS[0].id,
+      query: "",
+      hasSuggested: false,
+      ready: [],
+      almost: [],
+      readyLimit: 6,
+      almostLimit: 6
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const el = {
+      tabs: $("tabs"),
+      ingredients: $("ingredients"),
+      picker: $("picker"),
+      pickerHint: $("picker-hint"),
+      selectAll: $("select-all"),
+      selectAllLabel: $("select-all").querySelector("span"),
+      clearSelection: $("clear-selection"),
+      tray: $("tray"),
+      trayTitle: $("tray-title"),
+      trayChips: $("tray-chips"),
+      search: $("ing-search"),
+      searchClear: $("search-clear"),
+      results: $("results"),
+      suggest: $("suggest"),
+      selectionCount: $("selection-count"),
+      selectionSub: $("selection-sub"),
+      toast: $("toast"),
+      statRecipes: $("stat-recipes"),
+      statIngredients: $("stat-ingredients")
+    };
+
+    el.statRecipes.textContent = fa(RECIPES.length);
+    el.statIngredients.textContent = fa(ING.size);
+
+    /* ---------- ذخیره و بازیابی انتخاب‌ها ---------- */
+    function saveSelected() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.selected]));
+      } catch (error) {
+        /* در حالت ناشناس یا بدون دسترسی، برنامه بی‌صدا ادامه می‌دهد. */
+      }
+    }
+
+    function loadSelected() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(saved)) {
+          saved.forEach((id) => { if (ING.has(id)) state.selected.add(id); });
+        }
+      } catch (error) {
+        state.selected = new Set();
+      }
+    }
+
+    /* ---------- تب‌ها ---------- */
+    function buildTabs() {
+      el.tabs.innerHTML = GROUPS.map((group) => `
+        <button class="tab" type="button" role="tab" id="tab-${group.id}" data-group="${group.id}"
+          aria-selected="false" aria-controls="ingredients" tabindex="-1">
+          <span class="tab-emoji" aria-hidden="true">${group.emoji}</span>
+          <span>${group.title}</span>
+          <span class="tab-count" aria-hidden="true">۰</span>
+        </button>
+      `).join("");
+    }
+
+    function updateTabs() {
+      el.tabs.querySelectorAll(".tab").forEach((tab) => {
+        const group = GROUPS.find((g) => g.id === tab.dataset.group);
+        const count = group.items.filter(([id]) => state.selected.has(id)).length;
+        const isActive = state.tab === group.id;
+        tab.setAttribute("aria-selected", String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+        const badge = tab.querySelector(".tab-count");
+        badge.textContent = fa(count);
+        badge.classList.toggle("has", count > 0);
+      });
+      el.ingredients.setAttribute("aria-labelledby", `tab-${state.tab}`);
+    }
+
+    /* ---------- نمایش مواد ---------- */
+    function chipHTML([id, emoji, label]) {
+      const pressed = state.selected.has(id);
+      return `<button class="chip" type="button" data-id="${id}" aria-pressed="${pressed}" title="${pressed ? "حذف از سینی" : "افزودن به سینی"}">
+        <span class="chip-emoji" aria-hidden="true">${emoji}</span>
+        <span class="chip-label">${label}</span>
+        <span class="check" aria-hidden="true">✓</span>
+      </button>`;
+    }
+
+    function groupBlockHTML(group, items) {
+      return `<div class="group-block">
+        <div class="group-caption">${group.emoji} ${group.title}<span>${fa(items.length)} ماده</span></div>
+        <div class="chips">${items.map(chipHTML).join("")}</div>
+      </div>`;
+    }
+
+    function renderIngredients() {
+      const query = normalize(state.query.trim());
+      if (query) {
+        const blocks = [];
+        let total = 0;
+        GROUPS.forEach((group) => {
+          const matches = group.items.filter(([, , label]) => normalize(label).includes(query));
+          if (matches.length) {
+            total += matches.length;
+            blocks.push(groupBlockHTML(group, matches));
+          }
+        });
+        if (!blocks.length) {
+          el.ingredients.innerHTML = `<div class="no-match">
+            <strong>چیزی پیدا نشد!</strong>
+            برای «${esc(state.query.trim())}» ماده‌ای نداریم. عبارت دیگری را امتحان کنید؛ مثلاً «گوجه» یا «پنیر».
+          </div>`;
+        } else {
+          el.ingredients.innerHTML = blocks.join("");
+        }
+      } else {
+        const group = GROUPS.find((g) => g.id === state.tab) || GROUPS[0];
+        el.ingredients.innerHTML = groupBlockHTML(group, group.items);
+      }
+      updateTools();
+    }
+
+    function updateTools() {
+      const visible = [...el.ingredients.querySelectorAll(".chip[data-id]")].map((chip) => chip.dataset.id);
+      const selectedVisible = visible.filter((id) => state.selected.has(id)).length;
+      const query = state.query.trim();
+      if (query) {
+        el.pickerHint.textContent = visible.length
+          ? `${fa(visible.length)} ماده پیدا شد · ${fa(selectedVisible)} مورد انتخاب شده`
+          : "ماده‌ای با این نام پیدا نشد.";
+      } else {
+        const group = GROUPS.find((g) => g.id === state.tab) || GROUPS[0];
+        el.pickerHint.textContent = selectedVisible
+          ? `${fa(selectedVisible)} ماده از این دسته در سینی شماست`
+          : `${fa(group.items.length)} ماده در این دسته`;
+      }
+      const allSelected = visible.length > 0 && visible.every((id) => state.selected.has(id));
+      el.selectAllLabel.textContent = allSelected ? "برداشتن همه" : (query ? "انتخاب همه نتایج" : "انتخاب همه");
+      el.selectAll.disabled = visible.length === 0;
+      el.clearSelection.disabled = state.selected.size === 0;
+    }
+
+    /* ---------- سینی مواد ---------- */
+    function renderTray() {
+      const ids = [...state.selected];
+      if (!ids.length) {
+        el.tray.hidden = true;
+        el.trayChips.innerHTML = "";
+        return;
+      }
+      el.tray.hidden = false;
+      el.trayTitle.textContent = `سینی مواد شما · ${fa(ids.length)} ماده`;
+      el.trayChips.innerHTML = ids.map((id) => {
+        const item = ING.get(id);
+        return `<button class="tray-chip" type="button" data-id="${id}" aria-label="حذف ${item.label} از سینی">
+          <span aria-hidden="true">${item.emoji}</span><span>${item.label}</span><span class="x" aria-hidden="true">×</span>
+        </button>`;
+      }).join("");
+    }
+
+    function updateActionBar() {
+      const count = state.selected.size;
+      if (count === 0) {
+        el.selectionCount.textContent = "هنوز ماده‌ای انتخاب نشده";
+        el.selectionSub.textContent = "مواد موجود در خانه را از بالا انتخاب کنید";
+      } else if (count === 1) {
+        el.selectionCount.textContent = "۱ ماده انتخاب شده";
+        el.selectionSub.textContent = "می‌توانید مواد بیشتری هم اضافه کنید";
+      } else {
+        el.selectionCount.textContent = `${fa(count)} ماده انتخاب شده`;
+        el.selectionSub.textContent = "آماده‌اید؟ روی «غذا پیشنهاد بده» بزنید";
+      }
+    }
+
+    function refreshStaticUI() {
+      updateTabs();
+      el.ingredients.querySelectorAll(".chip[data-id]").forEach((chip) => {
+        const pressed = state.selected.has(chip.dataset.id);
+        chip.setAttribute("aria-pressed", String(pressed));
+        chip.title = pressed ? "حذف از سینی" : "افزودن به سینی";
+      });
+      renderTray();
+      updateTools();
+      updateActionBar();
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      el.toast.textContent = message;
+      el.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2600);
+    }
+
+    /* ---------- تغییر انتخاب‌ها ---------- */
+    function afterSelectionChange() {
+      saveSelected();
+      updateTabs();
+      renderTray();
+      updateTools();
+      updateActionBar();
+      if (!state.hasSuggested) return;
+      if (state.selected.size === 0) {
+        state.hasSuggested = false;
+        state.ready = [];
+        state.almost = [];
+        renderWelcome();
+        return;
+      }
+      renderResults({ scroll: false, resetLimits: false });
+    }
+
+    function toggleIngredient(id) {
+      if (!ING.has(id)) return;
+      if (state.selected.has(id)) state.selected.delete(id);
+      else state.selected.add(id);
+      afterSelectionChange();
+    }
+
+    function setVisibleSelection(select) {
+      const visible = [...el.ingredients.querySelectorAll(".chip[data-id]")].map((chip) => chip.dataset.id);
+      visible.forEach((id) => {
+        if (select) state.selected.add(id);
+        else state.selected.delete(id);
+      });
+      afterSelectionChange();
+    }
+
+    function clearAllSelection(showMessage = true) {
+      if (!state.selected.size) return;
+      state.selected.clear();
+      if (state.hasSuggested) {
+        state.hasSuggested = false;
+        state.ready = [];
+        state.almost = [];
+        renderWelcome();
+      }
+      afterSelectionChange();
+      if (showMessage) showToast("سینی مواد خالی شد.");
+    }
+
+    /* ---------- محاسبه پیشنهادها ---------- */
+    function evaluate() {
+      const ready = [];
+      const almost = [];
+      RECIPES.forEach((recipe) => {
+        const missing = recipe.need.filter((id) => !state.selected.has(id));
+        if (missing.length === 0) ready.push({ recipe, missing });
+        else if (missing.length === 1) almost.push({ recipe, missing });
+      });
+      const CAT_WEIGHT = { main: 1.2, stew: 1.3, soup: 1.0, breakfast: 0.8, salad: 0.9, side: 0.8, dessert: 0.7, drink: 0.6 };
+      const score = ({ recipe }) => {
+        const extras = recipe.opt.reduce((sum, id) => sum + (state.selected.has(id) ? 1 : 0), 0);
+        return recipe.need.length * 1.3 + extras * 1.1 + (CAT_WEIGHT[recipe.cat] || 1) - recipe.time * 0.01;
+      };
+      const byName = (a, b) => a.recipe.name.localeCompare(b.recipe.name, "fa");
+      ready.sort((a, b) => score(b) - score(a) || a.recipe.time - b.recipe.time || byName(a, b));
+      almost.sort((a, b) => score(b) - score(a) || a.recipe.time - b.recipe.time || byName(a, b));
+      return { ready, almost };
+    }
+
+    /* ---------- رندر نتایج ---------- */
+    function renderWelcome() {
+      el.results.innerHTML = `
+        <div class="welcome">
+          <div class="welcome-orb" aria-hidden="true">🍳</div>
+          <h2>امشب چی بپزم؟</h2>
+          <p>فقط مواد موجود در خانه را انتخاب کنید؛ بقیه‌اش با ما.</p>
+          <div class="guide-grid">
+            <div class="guide-card">
+              <span class="guide-num">۱</span>
+              <div><strong>مواد را انتخاب کنید</strong><p>هر چه در یخچال و کابینت دارید، از میان ${fa(ING.size)} ماده در چهار دسته انتخاب کنید.</p></div>
+            </div>
+            <div class="guide-card">
+              <span class="guide-num">۲</span>
+              <div><strong>پیشنهاد بگیرید</strong><p>«چی بپزم؟» غذاهایی را که همه موادشان موجود است، با دستور پخت نشان می‌دهد.</p></div>
+            </div>
+            <div class="guide-card">
+              <span class="guide-num">۳</span>
+              <div><strong>بپزید و لذت ببرید</strong><p>اگر یک ماده کم داشتید، گزینه‌های نزدیک را هم با پیام «فقط … کم دارید» ببینید.</p></div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function ingredientPill(id, status) {
+      const item = ING.get(id);
+      if (status === "missing") {
+        return `<span class="ing-pill missing" data-ingredient-id="${id}" data-ingredient-label="${esc(item.label)}" data-ingredient-emoji="${esc(item.emoji)}"><span class="ing-e" aria-hidden="true">${item.emoji}</span>${item.label}<span class="ing-x">کم است</span></span>`;
+      }
+      if (status === "opt") {
+        return `<span class="ing-pill opt"><span class="ing-e" aria-hidden="true">${item.emoji}</span>${item.label}<span class="ing-x">اختیاری</span></span>`;
+      }
+      return `<span class="ing-pill"><span class="ing-e" aria-hidden="true">${item.emoji}</span>${item.label}</span>`;
+    }
+
+    function cardHTML({ recipe, missing }, featured, index) {
+      const cat = CATS[recipe.cat];
+      const missingIds = new Set(missing);
+      const labels = missing.map((id) => ING.get(id).label).join(" و ");
+      const status = missing.length
+        ? `<div class="status-banner almost"><svg class="icon" aria-hidden="true"><use href="#i-basket"></use></svg><span>فقط <strong>${labels}</strong> کم دارید</span></div>`
+        : `<div class="status-banner ready"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>همه مواد لازم را دارید</span></div>`;
+      const needs = recipe.need.map((id) => ingredientPill(id, missingIds.has(id) ? "missing" : "need"));
+      const optionals = recipe.opt.map((id) => ingredientPill(id, "opt"));
+      const steps = recipe.steps.map((step, i) => `<li><span class="step-num" aria-hidden="true">${fa(i + 1)}</span><p>${step}</p></li>`).join("");
+      return `<article class="dish-card${featured ? " featured" : ""}" data-recipe-id="${recipe.id}" data-recipe-name="${esc(recipe.name)}" data-recipe-emoji="${esc(recipe.emoji)}" data-recipe-time="${recipe.time}" style="--c1:${cat.c1};--c2:${cat.c2};animation-delay:${Math.min(index, 9) * 45}ms">
+        <div class="dish-top">
+          <div class="dish-emoji" aria-hidden="true">${recipe.emoji}</div>
+          <div class="dish-titles">
+            <div class="dish-name-row">
+              <h4 class="dish-name">${recipe.name}</h4>
+              ${featured ? `<span class="chef-badge">✦ پیشنهاد سرآشپز</span>` : ""}
+            </div>
+            <div class="dish-meta">
+              <span class="meta-item"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>${fmtTime(recipe.time)}</span>
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span class="meta-item">${cat.emoji} ${cat.label}</span>
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span class="meta-item">${fa(recipe.need.length)} ماده اصلی</span>
+            </div>
+          </div>
+        </div>
+        ${status}
+        <div class="dish-section">
+          <div class="dish-label">مواد لازم</div>
+          <div class="ing-list">${[...needs, ...optionals].join("")}</div>
+        </div>
+        <div class="dish-section">
+          <div class="dish-label">دستور پخت</div>
+          <ol class="steps-list">${steps}</ol>
+        </div>
+        <div class="dish-foot">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-serving"></use></svg> دستور خانگی ایرانی</span>
+          <span>${fa(recipe.steps.length)} مرحله</span>
+          <div class="recipe-actions" aria-label="ابزارهای دستور پخت">
+            <button class="recipe-action" type="button" data-favorite-toggle="${recipe.id}" aria-pressed="false">♡ ذخیره</button>
+            <button class="recipe-action" type="button" data-shopping-add="${recipe.id}">＋ مواد کمبود</button>
+            <button class="recipe-action" type="button" data-plan-add="${recipe.id}">＋ برنامه هفته</button>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function listBlockHTML(kind, items, limit) {
+      const total = items.length;
+      const shown = Math.min(limit, total);
+      const visible = items.slice(0, shown);
+      const isReady = kind === "ready";
+      const title = isReady ? "همین حالا می‌توانید بپزید" : "نزدیک‌ترین گزینه‌ها";
+      const subtitle = isReady
+        ? "همه مواد این دستورها در سینی شما موجود است."
+        : "فقط یک ماده کم دارند؛ اگر آن را تهیه کنید، به لیست آشپزی‌تان اضافه می‌شوند.";
+      const icon = isReady ? "✅" : "🛒";
+      const remaining = total - shown;
+      return `<div class="list-block" data-kind="${kind}">
+        <div class="list-head">
+          <div class="list-title">
+            <span class="list-icon" aria-hidden="true">${icon}</span>
+            <div>
+              <h3>${title} <b>(${fa(total)} غذا)</b></h3>
+              <p>${subtitle}</p>
+            </div>
+          </div>
+        </div>
+        <div class="cards-grid">${visible.map((item, i) => cardHTML(item, isReady && i === 0, i)).join("")}</div>
+        ${remaining > 0 ? `<div class="more-wrap"><button class="more-btn" type="button" data-more="${kind}">نمایش ${fa(Math.min(remaining, 12))} گزینه دیگر <span aria-hidden="true">↓</span></button></div>` : ""}
+      </div>`;
+    }
+
+    function renderEmpty() {
+      const suggestions = ["oil", "onion", "egg", "bread", "tomato", "pasta", "cheese", "potato"]
+        .filter((id) => !state.selected.has(id))
+        .slice(0, 5);
+      el.results.innerHTML = `
+        <div class="empty-result">
+          <div class="big" aria-hidden="true">🤔</div>
+          <h3>با این مواد غذای کاملی پیدا نشد</h3>
+          <p>چند ماده پایه دیگر اضافه کنید تا پیشنهادهای بیشتری ببینید. با افزودن هر ماده، نتیجه‌ها همین‌جا به‌روز می‌شوند.</p>
+          <div class="empty-actions">
+            ${suggestions.map((id) => {
+              const item = ING.get(id);
+              return `<button class="quick-add" type="button" data-quick="${id}">+ ${item.emoji} ${item.label}</button>`;
+            }).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderResults({ scroll = false, resetLimits = true } = {}) {
+      if (!state.selected.size) {
+        state.hasSuggested = false;
+        renderWelcome();
+        return;
+      }
+      if (resetLimits) {
+        state.readyLimit = 6;
+        state.almostLimit = 6;
+      }
+      const { ready, almost } = evaluate();
+      state.ready = ready;
+      state.almost = almost;
+      state.hasSuggested = true;
+
+      if (!ready.length && !almost.length) {
+        renderEmpty();
+        if (scroll) requestAnimationFrame(() => el.results.scrollIntoView({ behavior: scrollBehavior, block: "start" }));
+        return;
+      }
+
+      const readyCount = ready.length;
+      const almostCount = almost.length;
+      const headline = readyCount
+        ? `${fa(readyCount)} غذا <em>همین حالا</em> آماده پخت است`
+        : `فقط یک ماده تا یک غذای خانگی`;
+      const sub = readyCount
+        ? (almostCount
+          ? "با مواد انتخابی شما این غذاها قابل پخت است؛ چند گزینه هم فقط یک ماده کم دارند."
+          : "عالی! با مواد انتخابی شما همه این دستورها بدون کمبودی آماده می‌شوند.")
+        : "با کمی اضافه‌کردن یک ماده، این غذاهای نزدیک هم آماده می‌شوند.";
+
+      el.results.innerHTML = `
+        <div class="result-hero">
+          <div class="result-hero-copy">
+            <span class="result-kicker"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> نتیجه جستجو در سینی مواد شما</span>
+            <h2>${headline}</h2>
+            <p>${sub}</p>
+          </div>
+          <div class="result-stats" aria-label="خلاصه نتیجه‌ها">
+            <div class="result-stat good"><strong>${fa(readyCount)}</strong><span>آماده برای پخت</span></div>
+            <div class="result-stat warm"><strong>${fa(almostCount)}</strong><span>فقط یک ماده کم</span></div>
+          </div>
+        </div>
+        ${readyCount ? listBlockHTML("ready", ready, state.readyLimit) : ""}
+        ${almostCount ? listBlockHTML("almost", almost, state.almostLimit) : ""}`;
+
+      if (scroll) requestAnimationFrame(() => el.results.scrollIntoView({ behavior: scrollBehavior, block: "start" }));
+    }
+
+    /* ---------- رویدادها ---------- */
+    el.tabs.addEventListener("click", (event) => {
+      const tab = event.target.closest(".tab");
+      if (!tab) return;
+      if (state.query) {
+        state.query = "";
+        el.search.value = "";
+        el.searchClear.classList.remove("show");
+      }
+      state.tab = tab.dataset.group;
+      updateTabs();
+      renderIngredients();
+    });
+
+    el.tabs.addEventListener("keydown", (event) => {
+      const current = event.target.closest(".tab");
+      if (!current) return;
+      const tabs = [...el.tabs.querySelectorAll(".tab")];
+      let index = tabs.indexOf(current);
+      if (event.key === "ArrowLeft") index = (index + 1) % tabs.length;
+      else if (event.key === "ArrowRight") index = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") index = 0;
+      else if (event.key === "End") index = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      const next = tabs[index];
+      next.focus();
+      next.click();
+    });
+
+    el.ingredients.addEventListener("click", (event) => {
+      const chip = event.target.closest(".chip[data-id]");
+      if (chip) toggleIngredient(chip.dataset.id);
+    });
+
+    el.trayChips.addEventListener("click", (event) => {
+      const chip = event.target.closest(".tray-chip[data-id]");
+      if (chip) toggleIngredient(chip.dataset.id);
+    });
+
+    el.selectAll.addEventListener("click", () => {
+      const visible = [...el.ingredients.querySelectorAll(".chip[data-id]")];
+      if (!visible.length) return;
+      const allSelected = visible.every((chip) => state.selected.has(chip.dataset.id));
+      setVisibleSelection(!allSelected);
+      if (allSelected) showToast("انتخاب این موارد برداشته شد.");
+    });
+
+    el.clearSelection.addEventListener("click", () => clearAllSelection(true));
+
+    el.search.addEventListener("input", () => {
+      state.query = el.search.value;
+      el.searchClear.classList.toggle("show", Boolean(state.query.trim()));
+      renderIngredients();
+    });
+
+    el.search.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && state.query) {
+        event.preventDefault();
+        state.query = "";
+        el.search.value = "";
+        el.searchClear.classList.remove("show");
+        renderIngredients();
+      }
+    });
+
+    el.searchClear.addEventListener("click", () => {
+      state.query = "";
+      el.search.value = "";
+      el.searchClear.classList.remove("show");
+      renderIngredients();
+      el.search.focus();
+    });
+
+    el.suggest.addEventListener("click", () => {
+      if (state.selected.size === 0) {
+        showToast("اول چند ماده غذایی که در خانه دارید انتخاب کنید 🙂");
+        el.picker.classList.remove("attention");
+        void el.picker.offsetWidth;
+        el.picker.classList.add("attention");
+        el.picker.scrollIntoView({ behavior: scrollBehavior, block: "start" });
+        return;
+      }
+      renderResults({ scroll: true, resetLimits: true });
+    });
+
+    el.results.addEventListener("click", (event) => {
+      const more = event.target.closest("[data-more]");
+      if (more) {
+        if (more.dataset.more === "ready") state.readyLimit += 12;
+        else state.almostLimit += 12;
+        renderResults({ scroll: false, resetLimits: false });
+        return;
+      }
+      const quick = event.target.closest("[data-quick]");
+      if (quick) {
+        const id = quick.dataset.quick;
+        if (ING.has(id) && !state.selected.has(id)) {
+          state.selected.add(id);
+          afterSelectionChange();
+          showToast(`${ING.get(id).label} به سینی اضافه شد.`);
+        }
+      }
+    });
+
+    /* ---------- شروع ---------- */
+    loadSelected();
+    buildTabs();
+    renderIngredients();
+    updateTabs();
+    renderTray();
+    updateActionBar();
+    renderWelcome();
+  </script>
+
+  <script>
+    (() => {
+      "use strict";
+      const KEYS = {
+        favorites: "chi-bepazam.favorites.v2",
+        shopping: "chi-bepazam.shopping.v2",
+        planner: "chi-bepazam.planner.v2"
+      };
+      const read = (key, fallback) => {
+        try { const value = JSON.parse(localStorage.getItem(key) || "null"); return value ?? fallback; }
+        catch (_) { return fallback; }
+      };
+      const write = (key, value) => {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+        catch (_) { notify("ذخیره‌سازی در این مرورگر در دسترس نیست."); return false; }
+      };
+      const favorites = new Map();
+      const shopping = new Map();
+      const rawFavorites = read(KEYS.favorites, []);
+      const rawShopping = read(KEYS.shopping, []);
+      if (Array.isArray(rawFavorites)) rawFavorites.forEach(item => { if (item && item.id) favorites.set(item.id, item); });
+      if (Array.isArray(rawShopping)) rawShopping.forEach(item => { if (item && item.id) shopping.set(item.id, item); });
+      let planner = read(KEYS.planner, {});
+      if (!planner || typeof planner !== "object" || Array.isArray(planner)) planner = {};
+
+      const toolbox = document.getElementById("toolbox");
+      const backdrop = document.getElementById("toolbox-backdrop");
+      const daySelect = document.getElementById("toolbox-day");
+      const countLabel = document.getElementById("toolbox-count");
+      const favoriteList = document.getElementById("favorites-list");
+      const shoppingList = document.getElementById("shopping-list");
+      const planList = document.getElementById("plan-list");
+      const toast = document.getElementById("toast");
+      let toastTimer = 0;
+      let installPrompt = null;
+
+      function notify(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+      function node(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+      }
+      function button(label, action, value, className) {
+        const element = node("button", className || "", label);
+        element.type = "button";
+        element.dataset[action] = value;
+        return element;
+      }
+      function recipeFromCard(card) {
+        return {
+          id: card.dataset.recipeId,
+          name: card.dataset.recipeName || "دستور پخت",
+          emoji: card.dataset.recipeEmoji || "🍽️",
+          time: Number(card.dataset.recipeTime) || 0
+        };
+      }
+      function saveAll() {
+        write(KEYS.favorites, Array.from(favorites.values()));
+        write(KEYS.shopping, Array.from(shopping.values()));
+        write(KEYS.planner, planner);
+        updateCounters();
+      }
+      function updateCounters() {
+        countLabel.textContent = String(favorites.size + shopping.size).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+        document.getElementById("favorite-count").textContent = String(favorites.size).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]) + " دستور";
+        document.getElementById("shopping-count").textContent = String(shopping.size).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]) + " قلم";
+      }
+      function empty(target, message) {
+        target.replaceChildren(node("p", "toolbox-empty", message));
+      }
+      function makeItem(item, meta, actionLabel, actionName, actionValue) {
+        const row = node("div", "toolbox-item");
+        row.append(node("span", "toolbox-item-emoji", item.emoji || "🍽️"));
+        const copy = node("div", "toolbox-item-copy");
+        copy.append(node("strong", "", item.name || item.label || "مورد ذخیره‌شده"));
+        copy.append(node("small", "", meta || ""));
+        row.append(copy);
+        if (actionName) row.append(button(actionLabel, actionName, actionValue, ""));
+        return row;
+      }
+      function renderFavorites() {
+        favoriteList.replaceChildren();
+        const items = Array.from(favorites.values()).sort((a, b) => a.name.localeCompare(b.name, "fa"));
+        if (!items.length) return empty(favoriteList, "هنوز دستوری ذخیره نکرده‌اید. روی «ذخیره» در کارت غذا بزنید.");
+        items.forEach(item => favoriteList.append(makeItem(item, item.time ? item.time + " دقیقه" : "دستور محبوب شما", "حذف", "removeFavorite", item.id)));
+      }
+      function renderShopping() {
+        shoppingList.replaceChildren();
+        const items = Array.from(shopping.values()).sort((a, b) => a.label.localeCompare(b.label, "fa"));
+        if (!items.length) return empty(shoppingList, "لیست خرید خالی است. از غذاهایی که یک ماده کم دارند، مواد موردنیاز را اضافه کنید.");
+        items.forEach(item => shoppingList.append(makeItem({emoji:item.emoji, name:item.label}, "برای خرید", "خریدم ✓", "removeShopping", item.id)));
+      }
+      function renderPlan() {
+        planList.replaceChildren();
+        const day = daySelect.value;
+        const items = Array.isArray(planner[day]) ? planner[day] : [];
+        if (!items.length) return empty(planList, "برای " + day + " هنوز غذایی نچیده‌اید. از کارت یک غذا، «برنامه هفته» را انتخاب کنید.");
+        items.forEach(item => {
+          const row = node("div", "toolbox-item");
+          row.append(node("span", "toolbox-item-emoji", item.emoji || "🍽️"));
+          const copy = node("div", "toolbox-item-copy");
+          copy.append(node("strong", "", item.name || "غذای برنامه‌ریزی‌شده"));
+          copy.append(node("small", "", item.time ? item.time + " دقیقه" : day));
+          row.append(copy);
+          row.append(button("حذف", "removePlan", day + "|" + item.id, ""));
+          planList.append(row);
+        });
+      }
+      function renderAll() {
+        renderFavorites(); renderShopping(); renderPlan(); updateCounters(); syncFavoriteButtons();
+      }
+      function showPanel(name) {
+        ["favorites", "shopping", "planner"].forEach(key => {
+          const panel = document.getElementById(key + "-panel");
+          const tab = document.querySelector('[data-tool-tab="' + key + '"]');
+          panel.hidden = key !== name;
+          tab.setAttribute("aria-selected", String(key === name));
+        });
+      }
+      function openToolbox(panelName) {
+        toolbox.hidden = false; backdrop.hidden = false;
+        document.body.classList.add("toolbox-open");
+        renderAll(); showPanel(panelName || "favorites");
+        document.getElementById("toolbox-close").focus();
+      }
+      function closeToolbox() {
+        toolbox.hidden = true; backdrop.hidden = true;
+        document.body.classList.remove("toolbox-open");
+        document.getElementById("toolbox-open").focus();
+      }
+      function syncFavoriteButtons() {
+        document.querySelectorAll("[data-favorite-toggle]").forEach(btn => {
+          const saved = favorites.has(btn.dataset.favoriteToggle);
+          btn.setAttribute("aria-pressed", String(saved));
+          btn.textContent = saved ? "♥ ذخیره شد" : "♡ ذخیره";
+        });
+      }
+      function copyShopping() {
+        const text = Array.from(shopping.values()).map(item => "□ " + item.label).join("\n");
+        if (!text) return notify("لیست خرید شما خالی است.");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => notify("لیست خرید کپی شد.")).catch(() => notify("امکان کپی خودکار فراهم نشد."));
+        } else {
+          const field = node("textarea");
+          field.value = text; document.body.append(field); field.select();
+          try { document.execCommand("copy"); notify("لیست خرید کپی شد."); }
+          catch (_) { notify("کپی خودکار در این مرورگر پشتیبانی نمی‌شود."); }
+          field.remove();
+        }
+      }
+
+      document.getElementById("toolbox-open").addEventListener("click", () => openToolbox("favorites"));
+      document.getElementById("toolbox-close").addEventListener("click", closeToolbox);
+      document.getElementById("toolbox-close-bottom").addEventListener("click", closeToolbox);
+      backdrop.addEventListener("click", closeToolbox);
+      daySelect.addEventListener("change", renderPlan);
+      document.querySelectorAll("[data-tool-tab]").forEach(tab => tab.addEventListener("click", () => showPanel(tab.dataset.toolTab)));
+      document.getElementById("toolbox-copy").addEventListener("click", copyShopping);
+      document.getElementById("toolbox-clear-shopping").addEventListener("click", () => {
+        if (!shopping.size) return notify("لیست خرید از قبل خالی است.");
+        shopping.clear(); saveAll(); renderAll(); notify("لیست خرید پاک شد.");
+      });
+
+      document.addEventListener("click", event => {
+        const target = event.target.closest("button");
+        if (!target) return;
+        if (target.hasAttribute("data-favorite-toggle")) {
+          const card = target.closest(".dish-card");
+          if (!card) return;
+          const recipe = recipeFromCard(card);
+          if (favorites.has(recipe.id)) {
+            favorites.delete(recipe.id); notify("از علاقه‌مندی‌ها حذف شد.");
+          } else {
+            favorites.set(recipe.id, recipe); notify("به دفتر علاقه‌مندی‌ها اضافه شد.");
+          }
+          saveAll(); syncFavoriteButtons(); renderFavorites();
+          return;
+        }
+        if (target.hasAttribute("data-shopping-add")) {
+          const card = target.closest(".dish-card");
+          if (!card) return;
+          const missing = Array.from(card.querySelectorAll(".ing-pill.missing"));
+          if (!missing.length) return notify("همه مواد لازم را دارید؛ چیزی برای خرید کم نیست.");
+          let added = 0;
+          missing.forEach(pill => {
+            const id = pill.dataset.ingredientId;
+            if (!id || shopping.has(id)) return;
+            shopping.set(id, {
+              id,
+              label: pill.dataset.ingredientLabel || pill.textContent.replace("کم است", "").trim(),
+              emoji: pill.dataset.ingredientEmoji || "🛒"
+            });
+            added++;
+          });
+          saveAll(); renderShopping();
+          notify(added ? added + " ماده به لیست خرید اضافه شد." : "این مواد از قبل در لیست خرید هستند.");
+          return;
+        }
+        if (target.hasAttribute("data-plan-add")) {
+          const card = target.closest(".dish-card");
+          if (!card) return;
+          const recipe = recipeFromCard(card);
+          const day = daySelect.value;
+          if (!Array.isArray(planner[day])) planner[day] = [];
+          if (planner[day].some(item => item.id === recipe.id)) return notify("این غذا از قبل برای " + day + " ثبت شده است.");
+          planner[day].push(recipe);
+          saveAll(); renderPlan(); showPanel("planner");
+          notify("به برنامه غذایی " + day + " اضافه شد.");
+          return;
+        }
+        if (target.hasAttribute("data-remove-favorite")) {
+          favorites.delete(target.dataset.removeFavorite);
+          saveAll(); renderAll(); return;
+        }
+        if (target.hasAttribute("data-remove-shopping")) {
+          shopping.delete(target.dataset.removeShopping);
+          saveAll(); renderAll(); return;
+        }
+        if (target.hasAttribute("data-remove-plan")) {
+          const parts = target.dataset.removePlan.split("|");
+          const day = parts[0], id = parts.slice(1).join("|");
+          if (Array.isArray(planner[day])) planner[day] = planner[day].filter(item => item.id !== id);
+          saveAll(); renderPlan(); return;
+        }
+      });
+
+      document.addEventListener("keydown", event => { if (event.key === "Escape" && !toolbox.hidden) closeToolbox(); });
+      const results = document.getElementById("results");
+      if (results) {
+        new MutationObserver(syncFavoriteButtons).observe(results, {childList:true, subtree:true});
+      }
+      if (daySelect) {
+        const today = new Intl.DateTimeFormat("fa-IR", {weekday:"long"}).format(new Date());
+        if (Array.from(daySelect.options).some(option => option.value === today)) daySelect.value = today;
+      }
+      renderAll();
+
+      // PWA installation prompt. Browsers that do not expose it simply keep the site usable.
+      const installButton = document.getElementById("install-app");
+      window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault(); installPrompt = event; installButton.hidden = false;
+      });
+      installButton.addEventListener("click", async () => {
+        if (!installPrompt) return notify("از منوی مرورگر، گزینه «نصب برنامه» را انتخاب کنید.");
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null; installButton.hidden = true;
+      });
+      window.addEventListener("appinstalled", () => notify("چی بپزم؟ به صفحه برنامه‌های شما اضافه شد."));
+
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+      }
+
+      // A light-weight, decorative 3D cooking scene. CSS remains as a graceful fallback.
+      const canvas = document.getElementById("kitchen-scene");
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (canvas && !reduceMotion) {
+        import("https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js").then(THREE => {
+          const host = canvas.parentElement;
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
+          camera.position.set(0, 1.0, 7.2);
+          camera.lookAt(0, 0.05, 0);
+          const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:"low-power"});
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+          renderer.setClearColor(0x000000, 0);
+          renderer.outputColorSpace = THREE.SRGBColorSpace;
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.15;
+          scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+          const keyLight = new THREE.DirectionalLight(0xffe2bd, 3.1);
+          keyLight.position.set(-3, 5, 6); scene.add(keyLight);
+          const rimLight = new THREE.PointLight(0xf07b35, 75, 15);
+          rimLight.position.set(3, 2.5, -1); scene.add(rimLight);
+
+          const kitchen = new THREE.Group(); scene.add(kitchen);
+          const ceramic = new THREE.MeshStandardMaterial({color:0xc94b24, roughness:.28, metalness:.08});
+          const inner = new THREE.MeshStandardMaterial({color:0x5f291b, roughness:.36});
+          const gold = new THREE.MeshStandardMaterial({color:0xf3bd69, roughness:.24, metalness:.66});
+          const stew = new THREE.MeshStandardMaterial({color:0xc66a2b, roughness:.24, metalness:.04});
+          const bowlProfile = [
+            new THREE.Vector2(0,0), new THREE.Vector2(.72,0), new THREE.Vector2(.94,.1),
+            new THREE.Vector2(1.12,.3), new THREE.Vector2(1.23,.57), new THREE.Vector2(1.18,.65)
+          ];
+          const bowl = new THREE.Mesh(new THREE.LatheGeometry(bowlProfile,72), ceramic);
+          bowl.position.y = -.42; bowl.scale.set(1,.95,.8); kitchen.add(bowl);
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(1.18,.065,16,80), gold);
+          rim.rotation.x = Math.PI/2; rim.position.y = .18; rim.scale.z = .8; kitchen.add(rim);
+          const soup = new THREE.Mesh(new THREE.CircleGeometry(1.08,72), stew);
+          soup.rotation.x = -Math.PI/2; soup.position.y = .155; soup.scale.set(1,.8,1); kitchen.add(soup);
+          const innerDisk = new THREE.Mesh(new THREE.CircleGeometry(1.0,64), inner);
+          innerDisk.rotation.x = -Math.PI/2; innerDisk.position.y = .16; innerDisk.scale.set(1,.8,1); kitchen.add(innerDisk);
+          const soupTop = new THREE.Mesh(new THREE.CircleGeometry(.98,64), stew);
+          soupTop.rotation.x = -Math.PI/2; soupTop.position.y = .17; soupTop.scale.set(1,.8,1); kitchen.add(soupTop);
+
+          const herbMat = new THREE.MeshStandardMaterial({color:0x4c8b42, roughness:.5});
+          const tomatoMat = new THREE.MeshStandardMaterial({color:0xd74728, roughness:.28});
+          const creamMat = new THREE.MeshStandardMaterial({color:0xffd99b, roughness:.33});
+          for (let i=0;i<11;i++) {
+            const angle = i * Math.PI * 2 / 11;
+            const garnish = new THREE.Mesh(new THREE.SphereGeometry(.095 + (i%3)*.018,16,12), i%3===0 ? herbMat : (i%3===1 ? creamMat : tomatoMat));
+            garnish.position.set(Math.cos(angle)*(.35+(i%2)*.18), .19, Math.sin(angle)*(.27+(i%2)*.14));
+            garnish.scale.set(1.3,.42,.75); kitchen.add(garnish);
+          }
+          for (let i=0;i<7;i++) {
+            const leaf = new THREE.Mesh(new THREE.SphereGeometry(.16,18,12), herbMat);
+            leaf.position.set(Math.cos(i*2.4)*.5,.24,Math.sin(i*2.4)*.42);
+            leaf.scale.set(1.8,.22,.62); leaf.rotation.y=i*.8; kitchen.add(leaf);
+          }
+          const orbit = new THREE.Group(); scene.add(orbit);
+          const produce = [
+            {c:0xd8462b,x:-2.0,y:.55,z:.1,s:.34},
+            {c:0xf0b846,x:2.0,y:.85,z:-.25,s:.28},
+            {c:0x70944b,x:-1.62,y:-.65,z:.15,s:.25},
+            {c:0xf6e1b9,x:1.75,y:-.72,z:.2,s:.23}
+          ];
+          produce.forEach((item,index) => {
+            const material = new THREE.MeshStandardMaterial({color:item.c, roughness:.34});
+            const mesh = new THREE.Mesh(new THREE.SphereGeometry(item.s,24,18),material);
+            mesh.position.set(item.x,item.y,item.z);
+            mesh.scale.set(1.05,.82,1.15); mesh.rotation.z=index*.7; orbit.add(mesh);
+          });
+          const steam = [];
+          const steamMat = new THREE.MeshBasicMaterial({color:0xfff4df,transparent:true,opacity:.27,depthWrite:false});
+          for (let i=0;i<5;i++) {
+            const puff = new THREE.Mesh(new THREE.SphereGeometry(.13+(i%2)*.04,12,10),steamMat.clone());
+            puff.position.set((i-2)*.18,.72+(i%3)*.18,-.05);
+            steam.push({mesh:puff,offset:i*.8}); scene.add(puff);
+          }
+          const floorGlow = new THREE.Mesh(new THREE.CircleGeometry(1.8,64), new THREE.MeshBasicMaterial({color:0xf1a15a,transparent:true,opacity:.10,depthWrite:false}));
+          floorGlow.rotation.x=-Math.PI/2; floorGlow.position.y=-.47; floorGlow.scale.set(1.3,.75,1); scene.add(floorGlow);
+
+          let pointerX=0, pointerY=0;
+          host.addEventListener("pointermove", event => {
+            const rect=host.getBoundingClientRect();
+            pointerX=((event.clientX-rect.left)/rect.width-.5)*2;
+            pointerY=((event.clientY-rect.top)/rect.height-.5)*2;
+          }, {passive:true});
+          host.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0;},{passive:true});
+          const resize=()=>{
+            const width=Math.max(1,host.clientWidth), height=Math.max(1,host.clientHeight);
+            camera.aspect=width/height; camera.updateProjectionMatrix(); renderer.setSize(width,height,false);
+          };
+          new ResizeObserver(resize).observe(host); resize();
+          const clock=new THREE.Clock();
+          let frame=0;
+          const animate=()=>{
+            frame=requestAnimationFrame(animate);
+            const time=clock.getElapsedTime();
+            kitchen.rotation.y=Math.sin(time*.35)*.12 + pointerX*.075;
+            kitchen.rotation.x=pointerY*-.045;
+            orbit.rotation.y=time*.18;
+            orbit.children.forEach((mesh,i)=>{mesh.position.y=produce[i].y+Math.sin(time*1.15+i)*.075;});
+            steam.forEach(item=>{
+              const phase=(time*.34+item.offset)%1;
+              item.mesh.position.y=.7+phase*1.45;
+              item.mesh.position.x=Math.sin(time*1.2+item.offset)*.13;
+              item.mesh.scale.setScalar(.72+phase*.8);
+              item.mesh.material.opacity=.24*(1-phase);
+            });
+            renderer.render(scene,camera);
+          };
+          animate();
+          document.addEventListener("visibilitychange",()=>{
+            if (document.hidden) cancelAnimationFrame(frame);
+            else animate();
+          });
+        }).catch(() => {
+          canvas.parentElement.classList.add("scene-fallback");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
