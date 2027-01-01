@@ -128,7 +128,7 @@ test("the kitchen hero has an active offline CSS 3D scene and motion", async ({ 
   await expect(scene.locator(".scene-steam")).toHaveCount(3);
 });
 
-test("real touchscreen taps select and deselect ingredients on mobile", async ({ page }) => {
+test("all protein ingredients have icons and respond to actual touchscreen taps", async ({ page }) => {
   async function tap(locator) {
     await expect(locator).toBeVisible();
     await locator.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
@@ -143,19 +143,36 @@ test("real touchscreen taps select and deselect ingredients on mobile", async ({
     await page.touchscreen.tap(point.x, point.y);
   }
 
-  const egg = page.locator('.chip[data-id="egg"]');
-  await expect(egg).toHaveAttribute("aria-pressed", "false");
-  await tap(egg);
-  await expect(egg).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#selection-count")).toContainText("۱ ماده");
+  const ids = [
+    "egg", "chicken", "beef", "minced", "fish", "tuna", "shrimp",
+    "sausage", "lentil", "chickpea", "bean", "mung", "splitpea", "fava"
+  ];
+  const chips = page.locator("#ingredients .chip[data-id]");
+  await expect(chips).toHaveCount(14);
 
-  const chicken = page.locator('.chip[data-id="chicken"]');
-  await tap(chicken);
-  await expect(chicken).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#selection-count")).toContainText("۲ ماده");
+  const emojiTexts = await chips.locator(".chip-emoji").allTextContents();
+  expect(emojiTexts).toHaveLength(14);
+  expect(emojiTexts.every(value => value.trim().length > 0)).toBe(true);
+  await expect(chips.first().locator(".chip-emoji")).toHaveCSS(
+    "font-family",
+    /Apple Color Emoji|Segoe UI Emoji|Noto Color Emoji/
+  );
 
-  await tap(egg);
-  await expect(egg).toHaveAttribute("aria-pressed", "false");
-  await expect(page.locator("#selection-count")).toContainText("۱ ماده");
-  await expect(page.locator("#tray")).toContainText("مرغ");
+  for (const [index, id] of ids.entries()) {
+    const chip = page.locator(`.chip[data-id="${id}"]`);
+    await expect(chip).toHaveAttribute("aria-pressed", "false");
+    await tap(chip);
+    await expect(chip).toHaveAttribute("aria-pressed", "true");
+    const count = String(index + 1).split("").map(digit => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]).join("");
+    await expect(page.locator("#selection-count")).toContainText(count);
+  }
+
+  await expect(page.locator("#selection-count")).toContainText("۱۴ ماده");
+  for (const id of [...ids].reverse()) {
+    const chip = page.locator(`.chip[data-id="${id}"]`);
+    await tap(chip);
+    await expect(chip).toHaveAttribute("aria-pressed", "false");
+  }
+  await expect(page.locator("#selection-count")).toContainText("هنوز ماده‌ای انتخاب نشده");
+  await expect(page.locator("#tray")).toBeHidden();
 });
