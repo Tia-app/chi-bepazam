@@ -12,9 +12,6 @@
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #fbf3e7;
@@ -44,8 +41,10 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-bottom: 118px; -webkit-text-size-adjust: 100%; }
+    html { width: 100%; max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; scroll-padding-bottom: 118px; -webkit-text-size-adjust: 100%; }
     body {
+      width: 100%;
+      max-width: 100%;
       margin: 0;
       min-height: 100vh;
       font-family: var(--font);
@@ -1037,9 +1036,177 @@
       .hero h1, .hero-stats, .dish-card { transform: none !important; }
     }
 
+    /* ---------- Premium finish ---------- */
+    :root {
+      --premium-green: #1f5741;
+      --premium-cream: #f8eddd;
+    }
+    body {
+      perspective: none;
+      background:
+        radial-gradient(850px 520px at 82% -8%, rgba(245, 182, 113, .34), transparent 66%),
+        radial-gradient(620px 480px at 8% 16%, rgba(255, 218, 172, .38), transparent 68%),
+        radial-gradient(780px 520px at 52% 100%, rgba(231, 201, 164, .28), transparent 70%),
+        linear-gradient(145deg, #fffaf2 0%, #faf1e3 54%, #f6ead9 100%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      left: -180px;
+      bottom: 18%;
+      border-radius: 50%;
+      background: rgba(235, 148, 78, .08);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+    .topbar {
+      width: min(1160px, calc(100% - 36px));
+      padding: 18px 20px 12px;
+      margin-top: 14px;
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: 22px;
+      background: rgba(255,252,246,.74);
+      box-shadow: 0 16px 38px rgba(103,67,38,.08), inset 0 1px 0 rgba(255,255,255,.9);
+      backdrop-filter: blur(18px) saturate(1.25);
+      -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    }
+    .brand-mark {
+      background:
+        radial-gradient(circle at 32% 24%, rgba(255,255,255,.28), transparent 22%),
+        linear-gradient(145deg, #ef7b3d, #cd431e 72%);
+    }
+    .hero {
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 30px;
+    }
+    .hero h1 {
+      margin-block: 10px 2px;
+      font-size: clamp(60px, 8.2vw, 104px);
+      letter-spacing: -5px;
+    }
+    .hero-sub {
+      max-width: 670px;
+      font-size: clamp(15px, 1.55vw, 18px);
+    }
+    .hero-stats {
+      padding: 9px 8px;
+      border-radius: 22px;
+      background: rgba(255,253,249,.86);
+      box-shadow:
+        0 18px 36px rgba(103,67,38,.12),
+        0 5px 0 rgba(216,185,151,.42),
+        inset 0 1px 0 #fff;
+    }
+    .picker {
+      margin-top: 12px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,247,238,.94)),
+        #fff;
+      border: 1px solid rgba(255,255,255,.94);
+      box-shadow:
+        0 31px 0 rgba(218,184,145,.22),
+        0 42px 78px rgba(94,55,25,.13),
+        inset 0 1px 0 #fff;
+    }
+    .tabs {
+      background: rgba(242,231,216,.82);
+      border-color: rgba(225,204,180,.72);
+    }
+    .tab[aria-selected="true"] {
+      color: #ae3b1a;
+      box-shadow: 0 7px 18px rgba(100,58,26,.12), inset 0 0 0 1px rgba(231,170,126,.24);
+    }
+    .chip {
+      border-color: rgba(224,203,180,.78);
+      background: rgba(255,253,248,.88);
+      box-shadow: 0 5px 0 rgba(223,201,176,.58), 0 10px 18px rgba(110,70,35,.035);
+    }
+    .chip:hover {
+      border-color: #e5a878;
+      box-shadow: 0 8px 0 rgba(223,201,176,.48), 0 16px 24px rgba(110,70,35,.09);
+    }
+    .chip[aria-pressed="true"] {
+      background: linear-gradient(145deg, #ee7942 0%, #d84c22 58%, #bd3517 100%);
+    }
+    .tray {
+      background: linear-gradient(135deg, rgba(255,248,237,.96), rgba(255,232,207,.96));
+      border-style: solid;
+    }
+    .dish-card {
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.72), transparent 38%),
+        var(--card);
+    }
+    .dish-card.featured {
+      box-shadow: 0 12px 0 rgba(216,180,145,.48), 0 28px 48px rgba(206,80,31,.14);
+    }
+    .action-bar {
+      border-radius: 28px;
+      background: rgba(255,252,247,.88);
+      box-shadow:
+        0 24px 58px rgba(80,42,15,.24),
+        0 5px 0 rgba(194,162,130,.32),
+        inset 0 1px 0 #fff;
+    }
+    .btn-suggest {
+      min-height: 52px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f17a3c 0%, #df5527 48%, #bd3517 100%);
+      box-shadow: 0 14px 28px rgba(211,66,24,.34), 0 5px 0 #9e2d14, inset 0 1px 0 rgba(255,255,255,.38);
+    }
+    .btn-suggest:active { box-shadow: 0 7px 16px rgba(211,66,24,.28), 0 2px 0 #9e2d14; }
+    .offline-banner {
+      position: fixed;
+      z-index: 90;
+      top: max(12px, env(safe-area-inset-top));
+      left: 50%;
+      translate: -50% -20px;
+      max-width: calc(100% - 24px);
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: #342117;
+      color: #fff8ef;
+      box-shadow: 0 12px 28px rgba(52,33,23,.24);
+      font-size: 12.5px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, translate .2s;
+      white-space: nowrap;
+    }
+    .offline-banner.show { opacity: 1; translate: -50% 0; }
+
+    @media (max-width: 760px) {
+      .topbar {
+        width: calc(100% - 24px);
+        margin-top: 8px;
+        padding: 10px 12px;
+        border-radius: 18px;
+      }
+      .hero { min-height: 300px; width: 100%; max-width: 100vw; }
+      .hero h1 { letter-spacing: -2.5px; }
+      .hero-sub { max-width: 520px; }
+      .picker { margin-top: 6px; }
+      .action-bar { border-radius: 24px; }
+      .kitchen-stage { width: 100vw; max-width: 100vw; }
+      .dish-card { animation: none !important; transition: none !important; }
+    }
+    @media (max-width: 400px) {
+      .hero { min-height: 290px; }
+      .hero h1 { font-size: 52px; }
+    }
+
   </style>
 </head>
 <body>
+  <div class="offline-banner" id="offline-banner" role="status" aria-live="polite">شما آفلاین هستید؛ امکانات ذخیره‌شده در دسترس است.</div>
   <!-- SVG icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
@@ -2360,8 +2527,8 @@
         return;
       }
       if (resetLimits) {
-        state.readyLimit = 6;
-        state.almostLimit = 6;
+        state.readyLimit = 3;
+        state.almostLimit = 3;
       }
       const { ready, almost } = evaluate();
       state.ready = ready;
@@ -2370,7 +2537,6 @@
 
       if (!ready.length && !almost.length) {
         renderEmpty();
-        if (scroll) requestAnimationFrame(() => el.results.scrollIntoView({ behavior: scrollBehavior, block: "start" }));
         return;
       }
 
@@ -2400,7 +2566,6 @@
         ${readyCount ? listBlockHTML("ready", ready, state.readyLimit) : ""}
         ${almostCount ? listBlockHTML("almost", almost, state.almostLimit) : ""}`;
 
-      if (scroll) requestAnimationFrame(() => el.results.scrollIntoView({ behavior: scrollBehavior, block: "start" }));
     }
 
     /* ---------- رویدادها ---------- */
@@ -2486,7 +2651,7 @@
         el.picker.scrollIntoView({ behavior: scrollBehavior, block: "start" });
         return;
       }
-      renderResults({ scroll: true, resetLimits: true });
+      renderResults({ scroll: false, resetLimits: true });
     });
 
     el.results.addEventListener("click", (event) => {
@@ -2658,8 +2823,10 @@
       function syncFavoriteButtons() {
         document.querySelectorAll("[data-favorite-toggle]").forEach(btn => {
           const saved = favorites.has(btn.dataset.favoriteToggle);
-          btn.setAttribute("aria-pressed", String(saved));
-          btn.textContent = saved ? "♥ ذخیره شد" : "♡ ذخیره";
+          const pressed = String(saved);
+          if (btn.getAttribute("aria-pressed") !== pressed) btn.setAttribute("aria-pressed", pressed);
+          const text = saved ? "♥ ذخیره شد" : "♡ ذخیره";
+          if (btn.textContent !== text) btn.textContent = text;
         });
       }
       function copyShopping() {
@@ -2752,6 +2919,25 @@
       });
 
       document.addEventListener("keydown", event => { if (event.key === "Escape" && !toolbox.hidden) closeToolbox(); });
+
+      const finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (finePointer) {
+        document.addEventListener("pointermove", event => {
+          const card = event.target.closest && event.target.closest(".dish-card");
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          card.style.setProperty("--tilt-x", `${(-y * 3).toFixed(2)}deg`);
+          card.style.setProperty("--tilt-y", `${(x * 4).toFixed(2)}deg`);
+        }, { passive: true });
+        document.addEventListener("pointerout", event => {
+          const card = event.target.closest && event.target.closest(".dish-card");
+          if (!card || card.contains(event.relatedTarget)) return;
+          card.style.setProperty("--tilt-x", "0deg");
+          card.style.setProperty("--tilt-y", "0deg");
+        }, { passive: true });
+      }
       const results = document.getElementById("results");
       if (results) {
         new MutationObserver(syncFavoriteButtons).observe(results, {childList:true, subtree:true});
@@ -2775,6 +2961,16 @@
       });
       window.addEventListener("appinstalled", () => notify("چی بپزم؟ به صفحه برنامه‌های شما اضافه شد."));
 
+      const offlineBanner = document.getElementById("offline-banner");
+      function syncOnlineStatus() {
+        if (!offlineBanner) return;
+        offlineBanner.classList.toggle("show", !navigator.onLine);
+        offlineBanner.textContent = navigator.onLine ? "" : "شما آفلاین هستید؛ امکانات ذخیره‌شده در دسترس است.";
+      }
+      window.addEventListener("offline", syncOnlineStatus);
+      window.addEventListener("online", () => { syncOnlineStatus(); notify("اتصال اینترنت بازیابی شد."); });
+      syncOnlineStatus();
+
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
       }
@@ -2783,7 +2979,7 @@
       const canvas = document.getElementById("kitchen-scene");
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (canvas && !reduceMotion) {
-        import("https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js").then(THREE => {
+        Promise.reject(new Error("CSS 3D scene mode")).then(THREE => {
           const host = canvas.parentElement;
           const scene = new THREE.Scene();
           const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
