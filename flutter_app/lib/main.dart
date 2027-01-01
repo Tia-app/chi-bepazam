@@ -475,10 +475,14 @@ class _KitchenPageState extends State<KitchenPage> {
               child: const Icon(Icons.restaurant_menu_rounded, color: Colors.white, size: 23),
             ),
             const SizedBox(width: 11),
-            Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Text(titles[navigation], style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17, color: ink)),
-              const Text('آشپزخانه هوشمند خانه', style: TextStyle(fontSize: 10, color: muted, fontWeight: FontWeight.w600)),
-            ]),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                Text(titles[navigation], maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17, color: ink)),
+                const Text('آشپزخانه هوشمند خانه', maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 10, color: muted, fontWeight: FontWeight.w600)),
+              ]),
+            ),
           ]),
           actions: [
             if (navigation == 0 && selected.isNotEmpty)
@@ -646,8 +650,11 @@ class _KitchenPageState extends State<KitchenPage> {
               Row(children: [
                 const Icon(Icons.shopping_basket_rounded, color: darkOrange, size: 19),
                 const SizedBox(width: 7),
-                Text('سینی مواد شما · ${fa(selected.length)}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13)),
-                const Spacer(),
+                Expanded(
+                  child: Text('سینی مواد شما · ${fa(selected.length)}', maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13)),
+                ),
+                const SizedBox(width: 8),
                 const Text('آمادهٔ پیشنهاد', style: TextStyle(color: muted, fontSize: 10)),
               ]),
               const SizedBox(height: 10),
