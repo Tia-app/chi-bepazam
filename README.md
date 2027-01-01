@@ -7,7 +7,8 @@
 - جست‌وجو و انتخاب مواد غذایی از چهار گروه
 - پیشنهاد غذاهایی که مواد لازمشان موجود است و گزینه‌هایی که فقط یک ماده کم دارند
 - ۱۲۹ دستور خانگی ایرانی با مراحل پخت و زمان آماده‌سازی
-- رابط سه‌بعدی در وب‌اپ با Three.js، عمق CSS و کارت‌های تعاملی\n- اپ اندروید بومی Flutter با ویجت‌های Dart و کنترل‌های لمسی واقعی
+- رابط سه‌بعدی در وب‌اپ با Three.js، عمق CSS و کارت‌های تعاملی
+- اپ اندروید بومی Flutter با ویجت‌های Dart و کنترل‌های لمسی واقعی
 - دفتر آشپزی شخصی شامل علاقه‌مندی‌ها، لیست خرید و برنامه‌ریزی هفتگی
 - ذخیرهٔ محلی انتخاب‌ها و ابزارهای آشپزی
 - نصب به شکل PWA و دسترسی آفلاین به امکانات اصلی پس از بارگیری نخست
@@ -45,6 +46,7 @@ npm run test:e2e
 
 ```bash
 cd flutter_app
+flutter create --project-name chibepazam --org com.tia --platforms android --no-pub .
 flutter pub get
 flutter analyze
 flutter test
@@ -88,8 +90,8 @@ Workflow با نام **Deploy website to GitHub Pages** ابتدا خروجی و
 | Workflow | وظیفه |
 |---|---|
 | `CI` | بررسی ساختار، ساخت خروجی و تست واقعی موبایل |
-| `Android APK` | ساخت APK آزمایشی |
-| `Android Release` | ساخت AAB امضاشده و انتشار نسخه‌های تگ‌دار |
+| `Flutter Android APK` | تحلیل Dart، تست Flutter و ساخت APK بومی |
+| `Flutter Android Release` | ساخت AAB بومی Flutter و انتشار نسخه‌های تگ‌دار |
 | `Deploy website to GitHub Pages` | ساخت خروجی وب و انتشار Pages در صورت فعال بودن |
 
 شاخهٔ فعال و اصلی پروژه `main` است.

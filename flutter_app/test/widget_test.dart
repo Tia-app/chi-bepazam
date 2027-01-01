@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:chi_bepazam/main.dart';
@@ -11,8 +11,8 @@ void main() {
   });
 
   testWidgets('all fourteen protein ingredients are native tappable controls', (tester) async {
-    await tester.view.setPhysicalSize(const Size(440, 956));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(440, 956);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
