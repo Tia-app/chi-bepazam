@@ -64,14 +64,19 @@ jobs:
           s = p.read_text()
           if "val keystoreProperties = Properties()" not in s:
               s = "import java.util.Properties\nimport java.io.FileInputStream\n\n" + s
-              marker = "plugins {"
-              s = s.replace(marker, """val keystoreProperties = Properties()
+              marker = "}\\n\\nandroid {"
+              config = """}
+
+          val keystoreProperties = Properties()
           val keystorePropertiesFile = rootProject.file("key.properties")
           if (keystorePropertiesFile.exists()) {
               keystoreProperties.load(FileInputStream(keystorePropertiesFile))
           }
 
-          plugins {""", 1)
+          android {"""
+              if marker not in s:
+                  raise SystemExit("Could not locate plugins/android boundary in generated Gradle file")
+              s = s.replace(marker, config, 1)
           if 'create("release")' not in s:
               s = s.replace("    buildTypes {", """    signingConfigs {
                   create("release") {
