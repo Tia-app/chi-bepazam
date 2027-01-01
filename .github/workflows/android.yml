@@ -30,7 +30,11 @@ jobs:
       - name: Install Android 17 / API 37 platform
         shell: bash
         run: |
-          sdkmanager --install "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          echo "Available Android 37 packages in stable channel:"
+          sdkmanager --list | grep -E "platforms;android-37|build-tools;37" || true
+          echo "Available Android 37 packages in preview channel:"
+          sdkmanager --list --channel=3 | grep -E "platforms;android-37|build-tools;37" || true
+          sdkmanager --channel=3 --install "platform-tools" "platforms;android-37" "build-tools;37.0.0"
       - name: Install Node dependencies
         run: npm install --no-audit --no-fund
       - name: Build web assets
