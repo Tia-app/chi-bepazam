@@ -50,6 +50,6 @@ const parsedManifest = JSON.parse(manifest);
 if (parsedManifest.lang !== "fa" || parsedManifest.dir !== "rtl" || parsedManifest.display !== "standalone") {
   throw new Error("PWA manifest metadata is invalid.");
 }
-if (!sw.includes("chi-bepazam-shell-v6")) throw new Error("Service worker cache version missing.");
+if (!sw.includes("chi-bepazam-shell-v7")) throw new Error("Service worker cache version missing.");
 await access(resolve(root, "assets/icon.svg"));
 console.log("Checks passed. Recipes: " + recipeCount + "; inline scripts: " + scripts.length + ".");
