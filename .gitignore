@@ -8,3 +8,6 @@ dist/
 *.keystore
 .DS_Store
 Thumbs.db
+test-results/
+playwright-report/
+playwright/.cache/
