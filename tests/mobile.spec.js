@@ -131,9 +131,16 @@ test("the kitchen hero has an active offline CSS 3D scene and motion", async ({ 
 test("real touchscreen taps select and deselect ingredients on mobile", async ({ page }) => {
   async function tap(locator) {
     await expect(locator).toBeVisible();
+    await locator.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
     const box = await locator.boundingBox();
     expect(box, "ingredient control must have a visible hit area").not.toBeNull();
-    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    const hit = await page.evaluate(({ x, y }) => {
+      const target = document.elementFromPoint(x, y);
+      return Boolean(target && (target.matches(".chip[data-id]") || target.closest(".chip[data-id]")));
+    }, point);
+    expect(hit, "touch point must land on the ingredient button, not an overlay").toBe(true);
+    await page.touchscreen.tap(point.x, point.y);
   }
 
   const egg = page.locator('.chip[data-id="egg"]');
