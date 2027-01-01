@@ -694,7 +694,8 @@
       pointer-events: none;
     }
     .action-bar {
-      pointer-events: auto;
+      /* Keep the decorative glass surface click-through; only its CTA captures input. */
+      pointer-events: none;
       width: min(960px, 100%);
       display: flex; align-items: center; gap: 14px;
       padding: 10px 12px 10px 14px;
@@ -718,6 +719,7 @@
     .action-text small { font-size: 11.5px; color: var(--muted); font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .btn-suggest {
       position: relative; overflow: hidden;
+      pointer-events: auto;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       flex: none;
       min-height: 50px;
