@@ -87,7 +87,9 @@ class FoodData {
 }
 
 class ChiBepazamApp extends StatelessWidget {
-  const ChiBepazamApp({super.key});
+  const ChiBepazamApp({super.key, this.data});
+
+  final FoodData? data;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -105,26 +107,47 @@ class ChiBepazamApp extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: const BorderSide(color: Color(0xFFEFE2D3))),
       ),
     ),
-    home: const FoodLoader(),
+    home: data == null ? const FoodLoader() : KitchenPage(data: data!),
   );
 }
 
-class FoodLoader extends StatelessWidget {
+class FoodLoader extends StatefulWidget {
   const FoodLoader({super.key});
 
-  Future<FoodData> load() async {
+  @override
+  State<FoodLoader> createState() => _FoodLoaderState();
+}
+
+class _FoodLoaderState extends State<FoodLoader> {
+  late final Future<FoodData> _foodData = _load();
+
+  Future<FoodData> _load() async {
     final raw = await rootBundle.loadString('assets/food_data.json');
     return FoodData.fromJson(jsonDecode(raw) as Map<String, dynamic>);
   }
 
   @override
   Widget build(BuildContext context) => FutureBuilder<FoodData>(
-    future: load(),
+    future: _foodData,
     builder: (context, snapshot) {
       if (snapshot.hasError) {
-        return Scaffold(body: Center(child: Text('بارگذاری اطلاعات غذاها ناموفق بود.\\n' + snapshot.error.toString())));
+        return Scaffold(
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                'بارگذاری اطلاعات غذاها ناموفق بود.\\n${snapshot.error}',
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
+        );
       }
-      if (!snapshot.hasData) return const Scaffold(body: Center(child: CircularProgressIndicator(color: orange)));
+      if (!snapshot.hasData) {
+        return const Scaffold(
+          body: Center(child: CircularProgressIndicator(color: orange)),
+        );
+      }
       return KitchenPage(data: snapshot.data!);
     },
   );
